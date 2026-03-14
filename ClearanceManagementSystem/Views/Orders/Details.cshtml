@@ -1,0 +1,37 @@
+﻿@model ClearanceManagementSystem.Models.Order
+
+@{
+    ViewBag.Title = "Order Details";
+}
+
+<div class="container mt-4">
+    <h2>Order Details</h2>
+    <hr />
+
+    <div class="card shadow-sm p-4">
+        <dl class="row">
+            <dt class="col-sm-3">Order ID</dt>
+            <dd class="col-sm-9">@Model.OrderId</dd>
+
+            <dt class="col-sm-3">Client</dt>
+            <dd class="col-sm-9">@(Model.Client != null ? Model.Client.ClientName : "N/A")</dd>
+
+            <dt class="col-sm-3">Bill of Lading</dt>
+            <dd class="col-sm-9">@(Model.BillOfLading != null ? Model.BillOfLading.BLNumber : "N/A")</dd>
+
+            <dt class="col-sm-3">Container</dt>
+            <dd class="col-sm-9">@(Model.Container != null ? Model.Container.ContainerNumber : "N/A")</dd>
+
+            <dt class="col-sm-3">Shipping Line</dt>
+            <dd class="col-sm-9">@(Model.ShippingLine != null ? Model.ShippingLine.LineName : "N/A")</dd>
+
+            <dt class="col-sm-3">Order Date</dt>
+            <dd class="col-sm-9">@Model.OrderDate.ToString("yyyy-MM-dd")</dd>
+        </dl>
+
+        <div class="mt-3">
+            @Html.ActionLink("Edit", "Edit", new { id = Model.OrderId }, new { @class = "btn btn-warning" })
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary ml-2" })
+        </div>
+    </div>
+</div>

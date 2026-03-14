@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    @{
+        Layout = null;
+
+    }
+
+    <title>Invoice @Model.InvoiceNo</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .invoice-box {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #eee;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .15);
+        }
+
+/*        .company-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dc3545;
+            padding-bottom: 15px;
+        }
+*/
+        .company-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .company-subtitle {
+            font-size: 14px;
+            color: #dc3545;
+            margin-bottom: 10px;
+        }
+
+        .company-address {
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .invoice-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+            color: #dc3545;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+
+        .from-to {
+            flex: 2;
+        }
+
+        .invoice-details {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .shipping-info {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+            .shipping-info div {
+                flex: 1;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background-color: #dc3545;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .status-paid {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .total-row {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        .no-print {
+            display: none;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .due-date {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .payment-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-default {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        @@media print {
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .invoice-box {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+        .company-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .company-logo {
+            max-height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .company-name {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .company-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .company-address {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="invoice-box">
+        <!-- Company Header -->
+        <div class="company-header">
+            <div class="company-logo">
+                <img src="~/Content/img/logo.jpeg" alt="Centrion Clearance and Forwarding Logo" class="logo-img" />
+            </div>
+
+            <div class="company-info">
+                <h1 class="company-name">CENTRION CLEARANCE AND FORWARDING</h1>
+                <div class="company-subtitle">AND FORWARDING</div>
+
+                <div class="company-contact">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>Phone: 63-4423328 / 63-3012852 / 63-4824717</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email: info@centrionclearance.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Address: [Your Company Address Here]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Invoice Title -->
+        <div class="invoice-title">Customer Invoice</div>
+
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="from-to">
+                <strong>Customer:</strong><br />
+                @Model.Client.ClientName<br /><br />
+
+                <strong>Shipper:</strong><br />
+                AGROMED PTE LTD<br /><br />
+
+                <strong>Consignee:</strong><br />
+                @Model.Client.ClientName
+            </div>
+            <div class="invoice-details">
+                <strong>INVOICE NO.:</strong> @Model.InvoiceNo<br />
+                <strong>INVOICE DATE:</strong> @Model.InvoiceDate.ToString("dd/MMM/yyyy").ToUpper()<br />
+                <strong class="due-date">DUE DATE:</strong> <span class="due-date">@Model.DueDate.ToString("dd/MMM/yyyy").ToUpper()</span><br />
+                <strong>Shipper Ref.No.:</strong> QG016891BSA
+            </div>
+        </div>
+
+        <!-- Shipping Information -->
+        <div class="shipping-info">
+            <div>
+                <strong>Port of Origin</strong><br />
+                QINGDAO PORT, CHINA
+            </div>
+            <div>
+                <strong>Port of Destination</strong><br />
+                BERGESA, SOMALIA
+            </div>
+            <div>
+                <strong>Vessel</strong><br />
+                CMA.CGM TASCA
+            </div>
+            <div>
+                <strong>Voyage No:</strong><br />
+                OROY@VIAMA/ORDYBW
+            </div>
+        </div>
+
+        <!-- Invoice Items Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th width="45%">Description</th>
+                    <th width="15%">Quantity</th>
+                    <th width="15%">Rate</th>
+                    <th width="15%">Amount</th>
+                    <th width="10%">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.InvoiceItems)
+                {
+                    <tr>
+                        <td>@item.Description</td>
+                        <td class="text-center">@item.Quantity</td>
+                        <td class="text-right">$@item.UnitPrice.ToString("N2")</td>
+                        <td class="text-right">$@item.TotalPrice.ToString("N2")</td>
+                        <td class="status-pending">pending</td>
+                    </tr>
+                }
+
+                <tr class="total-row">
+                    <td colspan="3"></td>
+                    <td class="text-right"><strong>Total $@Model.TotalAmount.ToString("N2")</strong></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Payment Information -->
+        <div class="payment-info">
+            <strong>The invoice is payable within due date</strong><br />
+            <strong>Payment Methods:</strong> Zaad:476858 | e-dahab:4423328
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Centrion Clearance and Forwarding</p>
+            <p>26 June. Director, Hangees. Somaliland</p>
+            <p>Printed on: @DateTime.Now.ToString("dd MMMM yyyy 'at' hh:mm tt")</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="no-print" style="text-align: center; margin-top: 30px;">
+            <button onclick="window.print()" class="btn btn-primary">Print Invoice</button>
+            <a href="@Url.Action("DownloadPdf", "Invoice", new { id = Model.InvoiceID })" class="btn btn-success">Download as PDF</a>
+            <a href="@Url.Action("Index", "Invoice")" class="btn btn-default">Back to List</a>
+        </div>
+    </div>
+
+    <script>
+        @if (ViewBag.AutoPrint == true)
+        {
+            <text>
+            window.onload = function() {
+                setTimeout(function() {
+                    window.print();
+                }, 500);
+            }
+            </text>
+        }
+    </script>
+</body>
+</html>

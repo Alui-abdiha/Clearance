@@ -1,0 +1,62 @@
+﻿@model IEnumerable<ClearanceManagementSystem.Models.Order>
+
+@{
+    ViewBag.Title = "Orders";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Orders List</h2>
+        @Html.ActionLink("Create New Order", "Create", null, new { @class = "btn btn-primary" })
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Client</th>
+                    <th>Bill of Lading</th>
+                    <th>Container</th>
+                    <th>Shipping Line</th>
+                    <th>Order Date</th>
+                    <th style="width: 220px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.OrderId</td>
+                            <td>@(item.Client != null ? item.Client.ClientName : "N/A")</td>
+                            <td>@(item.BillOfLading != null ? item.BillOfLading.BLNumber : "N/A")</td>
+                            <td>@(item.Container != null ? item.Container.ContainerNumber : "N/A")</td>
+                            <td>@(item.ShippingLine != null ? item.ShippingLine.LineName : "N/A")</td>
+                            <td>@item.OrderDate.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                @Html.ActionLink("Edit", "Edit", new { id = item.OrderId }, new { @class = "btn btn-sm btn-warning" })
+                                @Html.ActionLink("Details", "Details", new { id = item.OrderId }, new { @class = "btn btn-sm btn-info text-white" })
+                                @Html.ActionLink("Delete", "Delete", new { id = item.OrderId }, new { @class = "btn btn-sm btn-danger" })
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No orders found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

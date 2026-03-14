@@ -1,0 +1,55 @@
+﻿@model List<ClearanceManagementSystem.Models.UserRoles>
+
+<h2>User Management</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Current Roles</th>
+            <th>Assign Admin</th>
+            <th>Assign Manager</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>
+                    @foreach (var r in user.Roles)
+                    {
+                        <span class="label label-info">@r</span>
+                    }
+                </td>
+
+                <!-- Button to make user Admin -->
+                <td>
+                    @if (!user.Roles.Contains("Admin"))
+                    {
+                        <a href="@Url.Action("AssignRole", "Admin", new { userId = user.UserId, roleName = "Admin" })"
+                           class="btn btn-sm btn-primary">
+                            Make Admin
+                        </a>
+                    }
+                </td>
+
+                <!-- Button to make user Manager -->
+                <td>
+                    @if (!user.Roles.Contains("Manager"))
+                    {
+                        <a href="@Url.Action("AssignRole", "Admin", new { userId = user.UserId, roleName = "Manager" })"
+                           class="btn btn-sm btn-warning">
+                            Make Manager
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

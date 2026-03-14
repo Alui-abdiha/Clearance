@@ -1,0 +1,380 @@
+﻿@model ClearanceManagementSystem.Models.TaxCalculatorModel
+@{
+    ViewBag.Title = "Customs Tax Calculator";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("Calculate", "Tax", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> This calculator estimates customs duties and taxes based on standard rates.
+        </div>
+
+        <div class="row">
+            <!-- Left Column: Input Form -->
+            <div class="col-md-6">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Item Details</h3>
+                    </div>
+                    <div class="panel-body">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CifValue, htmlAttributes: new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-addon">$</span>
+                                    @Html.EditorFor(model => model.CifValue, new
+                                    {
+                                        htmlAttributes = new
+                                        {
+                                            @class = "form-control",
+                                            @placeholder = "Enter CIF Value",
+                                            @id = "cifValue",
+                                            @oninput = "calculateTaxes()"
+                                        }
+                                    })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.CifValue, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CifValue, htmlAttributes: new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    @Html.EditorFor(model => model.Import, new
+                                    {
+                                        htmlAttributes = new
+                                        {
+                                            @class = "form-control",
+                                            @placeholder = "Enter Rate",
+                                            @id = "Import",
+                                            @oninput = "calculateTaxes()"
+                                        }
+                                    })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.Import, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ItemCategory, htmlAttributes: new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ItemCategory,
+                                    new SelectList(ViewBag.Categories ?? new List<string>(), "ItemCategory"),
+                                    "-- Select Category --",
+                                    new { @class = "form-control", @id = "itemCategory", @onchange = "calculateTaxes()" })
+                                @Html.ValidationMessageFor(model => model.ItemCategory, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.EditorFor(model => model.Quantity, new
+                                {
+                                    htmlAttributes = new
+                                    {
+                                        @class = "form-control",
+                                        @id = "quantity",
+                                        @value = "1",
+                                        @oninput = "calculateTaxes()"
+                                    }
+                                })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Uom, htmlAttributes: new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.Uom,
+                                    new SelectList(new List<string> { "Piece", "KG", "Liter", "Meter", "Box", "Carton" }),
+                                    "-- Select Unit --",
+                                    new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ExchangeRate, htmlAttributes: new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    @Html.EditorFor(model => model.ExchangeRate, new
+                                    {
+                                        htmlAttributes = new
+                                        {
+                                            @class = "form-control",
+                                            @value = "1",
+                                            @id = "exchangeRate",
+                                            @oninput = "calculateTaxes()"
+                                        }
+                                    })
+                                    <span class="input-group-addon">$/Local</span>
+                                </div>
+                                <small class="text-muted">1 USD = ? Local Currency</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-4 col-md-8">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-calculator"></i> Calculate Taxes
+                                </button>
+                                <button type="button" class="btn btn-default" onclick="resetForm()">
+                                    <i class="fas fa-redo"></i> Clear
+                                </button>
+                                <button type="button" class="btn btn-info" onclick="showTaxRates()">
+                                    <i class="fas fa-percentage"></i> View Tax Rates
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="col-md-6">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Tax Calculation Results</h3>
+                    </div>
+                    <div class="panel-body">
+                        @if (Model.TaxResults != null && Model.TaxResults.Count > 0)
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr class="active">
+                                            <th>Tax/Duty Type</th>
+                                            <th class="text-right">Rate</th>
+                                            <th class="text-right">Amount (USD)</th>
+                                            <th class="text-right">Amount (Local)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            decimal totalLocal = 0;
+                                        }
+                                        @foreach (var tax in Model.TaxResults)
+                                        {
+                                            var localAmount = tax.Value * Model.ExchangeRate;
+                                            totalLocal += localAmount;
+                                            <tr>
+                                                <td>@tax.Key</td>
+                                                <td class="text-right">
+                                                    @GetTaxRate(tax.Key)%
+                                                </td>
+                                                <td class="text-right">@tax.Value.ToString("N2")</td>
+                                                <td class="text-right">@localAmount.ToString("N2")</td>
+                                            </tr>
+                                        }
+                                        <tr class="info">
+                                            <td><strong>Total Taxes & Duties</strong></td>
+                                            <td class="text-right"></td>
+                                            <td class="text-right"><strong>@Model.TotalTaxes.ToString("N2")</strong></td>
+                                            <td class="text-right"><strong>@(Model.TotalTaxes * Model.ExchangeRate).ToString("N2")</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CIF Value</strong></td>
+                                            <td class="text-right"></td>
+                                            <td class="text-right">@Model.CifValue.ToString("N2")</td>
+                                            <td class="text-right">@((Model.CifValue * Model.ExchangeRate).ToString("N2"))</td>
+                                        </tr>
+                                        <tr class="success">
+                                            <td><strong>Total Payable</strong></td>
+                                            <td class="text-right"></td>
+                                            <td class="text-right"><strong>@Model.TotalPayable.ToString("N2")</strong></td>
+                                            <td class="text-right"><strong>@((Model.TotalPayable * Model.ExchangeRate).ToString("N2"))</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="alert alert-success">
+                                <h4><i class="fas fa-file-invoice-dollar"></i> Summary</h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <strong>CIF Value:</strong><br />
+                                        <strong>Total Taxes:</strong><br />
+                                        <strong>Grand Total:</strong>
+                                    </div>
+                                    <div class="col-md-6 text-right">
+                                        @Model.CifValue.ToString("N2") USD<br />
+                                        @Model.TotalTaxes.ToString("N2") USD<br />
+                                        <span class="text-success" style="font-size: 1.2em;">@Model.TotalPayable.ToString("N2") USD</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="button" class="btn btn-success" onclick="printResults()">
+                                    <i class="fas fa-print"></i> Print Results
+                                </button>
+                                <button type="button" class="btn btn-warning" onclick="saveCalculation()">
+                                    <i class="fas fa-save"></i> Save Calculation
+                                </button>
+                                <button type="button" class="btn btn-info" onclick="exportToExcel()">
+                                    <i class="fas fa-file-excel"></i> Export to Excel
+                                </button>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning text-center">
+                                <i class="fas fa-calculator fa-3x"></i><br /><br />
+                                <h4>Enter values to calculate taxes</h4>
+                                <p>Fill in the CIF value and other details to see tax breakdown</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Tax Rates Modal -->
+<div class="modal fade" id="taxRatesModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Standard Tax & Duty Rates</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Tax Type</th>
+                            <th>Rate</th>
+                            <th>Description</th>
+                            <th>Applicable To</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Import Duty</td>
+                            <td>5-25%</td>
+                            <td>Basic customs duty</td>
+                            <td>Most goods</td>
+                        </tr>
+                        <tr>
+                            <td>VAT</td>
+                            <td>15%</td>
+                            <td>Value Added Tax</td>
+                            <td>All goods</td>
+                        </tr>
+                        <tr>
+                            <td>Excise Tax</td>
+                            <td>10-100%</td>
+                            <td>Special consumption tax</td>
+                            <td>Luxury/Special items</td>
+                        </tr>
+                        <tr>
+                            <td>Withholding Tax</td>
+                            <td>2-5%</td>
+                            <td>Advance income tax</td>
+                            <td>Commercial imports</td>
+                        </tr>
+                        <tr>
+                            <td>Surtax</td>
+                            <td>10%</td>
+                            <td>Additional duty</td>
+                            <td>Specific categories</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+
+    <script>
+        // Real-time calculation
+        function calculateTaxes() {
+            var cif = parseFloat($('#cifValue').val()) || 0;
+            var exchangeRate = parseFloat($('#exchangeRate').val()) || 1;
+            var quantity = parseInt($('#quantity').val()) || 1;
+            var category = $('#itemCategory').val();
+
+            if (cif > 0) {
+                // Calculate based on your backend logic
+                // This is a simplified client-side calculation
+                var importDuty = cif * 0.10; // 10%
+                var vat = (cif + importDuty) * 0.15; // 15%
+                var excise = cif * 0.05; // 5%
+                var withholding = cif * 0.02; // 2%
+
+                var totalTax = importDuty + vat + excise + withholding;
+                var totalPayable = cif + totalTax;
+
+                // Update display (you might want to make an AJAX call instead)
+                console.log("CIF:", cif, "Total Tax:", totalTax, "Total:", totalPayable);
+            }
+        }
+
+        function resetForm() {
+            document.getElementById("cifValue").value = "";
+            document.getElementById("quantity").value = "1";
+            document.getElementById("exchangeRate").value = "1";
+            document.getElementById("itemCategory").selectedIndex = 0;
+            // Clear results
+            $('.panel-body').html('<div class="alert alert-warning text-center"><i class="fas fa-calculator fa-3x"></i><br /><br /><h4>Enter values to calculate taxes</h4></div>');
+        }
+
+        function showTaxRates() {
+            $('#taxRatesModal').modal('show');
+        }
+
+        function printResults() {
+            window.print();
+        }
+
+        function saveCalculation() {
+            alert("Saving calculation...");
+            // AJAX call to save to database
+            // $.post('/Tax/SaveCalculation', $('form').serialize(), function(response) {
+            //     if(response.success) {
+            //         alert('Calculation saved successfully!');
+            //     }
+            // });
+        }
+
+        function exportToExcel() {
+            // Implement Excel export logic
+            alert("Exporting to Excel...");
+        }
+
+        // Auto-calculate when page loads if there are values
+        $(document).ready(function() {
+            if ($('#cifValue').val() > 0) {
+                calculateTaxes();
+            }
+        });
+    </script>
+}
+
+@functions {
+    // Helper method to get tax rates
+    public string GetTaxRate(string taxType)
+    {
+        var rates = new Dictionary<string, string>
+{
+            { "Import Duty", "10" },
+            { "VAT", "15" },
+            { "Excise Tax", "5" },
+            { "Withholding Tax", "2" },
+            { "Surtax", "10" }
+        };
+
+        return rates.ContainsKey(taxType) ? rates[taxType] : "0";
+    }
+}
