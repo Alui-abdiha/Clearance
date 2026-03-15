@@ -1,140 +1,116 @@
 ﻿@model ClearanceManagementSystem.Models.Client
 
 @{
-    ViewBag.Title = "Edit";
+    ViewBag.Title = "Edit Client";
 }
 
-<h2>Edit</h2>
+<div class="container py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
 
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h5 class="mb-0">
+                        <i class="fas fa-edit text-primary mr-2"></i>
+                        Edit Client
+                    </h5>
+                    <span class="badge badge-light border px-3 py-2">
+                        ID #@Model.ClientID
+                    </span>
+                </div>
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
-    
-    <div class="form-horizontal">
-        <h4>Client</h4>
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-        @Html.HiddenFor(model => model.ClientID)
+                <div class="card-body py-3">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.ClientID)
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.ClientName, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.ClientName, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.ClientName, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger py-2 mb-3" })
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.ContactPerson, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.ContactPerson, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.ContactPerson, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.ClientName, new { @class = "form-label font-weight-semibold" })
+                                @Html.TextBoxFor(model => model.ClientName, new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.ClientName, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Phone, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.ContactPerson, new { @class = "form-label font-weight-semibold" })
+                                @Html.TextBoxFor(model => model.ContactPerson, new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.ContactPerson, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.Phone, new { @class = "form-label font-weight-semibold" })
+                                @Html.TextBoxFor(model => model.Phone, new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Address, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.Email, new { @class = "form-label font-weight-semibold" })
+                                @Html.TextBoxFor(model => model.Email, new { @class = "form-control custom-input", type = "email" })
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Company, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Company, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Company, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.Company, new { @class = "form-label font-weight-semibold" })
+                                @Html.TextBoxFor(model => model.Company, new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.Company, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.TaxID, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.TaxID, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.TaxID, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.Address, new { @class = "form-label font-weight-semibold" })
+                                @Html.TextBoxFor(model => model.Address, new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+                        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.CreditLimit, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.CreditLimit, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.CreditLimit, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                        <hr class="my-3" />
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.CurrentBalance, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.CurrentBalance, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.CurrentBalance, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-primary btn-sm px-4">
+                                <i class="fas fa-save mr-1"></i> Update Client
+                            </button>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.RegistrationDate, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.RegistrationDate, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.RegistrationDate, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.IsActive, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                <div class="checkbox">
-                    @Html.EditorFor(model => model.IsActive)
-                    @Html.ValidationMessageFor(model => model.IsActive, "", new { @class = "text-danger" })
+                            @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-outline-secondary btn-sm px-4 ml-2" })
+                        </div>
+                    }
                 </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Notes, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Notes, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Notes, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.CreatedAt, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.CreatedAt, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.CreatedAt, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Save" class="btn btn-default" />
-            </div>
         </div>
     </div>
-}
-
-<div>
-    @Html.ActionLink("Back to List", "Index")
 </div>
 
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
+@section Styles {
+    <style>
+        .custom-input {
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid #d6dbe1;
+            font-size: 0.95rem;
+            transition: all 0.2s ease-in-out;
+            box-shadow: none;
+        }
+
+            .custom-input:focus {
+                border-color: #80bdff;
+                box-shadow: 0 0 0 0.15rem rgba(0, 123, 255, 0.12);
+            }
+
+        .form-label {
+            margin-bottom: 0.45rem;
+            color: #343a40;
+            font-size: 0.92rem;
+        }
+
+        .card {
+            border-radius: 14px;
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+        }
+    </style>
 }

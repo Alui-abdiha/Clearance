@@ -3,8 +3,184 @@
   "WorkspaceRootPath": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\views\\receipt\\receiptprint.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\receipt\\receiptprint.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\dashboardviewmmodelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\dashboardviewmmodelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\report.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\report.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\views\\invoice\\invoiceprint.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\invoice\\invoiceprint.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\invoice\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\invoice\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\views\\invoice\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\invoice\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\views\\clients\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\clients\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\clients\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\clients\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\views\\clients\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\clients\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\views\\clients\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\clients\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\clients\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\clients\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|c:\\users\\alius\\desktop\\project\\gradution proj\\4th copy\\clearancemanagementsystem\\views\\packinglist\\upload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\packinglist\\upload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\customvaluationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\customvaluationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\services\\customvaluationimportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\services\\customvaluationimportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\services\\valuationmatchingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\services\\valuationmatchingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\services\\packinglistextractionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\services\\packinglistextractionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\services\\aipackinglistservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\services\\aipackinglistservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\quotation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\quotation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\packinglistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\packinglistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\packinglistextractedrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\packinglistextractedrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\packinglist\\review.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\packinglist\\review.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\packinglistresultviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\packinglistresultviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\packinglistitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\packinglistitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\packinglistupload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\packinglistupload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\customvaluation\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\customvaluation\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\customvaluation\\import.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\customvaluation\\import.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\customvaluationreference.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\customvaluationreference.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\customvaluationimportviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\customvaluationimportviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\home\\welcoming.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\home\\welcoming.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\migrations\\202603141630415_addcustomvaluationreferences.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:migrations\\202603141630415_addcustomvaluationreferences.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\migrations\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:migrations\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\tax\\calculate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\tax\\calculate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\aivaluationresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\aivaluationresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\taxcalculatormodelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\taxcalculatormodelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\taxcalculatormodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\taxcalculatormodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -13,10 +189,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\home\\welcoming.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\home\\welcoming.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -31,10 +203,6 @@
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\quotation\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\quotationviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\quotationviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -43,20 +211,12 @@
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\quotationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\quotation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\quotation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\quotationitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\quotationitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\identitymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -83,26 +243,6 @@
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\dashboardviewmmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\dashboardviewmmodelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\dashboardviewmmodelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\orders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\orders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\billoflading.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\billoflading.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -119,20 +259,12 @@
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\clientscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\taxcalculatormodelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\taxcalculatormodelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\report.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\report.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\managecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -171,24 +303,12 @@
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\shippingline\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\tax\\calculate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\tax\\calculate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\models\\taxcalculatormodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:models\\taxcalculatormodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\employees\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\employees\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\employeescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\employeescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\invoice\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\invoice\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -281,18 +401,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\clients\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\clients\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\views\\clients\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8AEB3A21-F216-48B8-B7BE-C090C1945D27}|ClearanceManagementSystem.csproj|solutionrelative:views\\clients\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -302,11 +410,25 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AiPackingListService.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Services\\AiPackingListService.cs",
+              "RelativeDocumentMoniker": "Models\\Services\\AiPackingListService.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Services\\AiPackingListService.cs",
+              "RelativeToolTip": "Models\\Services\\AiPackingListService.cs",
+              "ViewState": "AgIAANsAAAAAAAAAAAAAAFAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T15:09:44.492Z",
+              "IsPinned": true,
+              "EditorCaption": ""
             },
             {
               "$type": "Bookmark",
@@ -319,31 +441,475 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "ReceiptPrint.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Receipt\\ReceiptPrint.cshtml",
+              "RelativeDocumentMoniker": "Views\\Receipt\\ReceiptPrint.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Receipt\\ReceiptPrint.cshtml",
+              "RelativeToolTip": "Views\\Receipt\\ReceiptPrint.cshtml",
+              "ViewState": "AgIAAJQBAAAAAAAAAAAnwJsBAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T14:47:46.201Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DashboardController.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAMwBQAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T14:39:29.24Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Report.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Report.cs",
+              "RelativeDocumentMoniker": "Models\\Report.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Report.cs",
+              "RelativeToolTip": "Models\\Report.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAAAJ4AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-20T14:48:21.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Dashboard\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\Dashboard\\Index.cshtml",
               "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Dashboard\\Index.cshtml",
               "RelativeToolTip": "Views\\Dashboard\\Index.cshtml",
-              "ViewState": "AgIAAOkDAAAAAAAAAAAcwPADAAALAAAAAAAAAA==",
+              "ViewState": "AgIAAHgCAAAAAAAAAAAAAOUDAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-02-20T14:29:14.533Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "AdminController.cs",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\AdminController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\AdminController.cs",
-              "RelativeToolTip": "Controllers\\AdminController.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAuwC0AAAAMAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "DashboardViewMModelsController.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\DashboardViewMModelsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DashboardViewMModelsController.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\DashboardViewMModelsController.cs",
+              "RelativeToolTip": "Controllers\\DashboardViewMModelsController.cs",
+              "ViewState": "AgIAAPgAAAAAAAAAAAAuwBIBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-20T14:33:59.138Z"
+              "WhenOpened": "2026-02-20T14:28:19.349Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 10,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Clients\\Create.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Create.cshtml",
+              "RelativeToolTip": "Views\\Clients\\Create.cshtml",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAYwG8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T14:00:04.456Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\Clients\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Delete.cshtml",
+              "RelativeToolTip": "Views\\Clients\\Delete.cshtml",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAYwE4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T14:04:23.15Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Invoice\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Invoice\\Index.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Invoice\\Index.cshtml",
+              "RelativeToolTip": "Views\\Invoice\\Index.cshtml",
+              "ViewState": "AgIAAI4AAAAAAAAAAAAYwJsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T14:05:19.503Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "InvoicePrint.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Invoice\\InvoicePrint.cshtml",
+              "RelativeDocumentMoniker": "Views\\Invoice\\InvoicePrint.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Invoice\\InvoicePrint.cshtml",
+              "RelativeToolTip": "Views\\Invoice\\InvoicePrint.cshtml",
+              "ViewState": "AgIAAJUBAAAAAAAAAAAnwJwBAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T14:10:19.527Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Clients\\Details.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Details.cshtml",
+              "RelativeToolTip": "Views\\Clients\\Details.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAYwGEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T14:02:10.763Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\Orders\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Delete.cshtml",
+              "RelativeToolTip": "Views\\Orders\\Delete.cshtml",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAYwGAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-11T14:47:09.511Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Orders\\Index.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Index.cshtml",
+              "RelativeToolTip": "Views\\Orders\\Index.cshtml",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAcwD0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-19T15:49:45.572Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Orders\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Orders\\Edit.cshtml",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAYwI4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-11T14:45:40.194Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Invoice\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Invoice\\Create.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Invoice\\Create.cshtml",
+              "RelativeToolTip": "Views\\Invoice\\Create.cshtml",
+              "ViewState": "AgIAADEBAAAAAAAAAAAYwD4BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-20T13:22:18.384Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Orders\\Details.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Details.cshtml",
+              "RelativeToolTip": "Views\\Orders\\Details.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAYwE8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-11T14:47:01.19Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Clients\\Index.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Index.cshtml",
+              "RelativeToolTip": "Views\\Clients\\Index.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAYwEkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-19T08:00:29.081Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Clients\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Clients\\Edit.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAYwHMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-19T08:00:28.369Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Orders\\Create.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Create.cshtml",
+              "RelativeToolTip": "Views\\Orders\\Create.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAYwEoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-11T14:40:44.414Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Upload.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\PackingList\\Upload.cshtml",
+              "RelativeDocumentMoniker": "Views\\PackingList\\Upload.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\PackingList\\Upload.cshtml",
+              "RelativeToolTip": "Views\\PackingList\\Upload.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwB8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-14T16:22:33.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ValuationMatchingService.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Services\\ValuationMatchingService.cs",
+              "RelativeDocumentMoniker": "Models\\Services\\ValuationMatchingService.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Services\\ValuationMatchingService.cs",
+              "RelativeToolTip": "Models\\Services\\ValuationMatchingService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T15:10:22.992Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Quotation.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Quotation.cs",
+              "RelativeDocumentMoniker": "Models\\Quotation.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Quotation.cs",
+              "RelativeToolTip": "Models\\Quotation.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAswEYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T15:50:59.178Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CustomValuationController.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\CustomValuationController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CustomValuationController.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\CustomValuationController.cs",
+              "RelativeToolTip": "Controllers\\CustomValuationController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T06:26:23.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "CustomValuationImportService.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Services\\CustomValuationImportService.cs",
+              "RelativeDocumentMoniker": "Models\\Services\\CustomValuationImportService.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Services\\CustomValuationImportService.cs",
+              "RelativeToolTip": "Models\\Services\\CustomValuationImportService.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAQwAQAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T06:21:43.354Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "PackingListExtractionService.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Services\\PackingListExtractionService.cs",
+              "RelativeDocumentMoniker": "Models\\Services\\PackingListExtractionService.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Services\\PackingListExtractionService.cs",
+              "RelativeToolTip": "Models\\Services\\PackingListExtractionService.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAmwIUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T07:36:28.002Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "PackingListController.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\PackingListController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PackingListController.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\PackingListController.cs",
+              "RelativeToolTip": "Controllers\\PackingListController.cs",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAiwJgAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T15:12:33.383Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Web.config",
+              "RelativeDocumentMoniker": "Web.config",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Web.config",
+              "RelativeToolTip": "Web.config",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAGQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-02-19T07:48:21.625Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "PackingListExtractedRow.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\PackingListExtractedRow.cs",
+              "RelativeDocumentMoniker": "Models\\PackingListExtractedRow.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\PackingListExtractedRow.cs",
+              "RelativeToolTip": "Models\\PackingListExtractedRow.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T08:45:40.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Review.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\PackingList\\Review.cshtml",
+              "RelativeDocumentMoniker": "Views\\PackingList\\Review.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\PackingList\\Review.cshtml",
+              "RelativeToolTip": "Views\\PackingList\\Review.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAswD8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T07:37:59.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Models\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\AppDbContext.cs",
+              "RelativeToolTip": "Models\\AppDbContext.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA5wB0AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T07:46:45.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "PackingListResultViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\PackingListResultViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\PackingListResultViewModel.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\PackingListResultViewModel.cs",
+              "RelativeToolTip": "Models\\PackingListResultViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T07:34:20.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "PackingListItem.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\PackingListItem.cs",
+              "RelativeDocumentMoniker": "Models\\PackingListItem.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\PackingListItem.cs",
+              "RelativeToolTip": "Models\\PackingListItem.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAA7wCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T15:05:30.467Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "PackingListUpload.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\PackingListUpload.cs",
+              "RelativeDocumentMoniker": "Models\\PackingListUpload.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\PackingListUpload.cs",
+              "RelativeToolTip": "Models\\PackingListUpload.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T15:04:45.86Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\CustomValuation\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\CustomValuation\\Index.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\CustomValuation\\Index.cshtml",
+              "RelativeToolTip": "Views\\CustomValuation\\Index.cshtml",
+              "ViewState": "AgIAABYAAAAAAAAAAAAiwCEAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T06:28:18.771Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Import.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\CustomValuation\\Import.cshtml",
+              "RelativeDocumentMoniker": "Views\\CustomValuation\\Import.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\CustomValuation\\Import.cshtml",
+              "RelativeToolTip": "Views\\CustomValuation\\Import.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAQwBcAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T06:27:15.372Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "CustomValuationReference.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\CustomValuationReference.cs",
+              "RelativeDocumentMoniker": "Models\\CustomValuationReference.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\CustomValuationReference.cs",
+              "RelativeToolTip": "Models\\CustomValuationReference.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAADwvxYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T15:04:09.067Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "CustomValuationImportViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\CustomValuationImportViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\CustomValuationImportViewModel.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\CustomValuationImportViewModel.cs",
+              "RelativeToolTip": "Models\\CustomValuationImportViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T06:20:23.28Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "AiValuationResult.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\AiValuationResult.cs",
+              "RelativeDocumentMoniker": "Models\\AiValuationResult.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\AiValuationResult.cs",
+              "RelativeToolTip": "Models\\AiValuationResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T15:06:00.133Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
               "Title": "Welcoming.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Home\\Welcoming.cshtml",
               "RelativeDocumentMoniker": "Views\\Home\\Welcoming.cshtml",
@@ -355,7 +921,91 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 38,
+              "Title": "202603141630415_AddCustomValuationReferences.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Migrations\\202603141630415_AddCustomValuationReferences.cs",
+              "RelativeDocumentMoniker": "Migrations\\202603141630415_AddCustomValuationReferences.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Migrations\\202603141630415_AddCustomValuationReferences.cs",
+              "RelativeToolTip": "Migrations\\202603141630415_AddCustomValuationReferences.cs",
+              "ViewState": "AgIAAOABAAAAAAAAAAAswAECAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T16:30:48.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Configuration.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Migrations\\Configuration.cs",
+              "RelativeDocumentMoniker": "Migrations\\Configuration.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Migrations\\Configuration.cs",
+              "RelativeToolTip": "Migrations\\Configuration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T16:29:34.675Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Calculate.cshtml",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\tax\\Calculate.cshtml",
+              "RelativeDocumentMoniker": "Views\\tax\\Calculate.cshtml",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\tax\\Calculate.cshtml",
+              "RelativeToolTip": "Views\\tax\\Calculate.cshtml",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAqwHMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-20T14:10:28.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Web.config",
+              "RelativeDocumentMoniker": "Views\\Web.config",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Web.config",
+              "RelativeToolTip": "Views\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-03-14T16:10:47.738Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "TaxCalculatorModel.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\TaxCalculatorModel.cs",
+              "RelativeDocumentMoniker": "Models\\TaxCalculatorModel.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\TaxCalculatorModel.cs",
+              "RelativeToolTip": "Models\\TaxCalculatorModel.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAswC4AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-20T14:05:02.741Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "TaxCalculatorModelsController.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\TaxCalculatorModelsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TaxCalculatorModelsController.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\TaxCalculatorModelsController.cs",
+              "RelativeToolTip": "Controllers\\TaxCalculatorModelsController.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAqwHUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-20T14:09:37.985Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAuwC0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-20T14:33:59.138Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
               "Title": "AccountController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
@@ -367,7 +1017,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 45,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
@@ -379,7 +1029,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 51,
               "Title": "QuotationsController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\QuotationsController.cs",
               "RelativeDocumentMoniker": "Controllers\\QuotationsController.cs",
@@ -391,7 +1041,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 49,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Quotation\\Create.cshtml",
               "RelativeDocumentMoniker": "Views\\Quotation\\Create.cshtml",
@@ -403,19 +1053,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Create.cshtml",
-              "RelativeDocumentMoniker": "Views\\Orders\\Create.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Create.cshtml",
-              "RelativeToolTip": "Views\\Orders\\Create.cshtml",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAACoAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-11T14:40:44.414Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 48,
               "Title": "QuotationPrint.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Quotation\\QuotationPrint.cshtml",
               "RelativeDocumentMoniker": "Views\\Quotation\\QuotationPrint.cshtml",
@@ -427,19 +1065,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Quotation.cs",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Quotation.cs",
-              "RelativeDocumentMoniker": "Models\\Quotation.cs",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Quotation.cs",
-              "RelativeToolTip": "Models\\Quotation.cs",
-              "ViewState": "AgIAAEAAAAAAAAAAAAA/wEYAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-19T15:50:59.178Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 50,
               "Title": "QuotationViewModel.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\QuotationViewModel.cs",
               "RelativeDocumentMoniker": "Models\\QuotationViewModel.cs",
@@ -451,7 +1077,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 52,
               "Title": "QuotationItem.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\QuotationItem.cs",
               "RelativeDocumentMoniker": "Models\\QuotationItem.cs",
@@ -463,19 +1089,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "Models\\AppDbContext.cs",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\AppDbContext.cs",
-              "RelativeToolTip": "Models\\AppDbContext.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAAwDcAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-19T07:46:45.246Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 54,
               "Title": "IdentityModels.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\IdentityModels.cs",
               "RelativeDocumentMoniker": "Models\\IdentityModels.cs",
@@ -487,7 +1101,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 55,
               "Title": "ShippingLine.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\ShippingLine.cs",
               "RelativeDocumentMoniker": "Models\\ShippingLine.cs",
@@ -499,7 +1113,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 53,
               "Title": "Order.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Order.cs",
               "RelativeDocumentMoniker": "Models\\Order.cs",
@@ -511,7 +1125,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 56,
               "Title": "InvoiceItems.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\InvoiceItems.cs",
               "RelativeDocumentMoniker": "Models\\InvoiceItems.cs",
@@ -523,7 +1137,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 57,
               "Title": "Client.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Client.cs",
               "RelativeDocumentMoniker": "Models\\Client.cs",
@@ -535,7 +1149,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 58,
               "Title": "OrdersController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\OrdersController.cs",
               "RelativeDocumentMoniker": "Controllers\\OrdersController.cs",
@@ -547,19 +1161,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "DashboardViewMModelsController.cs",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\DashboardViewMModelsController.cs",
-              "RelativeDocumentMoniker": "Controllers\\DashboardViewMModelsController.cs",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\DashboardViewMModelsController.cs",
-              "RelativeToolTip": "Controllers\\DashboardViewMModelsController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-20T14:28:19.349Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 59,
               "Title": "DashboardViewMModel.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\DashboardViewMModel.cs",
               "RelativeDocumentMoniker": "Models\\DashboardViewMModel.cs",
@@ -571,7 +1173,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 63,
               "Title": "ClientsController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\ClientsController.cs",
               "RelativeDocumentMoniker": "Controllers\\ClientsController.cs",
@@ -583,55 +1185,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Orders\\Index.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Index.cshtml",
-              "RelativeToolTip": "Views\\Orders\\Index.cshtml",
-              "ViewState": "AgIAAC8AAAAAAAAAAAAcwD0AAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-19T15:49:45.572Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Edit.cshtml",
-              "RelativeDocumentMoniker": "Views\\Orders\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Edit.cshtml",
-              "RelativeToolTip": "Views\\Orders\\Edit.cshtml",
-              "ViewState": "AgIAACYAAAAAAAAAAAAcwDYAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-11T14:45:40.194Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Details.cshtml",
-              "RelativeDocumentMoniker": "Views\\Orders\\Details.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Details.cshtml",
-              "RelativeToolTip": "Views\\Orders\\Details.cshtml",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAcwCQAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-11T14:47:01.19Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "Delete.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Delete.cshtml",
-              "RelativeDocumentMoniker": "Views\\Orders\\Delete.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Orders\\Delete.cshtml",
-              "RelativeToolTip": "Views\\Orders\\Delete.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-11T14:47:09.511Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 60,
               "Title": "BillOfLading.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\BillOfLading.cs",
               "RelativeDocumentMoniker": "Models\\BillOfLading.cs",
@@ -643,7 +1197,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 61,
               "Title": "AccountViewModels.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\AccountViewModels.cs",
               "RelativeDocumentMoniker": "Models\\AccountViewModels.cs",
@@ -655,7 +1209,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 62,
               "Title": "Users.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\admin\\Users.cshtml",
               "RelativeDocumentMoniker": "Views\\admin\\Users.cshtml",
@@ -667,19 +1221,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "TaxCalculatorModelsController.cs",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\TaxCalculatorModelsController.cs",
-              "RelativeDocumentMoniker": "Controllers\\TaxCalculatorModelsController.cs",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\TaxCalculatorModelsController.cs",
-              "RelativeToolTip": "Controllers\\TaxCalculatorModelsController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-20T14:09:37.985Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 64,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Account\\Login.cshtml",
               "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
@@ -691,7 +1233,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 66,
               "Title": "ManageController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\ManageController.cs",
               "RelativeDocumentMoniker": "Controllers\\ManageController.cs",
@@ -703,19 +1245,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "Report.cs",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Report.cs",
-              "RelativeDocumentMoniker": "Models\\Report.cs",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Report.cs",
-              "RelativeToolTip": "Models\\Report.cs",
-              "ViewState": "AgIAAJgAAAAAAAAAAAAYwJ4AAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-20T14:48:21.211Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 65,
               "Title": "Register.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Account\\Register.cshtml",
               "RelativeDocumentMoniker": "Views\\Account\\Register.cshtml",
@@ -727,7 +1257,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 67,
               "Title": "ManageViewModels.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\ManageViewModels.cs",
               "RelativeDocumentMoniker": "Models\\ManageViewModels.cs",
@@ -739,7 +1269,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 69,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\ShippingLine\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\ShippingLine\\Index.cshtml",
@@ -751,7 +1281,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 68,
               "Title": "UserRoles.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\UserRoles.cs",
               "RelativeDocumentMoniker": "Models\\UserRoles.cs",
@@ -763,7 +1293,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 72,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\ShippingLine\\Edit.cshtml",
               "RelativeDocumentMoniker": "Views\\ShippingLine\\Edit.cshtml",
@@ -775,7 +1305,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 73,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\ShippingLine\\Details.cshtml",
               "RelativeDocumentMoniker": "Views\\ShippingLine\\Details.cshtml",
@@ -787,7 +1317,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 70,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\ShippingLine\\Create.cshtml",
               "RelativeDocumentMoniker": "Views\\ShippingLine\\Create.cshtml",
@@ -799,7 +1329,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 74,
               "Title": "Delete.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\ShippingLine\\Delete.cshtml",
               "RelativeDocumentMoniker": "Views\\ShippingLine\\Delete.cshtml",
@@ -811,7 +1341,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 71,
               "Title": "ShippingLinesController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\ShippingLinesController.cs",
               "RelativeDocumentMoniker": "Controllers\\ShippingLinesController.cs",
@@ -823,31 +1353,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
-              "Title": "Calculate.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\tax\\Calculate.cshtml",
-              "RelativeDocumentMoniker": "Views\\tax\\Calculate.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\tax\\Calculate.cshtml",
-              "RelativeToolTip": "Views\\tax\\Calculate.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-20T14:10:28.494Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 43,
-              "Title": "TaxCalculatorModel.cs",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\TaxCalculatorModel.cs",
-              "RelativeDocumentMoniker": "Models\\TaxCalculatorModel.cs",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\TaxCalculatorModel.cs",
-              "RelativeToolTip": "Models\\TaxCalculatorModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-20T14:05:02.741Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 75,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Employees\\Create.cshtml",
               "RelativeDocumentMoniker": "Views\\Employees\\Create.cshtml",
@@ -859,19 +1365,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Invoice\\Create.cshtml",
-              "RelativeDocumentMoniker": "Views\\Invoice\\Create.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Invoice\\Create.cshtml",
-              "RelativeToolTip": "Views\\Invoice\\Create.cshtml",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABEAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-20T13:22:18.384Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 76,
               "Title": "EmployeesController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\EmployeesController.cs",
               "RelativeDocumentMoniker": "Controllers\\EmployeesController.cs",
@@ -883,7 +1377,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 78,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Receipt\\Edit.cshtml",
               "RelativeDocumentMoniker": "Views\\Receipt\\Edit.cshtml",
@@ -895,7 +1389,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 77,
               "Title": "About.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Home\\About.cshtml",
               "RelativeDocumentMoniker": "Views\\Home\\About.cshtml",
@@ -907,7 +1401,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 80,
               "Title": "Delete.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Receipt\\Delete.cshtml",
               "RelativeDocumentMoniker": "Views\\Receipt\\Delete.cshtml",
@@ -919,7 +1413,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 79,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Receipt\\Details.cshtml",
               "RelativeDocumentMoniker": "Views\\Receipt\\Details.cshtml",
@@ -931,7 +1425,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 81,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Receipt\\Create.cshtml",
               "RelativeDocumentMoniker": "Views\\Receipt\\Create.cshtml",
@@ -943,7 +1437,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 83,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\salarypayment\\Create.cshtml",
               "RelativeDocumentMoniker": "Views\\salarypayment\\Create.cshtml",
@@ -955,7 +1449,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 82,
               "Title": "ReceiptController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\ReceiptController.cs",
               "RelativeDocumentMoniker": "Controllers\\ReceiptController.cs",
@@ -967,7 +1461,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 84,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Services\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\Services\\Index.cshtml",
@@ -979,7 +1473,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 89,
               "Title": "SalaryPaymentController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\SalaryPaymentController.cs",
               "RelativeDocumentMoniker": "Controllers\\SalaryPaymentController.cs",
@@ -991,7 +1485,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 86,
               "Title": "ServicesController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\ServicesController.cs",
               "RelativeDocumentMoniker": "Controllers\\ServicesController.cs",
@@ -1003,7 +1497,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 85,
               "Title": "Service.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Service.cs",
               "RelativeDocumentMoniker": "Models\\Service.cs",
@@ -1015,7 +1509,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 87,
               "Title": "CreatePrice.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\serviceprice\\CreatePrice.cshtml",
               "RelativeDocumentMoniker": "Views\\serviceprice\\CreatePrice.cshtml",
@@ -1027,7 +1521,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 88,
               "Title": "ServicePriceController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\ServicePriceController.cs",
               "RelativeDocumentMoniker": "Controllers\\ServicePriceController.cs",
@@ -1039,7 +1533,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 92,
               "Title": "ReceiptViewModel.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\ReceiptViewModel.cs",
               "RelativeDocumentMoniker": "Models\\ReceiptViewModel.cs",
@@ -1051,7 +1545,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 90,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Services\\Create.cshtml",
               "RelativeDocumentMoniker": "Views\\Services\\Create.cshtml",
@@ -1063,7 +1557,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 93,
               "Title": "InvoiceController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\InvoiceController.cs",
               "RelativeDocumentMoniker": "Controllers\\InvoiceController.cs",
@@ -1075,7 +1569,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 91,
               "Title": "Invoice.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Invoice.cs",
               "RelativeDocumentMoniker": "Models\\Invoice.cs",
@@ -1087,7 +1581,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 64,
+              "DocumentIndex": 94,
               "Title": "CreateOrderViewModel.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\CreateOrderViewModel.cs",
               "RelativeDocumentMoniker": "Models\\CreateOrderViewModel.cs",
@@ -1099,7 +1593,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 95,
               "Title": "ServiceFee.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\ServiceFee.cs",
               "RelativeDocumentMoniker": "Models\\ServiceFee.cs",
@@ -1111,7 +1605,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
+              "DocumentIndex": 96,
               "Title": "Container.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Container.cs",
               "RelativeDocumentMoniker": "Models\\Container.cs",
@@ -1123,7 +1617,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 68,
+              "DocumentIndex": 98,
               "Title": "EmployeeViewModel.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\EmployeeViewModel.cs",
               "RelativeDocumentMoniker": "Models\\EmployeeViewModel.cs",
@@ -1135,7 +1629,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 67,
+              "DocumentIndex": 97,
               "Title": "Employee.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Models\\Employee.cs",
               "RelativeDocumentMoniker": "Models\\Employee.cs",
@@ -1147,7 +1641,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 69,
+              "DocumentIndex": 99,
               "Title": "HomeController.cs",
               "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
@@ -1156,43 +1650,6 @@
               "ViewState": "AgIAABAAAAAAAAAAAAAQwB0AAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-19T08:02:23.032Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 70,
-              "Title": "Web.config",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Web.config",
-              "RelativeDocumentMoniker": "Web.config",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Web.config",
-              "RelativeToolTip": "Web.config",
-              "ViewState": "AgIAABIAAAAAAAAAAADwv1wAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2026-02-19T07:48:21.625Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 71,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Clients\\Index.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Index.cshtml",
-              "RelativeToolTip": "Views\\Clients\\Index.cshtml",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA4AAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-19T08:00:29.081Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 72,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Edit.cshtml",
-              "RelativeDocumentMoniker": "Views\\Clients\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\alius\\Desktop\\project\\gradution proj\\4th copy\\ClearanceManagementSystem\\Views\\Clients\\Edit.cshtml",
-              "RelativeToolTip": "Views\\Clients\\Edit.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-19T08:00:28.369Z"
             }
           ]
         }

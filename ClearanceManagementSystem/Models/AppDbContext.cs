@@ -24,7 +24,10 @@ namespace ClearanceManagementSystem.Models
         public DbSet<Receipt> Receipts { get; set; }
         public DbSet<TaxCalculatorModel> TaxCalculatorModels { get; set; }
         public DbSet<UserRoles> UserRoles { get; set; }
-
+        public DbSet<CustomValuationReference> CustomValuationReferences { get; set; }
+        public DbSet<PackingListUpload> PackingListUploads { get; set; }
+        public DbSet<PackingListItem> PackingListItems { get; set; }
+       
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

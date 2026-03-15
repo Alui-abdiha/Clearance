@@ -1,0 +1,32 @@
+﻿@{
+    ViewBag.Title = "Upload Packing List";
+}
+
+<div class="container mt-4">
+    <h2>Upload Packing List</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary()
+        </div>
+    }
+
+<div class="alert alert-info">
+    Supported formats:<br />
+    Excel: Column 1 = Item Description, Column 2 = Quantity, Column 3 = Unit<br />
+    PDF: text-based lines such as "Toilet soap 100 Kg"
+</div>
+
+    @using (Html.BeginForm("Upload", "PackingList", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-group mb-3">
+            <label for="file"><strong>Packing List File</strong></label>
+            <input type="file" id="file" name="file" class="form-control" accept=".xlsx,.xls,.pdf" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Upload and Calculate</button>
+    }
+</div>

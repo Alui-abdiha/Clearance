@@ -1,223 +1,300 @@
 ﻿@model ClearanceManagementSystem.Models.InvoiceViewModel
+
 @{
     ViewBag.Title = "Create Invoice";
 }
 
-<h2>Create Invoice</h2>
+<div class="container py-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="mb-1">
+                <i class="fas fa-file-invoice-dollar text-primary mr-2"></i>
+                Create Invoice
+            </h4>
+            <p class="text-muted mb-0 small">Create a new invoice with billing details and itemized charges.</p>
+        </div>
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
+        <div class="mt-2 mt-md-0">
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-outline-secondary btn-sm px-3" })
+        </div>
+    </div>
 
-    <div class="form-horizontal">
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
 
-        <div class="row">
-            <div class="col-md-6">
-                <div class="form-group">
-                    @Html.LabelFor(model => model.InvoiceNo, htmlAttributes: new { @class = "control-label col-md-4" })
-                    <div class="col-md-8">
-                        @Html.EditorFor(model => model.InvoiceNo, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
-                        @Html.ValidationMessageFor(model => model.InvoiceNo, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.InvoiceDate, htmlAttributes: new { @class = "control-label col-md-4" })
-                    <div class="col-md-8">
-                        @Html.EditorFor(model => model.InvoiceDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
-                        @Html.ValidationMessageFor(model => model.InvoiceDate, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.ClientID, htmlAttributes: new { @class = "control-label col-md-4" })
-                    <div class="col-md-8">
-                        @Html.DropDownListFor(model => model.ClientID, (SelectList)ViewBag.Clients, "Select Client", new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.ClientID, "", new { @class = "text-danger" })
-                    </div>
-                </div>
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-header bg-white py-2">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle text-primary mr-2"></i>
+                    Invoice Information
+                </h5>
             </div>
 
-            <div class="col-md-6">
-                <div class="form-group">
-                    @Html.LabelFor(model => model.QuotationID, htmlAttributes: new { @class = "control-label col-md-4" })
-                    <div class="col-md-8">
-                        @Html.DropDownListFor(model => model.QuotationID, (SelectList)ViewBag.Quotations, "Select Quotation (Optional)", new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.QuotationID, "", new { @class = "text-danger" })
-                    </div>
-                </div>
+            <div class="card-body py-3">
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger py-2 mb-3" })
 
-                <div class="form-group">
-                    @Html.LabelFor(model => model.DueDate, htmlAttributes: new { @class = "control-label col-md-4" })
-                    <div class="col-md-8">
-                        @Html.EditorFor(model => model.DueDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
-                        @Html.ValidationMessageFor(model => model.DueDate, "", new { @class = "text-danger" })
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        @Html.LabelFor(model => model.InvoiceNo, new { @class = "form-label font-weight-semibold" })
+                        @Html.TextBoxFor(model => model.InvoiceNo, new { @class = "form-control custom-input", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.InvoiceNo, "", new { @class = "text-danger small d-block mt-1" })
                     </div>
-                </div>
 
-                <div class="form-group">
-                    @Html.LabelFor(model => model.PaymentTerms, htmlAttributes: new { @class = "control-label col-md-4" })
-                    <div class="col-md-8">
-                        @Html.EditorFor(model => model.PaymentTerms, new { htmlAttributes = new { @class = "form-control" } })
-                        @Html.ValidationMessageFor(model => model.PaymentTerms, "", new { @class = "text-danger" })
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        @Html.LabelFor(model => model.InvoiceDate, new { @class = "form-label font-weight-semibold" })
+                        @Html.TextBoxFor(model => model.InvoiceDate, "{0:yyyy-MM-dd}", new { @class = "form-control custom-input", type = "date" })
+                        @Html.ValidationMessageFor(model => model.InvoiceDate, "", new { @class = "text-danger small d-block mt-1" })
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        @Html.LabelFor(model => model.DueDate, new { @class = "form-label font-weight-semibold" })
+                        @Html.TextBoxFor(model => model.DueDate, "{0:yyyy-MM-dd}", new { @class = "form-control custom-input", type = "date" })
+                        @Html.ValidationMessageFor(model => model.DueDate, "", new { @class = "text-danger small d-block mt-1" })
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        @Html.LabelFor(model => model.ClientID, new { @class = "form-label font-weight-semibold" })
+                        @Html.DropDownListFor(model => model.ClientID, (SelectList)ViewBag.Clients, "Select Client", new { @class = "form-control custom-input" })
+                        @Html.ValidationMessageFor(model => model.ClientID, "", new { @class = "text-danger small d-block mt-1" })
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        @Html.LabelFor(model => model.QuotationID, new { @class = "form-label font-weight-semibold" })
+                        @Html.DropDownListFor(model => model.QuotationID, (SelectList)ViewBag.Quotations, "Select Quotation (Optional)", new { @class = "form-control custom-input" })
+                        @Html.ValidationMessageFor(model => model.QuotationID, "", new { @class = "text-danger small d-block mt-1" })
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        @Html.LabelFor(model => model.PaymentTerms, new { @class = "form-label font-weight-semibold" })
+                        @Html.TextBoxFor(model => model.PaymentTerms, new { @class = "form-control custom-input", placeholder = "e.g. 30 days" })
+                        @Html.ValidationMessageFor(model => model.PaymentTerms, "", new { @class = "text-danger small d-block mt-1" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.Description, new { @class = "form-label font-weight-semibold" })
+                        @Html.TextAreaFor(model => model.Description, new { @class = "form-control custom-textarea", rows = "2", placeholder = "Invoice description..." })
+                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger small d-block mt-1" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.Notes, new { @class = "form-label font-weight-semibold" })
+                        @Html.TextAreaFor(model => model.Notes, new { @class = "form-control custom-textarea", rows = "2", placeholder = "Additional notes..." })
+                        @Html.ValidationMessageFor(model => model.Notes, "", new { @class = "text-danger small d-block mt-1" })
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 2, placeholder = "Invoice description..." })
-                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
-            </div>
-        </div>
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                <h5 class="mb-0">
+                    <i class="fas fa-list-ul text-primary mr-2"></i>
+                    Invoice Items
+                </h5>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Notes, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.TextAreaFor(model => model.Notes, new { @class = "form-control", rows = 2, placeholder = "Additional notes..." })
-                @Html.ValidationMessageFor(model => model.Notes, "", new { @class = "text-danger" })
+                <button type="button" id="add-item" class="btn btn-success btn-sm px-3">
+                    <i class="fas fa-plus mr-1"></i> Add Item
+                </button>
             </div>
-        </div>
 
-        <!-- Invoice Items -->
-        <h4>Invoice Items</h4>
-        <div id="invoice-items">
-            @for (int i = 0; i < Model.Items.Count; i++)
-            {
-                <div class="item-row panel panel-default">
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    @Html.LabelFor(model => model.Items[i].Description, htmlAttributes: new { @class = "control-label" })
-                                    @Html.TextBoxFor(model => model.Items[i].Description, new { @class = "form-control", placeholder = "Item description", required = "required" })
-                                    @Html.ValidationMessageFor(model => model.Items[i].Description, "", new { @class = "text-danger" })
+            <div class="card-body py-3">
+                <div id="invoice-items">
+                    @for (int i = 0; i < Model.Items.Count; i++)
+                    {
+                        <div class="item-row item-card mb-3">
+                            <div class="row align-items-end">
+                                <div class="col-lg-4 col-md-6 mb-3">
+                                    @Html.LabelFor(model => model.Items[i].Description, new { @class = "form-label font-weight-semibold" })
+                                    @Html.TextBoxFor(model => model.Items[i].Description, new { @class = "form-control custom-input", placeholder = "Item description", required = "required" })
+                                    @Html.ValidationMessageFor(model => model.Items[i].Description, "", new { @class = "text-danger small d-block mt-1" })
                                 </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    @Html.LabelFor(model => model.Items[i].Details, htmlAttributes: new { @class = "control-label" })
-                                    @Html.TextBoxFor(model => model.Items[i].Details, new { @class = "form-control", placeholder = "Item details" })
+
+                                <div class="col-lg-3 col-md-6 mb-3">
+                                    @Html.LabelFor(model => model.Items[i].Details, new { @class = "form-label font-weight-semibold" })
+                                    @Html.TextBoxFor(model => model.Items[i].Details, new { @class = "form-control custom-input", placeholder = "Item details" })
                                 </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    @Html.LabelFor(model => model.Items[i].Quantity, htmlAttributes: new { @class = "control-label" })
-                                    @Html.TextBoxFor(model => model.Items[i].Quantity, new { @class = "form-control", type = "number", min = "1", value = "1", required = "required" })
-                                    @Html.ValidationMessageFor(model => model.Items[i].Quantity, "", new { @class = "text-danger" })
+
+                                <div class="col-lg-1 col-md-4 mb-3">
+                                    @Html.LabelFor(model => model.Items[i].Quantity, new { @class = "form-label font-weight-semibold" })
+                                    @Html.TextBoxFor(model => model.Items[i].Quantity, new { @class = "form-control custom-input", type = "number", min = "1", value = "1", required = "required" })
+                                    @Html.ValidationMessageFor(model => model.Items[i].Quantity, "", new { @class = "text-danger small d-block mt-1" })
                                 </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    @Html.LabelFor(model => model.Items[i].UnitPrice, htmlAttributes: new { @class = "control-label" })
-                                    @Html.TextBoxFor(model => model.Items[i].UnitPrice, new { @class = "form-control", type = "number", step = "0.01", min = "0.01", required = "required" })
-                                    @Html.ValidationMessageFor(model => model.Items[i].UnitPrice, "", new { @class = "text-danger" })
+
+                                <div class="col-lg-2 col-md-4 mb-3">
+                                    @Html.LabelFor(model => model.Items[i].UnitPrice, new { @class = "form-label font-weight-semibold" })
+                                    @Html.TextBoxFor(model => model.Items[i].UnitPrice, new { @class = "form-control custom-input", type = "number", step = "0.01", min = "0.01", required = "required" })
+                                    @Html.ValidationMessageFor(model => model.Items[i].UnitPrice, "", new { @class = "text-danger small d-block mt-1" })
                                 </div>
-                            </div>
-                            <div class="col-md-1">
-                                <div class="form-group">
-                                    <label class="control-label">Total</label>
-                                    <div class="form-control" style="background-color: #f8f9fa; height: 38px; line-height: 38px; text-align: center;">
+
+                                <div class="col-lg-2 col-md-4 mb-3">
+                                    <label class="form-label font-weight-semibold">Total</label>
+                                    <div class="item-total-box">
                                         $<span class="item-total">@(Model.Items[i].Quantity * Model.Items[i].UnitPrice)</span>
                                     </div>
                                 </div>
                             </div>
+
+                            @if (i > 0)
+                            {
+                                <div class="text-right mt-1">
+                                    <button type="button" class="btn btn-outline-danger btn-sm remove-item">
+                                        <i class="fas fa-trash mr-1"></i> Remove
+                                    </button>
+                                </div>
+                            }
                         </div>
-                        @if (i > 0)
-                        {
-                            <button type="button" class="btn btn-danger btn-sm remove-item">Remove Item</button>
-                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body py-3">
+                <div class="row align-items-end">
+                    <div class="col-md-4 ml-md-auto mb-3">
+                        @Html.LabelFor(model => model.Discount, new { @class = "form-label font-weight-semibold" })
+                        @Html.TextBoxFor(model => model.Discount, new { @class = "form-control custom-input", type = "number", step = "0.01", min = "0", value = "0" })
+                        @Html.ValidationMessageFor(model => model.Discount, "", new { @class = "text-danger small d-block mt-1" })
                     </div>
                 </div>
+
+                <hr class="my-2" />
+
+                <div class="text-right">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save mr-1"></i> Create Invoice
+                    </button>
+                    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-outline-secondary px-4 ml-2" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .custom-input {
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid #d6dbe1;
+            font-size: 0.95rem;
+            box-shadow: none;
+            transition: all 0.2s ease-in-out;
+        }
+
+            .custom-input:focus,
+            .custom-textarea:focus {
+                border-color: #80bdff;
+                box-shadow: 0 0 0 0.15rem rgba(0, 123, 255, 0.12);
             }
-        </div>
 
-        <button type="button" id="add-item" class="btn btn-success" style="margin-bottom: 20px;">
-            <i class="glyphicon glyphicon-plus"></i> Add Item
-        </button>
+        .custom-textarea {
+            border-radius: 8px;
+            border: 1px solid #d6dbe1;
+            font-size: 0.95rem;
+            resize: vertical;
+            box-shadow: none;
+            transition: all 0.2s ease-in-out;
+        }
 
-        <div class="row">
-            <div class="col-md-6 col-md-offset-6">
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Discount, htmlAttributes: new { @class = "control-label col-md-4" })
-                    <div class="col-md-8">
-                        @Html.EditorFor(model => model.Discount, new { htmlAttributes = new { @class = "form-control", type = "number", step = "0.01", min = "0", value = "0" } })
-                        @Html.ValidationMessageFor(model => model.Discount, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-            </div>
-        </div>
+        .form-label {
+            margin-bottom: 0.45rem;
+            color: #343a40;
+            font-size: 0.92rem;
+        }
 
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Create Invoice" class="btn btn-primary" />
-                @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
-            </div>
-        </div>
-    </div>
+        .item-card {
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 1rem;
+            background: #fbfcfe;
+        }
+
+        .item-total-box {
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid #d6dbe1;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        @@media (max-width: 768px) {
+            .text-right {
+                text-align: left !important;
+            }
+
+            .btn.ml-2 {
+                margin-left: 0 !important;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
 }
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+
     <script>
         $(document).ready(function () {
-            // Add new item
             $('#add-item').click(function () {
                 var index = $('#invoice-items .item-row').length;
                 var newItem = `
-                    <div class="item-row panel panel-default">
-                        <div class="panel-body">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label class="control-label">Description</label>
-                                        <input class="form-control" name="Items[${index}].Description" placeholder="Item description" required />
-                                    </div>
+                        <div class="item-row item-card mb-3">
+                            <div class="row align-items-end">
+                                <div class="col-lg-4 col-md-6 mb-3">
+                                    <label class="form-label font-weight-semibold">Description</label>
+                                    <input class="form-control custom-input" name="Items[${index}].Description" placeholder="Item description" required />
                                 </div>
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <label class="control-label">Details</label>
-                                        <input class="form-control" name="Items[${index}].Details" placeholder="Item details" />
-                                    </div>
+                                <div class="col-lg-3 col-md-6 mb-3">
+                                    <label class="form-label font-weight-semibold">Details</label>
+                                    <input class="form-control custom-input" name="Items[${index}].Details" placeholder="Item details" />
                                 </div>
-                                <div class="col-md-2">
-                                    <div class="form-group">
-                                        <label class="control-label">Quantity</label>
-                                        <input class="form-control" name="Items[${index}].Quantity" type="number" min="1" value="1" required />
-                                    </div>
+                                <div class="col-lg-1 col-md-4 mb-3">
+                                    <label class="form-label font-weight-semibold">Qty</label>
+                                    <input class="form-control custom-input" name="Items[${index}].Quantity" type="number" min="1" value="1" required />
                                 </div>
-                                <div class="col-md-2">
-                                    <div class="form-group">
-                                        <label class="control-label">Unit Price</label>
-                                        <input class="form-control" name="Items[${index}].UnitPrice" type="number" step="0.01" min="0.01" required />
-                                    </div>
+                                <div class="col-lg-2 col-md-4 mb-3">
+                                    <label class="form-label font-weight-semibold">Unit Price</label>
+                                    <input class="form-control custom-input" name="Items[${index}].UnitPrice" type="number" step="0.01" min="0.01" required />
                                 </div>
-                                <div class="col-md-1">
-                                    <div class="form-group">
-                                        <label class="control-label">Total</label>
-                                        <div class="form-control" style="background-color: #f8f9fa; height: 38px; line-height: 38px; text-align: center;">
-                                            $<span class="item-total">0.00</span>
-                                        </div>
+                                <div class="col-lg-2 col-md-4 mb-3">
+                                    <label class="form-label font-weight-semibold">Total</label>
+                                    <div class="item-total-box">
+                                        $<span class="item-total">0.00</span>
                                     </div>
                                 </div>
                             </div>
-                            <button type="button" class="btn btn-danger btn-sm remove-item">Remove Item</button>
-                        </div>
-                    </div>`;
+
+                            <div class="text-right mt-1">
+                                <button type="button" class="btn btn-outline-danger btn-sm remove-item">
+                                    <i class="fas fa-trash mr-1"></i> Remove
+                                </button>
+                            </div>
+                        </div>`;
                 $('#invoice-items').append(newItem);
             });
 
-            // Remove item
             $(document).on('click', '.remove-item', function () {
                 if ($('#invoice-items .item-row').length > 1) {
                     $(this).closest('.item-row').remove();
-                    // Reindex the remaining items
+
                     $('#invoice-items .item-row').each(function (index) {
-                        $(this).find('input, select').each(function () {
+                        $(this).find('input, select, textarea').each(function () {
                             var name = $(this).attr('name');
                             if (name) {
                                 name = name.replace(/\[\d+\]/, '[' + index + ']');
@@ -230,7 +307,6 @@
                 }
             });
 
-            // Calculate item total when quantity or price changes
             $(document).on('input', 'input[name$=".Quantity"], input[name$=".UnitPrice"]', function () {
                 var row = $(this).closest('.item-row');
                 var quantity = parseFloat(row.find('input[name$=".Quantity"]').val()) || 0;

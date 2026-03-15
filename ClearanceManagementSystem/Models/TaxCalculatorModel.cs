@@ -38,6 +38,13 @@ namespace ClearanceManagementSystem.Models
 
         [Display(Name = "Country of Origin")]
         public string OriginCountry { get; set; }
+        public string AiSuggestedHsCode { get; set; }
+        public string AiCategory { get; set; }
+        public string MatchedReferenceItem { get; set; }
+        public decimal? ReferenceUnitValue { get; set; }
+        public string ConfidenceLevel { get; set; }
+        public bool NeedsManualReview { get; set; }
+        public string AiAdvice { get; set; }
 
         // Results
         public Dictionary<string, decimal> TaxResults { get; set; }
