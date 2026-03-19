@@ -19,13 +19,17 @@ namespace ClearanceManagementSystem.Models
         [ForeignKey("InvoiceID")]
         public virtual Invoice Invoice { get; set; }
 
-       
         [Required]
         [Range(0.01, double.MaxValue, ErrorMessage = "Amount must be greater than 0")]
         public decimal AmountPaid { get; set; }
 
         [StringLength(50)]
         public string PaymentMode { get; set; } = "Zaad";
+
+        public int? PaymentAccountID { get; set; }
+
+        [ForeignKey("PaymentAccountID")]
+        public virtual PaymentAccount PaymentAccount { get; set; }
 
         [StringLength(100)]
         [Display(Name = "Transaction Reference")]
@@ -39,17 +43,13 @@ namespace ClearanceManagementSystem.Models
         [StringLength(50)]
         public string Status { get; set; } = "Completed";
 
-        // Calculated property for remaining balance
         [NotMapped]
-        public decimal RemainingBalance => Invoice?.TotalAmount - AmountPaid ?? 0;
+        public decimal RemainingBalance => (Invoice?.TotalAmount ?? 0) - AmountPaid;
 
         [NotMapped]
         public bool IsFullPayment => RemainingBalance <= 0;
 
-        // Display property instead of ReceiptNo
         [NotMapped]
         public string DisplayId => $"RCP-{ReceiptID:D4}";
-
-
     }
 }

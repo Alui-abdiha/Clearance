@@ -1,6 +1,7 @@
 ﻿using ClearanceManagementSystem.Models;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 
@@ -18,7 +19,10 @@ namespace ClearanceManagementSystem.Controllers
                 ViewBag.TotalOrders = _context.Orders.Count();
                 ViewBag.TotalClients = _context.Clients.Count();
                 ViewBag.TotalShippingLines = _context.ShippingLines.Count();
-                ViewBag.TotalRevenue = CalculateTotalRevenueFromDatabase();
+
+                ViewBag.TotalIncome = CalculateTotalIncome();
+                ViewBag.TotalExpense = CalculateTotalExpense();
+                ViewBag.NetProfit = CalculateNetProfit();
 
                 return View();
             }
@@ -37,14 +41,18 @@ namespace ClearanceManagementSystem.Controllers
                 var totalOrders = _context.Orders.Count();
                 var totalClients = _context.Clients.Count();
                 var totalShippingLines = _context.ShippingLines.Count();
-                var totalRevenue = CalculateTotalRevenueFromDatabase();
+
+                var totalIncome = CalculateTotalIncome();
+                var totalExpense = CalculateTotalExpense();
+                var netProfit = totalIncome - totalExpense;
 
                 var orderTrend = CalculateOrderTrend();
                 var clientTrend = CalculateClientTrend();
-                var revenueTrend = CalculateRevenueTrend();
+                var incomeTrend = CalculateIncomeTrend();
+                var expenseTrend = CalculateExpenseTrend();
 
                 var recentOrders = _context.Orders
-                    .Include("Client")
+                    .Include(o => o.Client)
                     .OrderByDescending(o => o.OrderDate)
                     .Take(10)
                     .ToList()
@@ -61,6 +69,9 @@ namespace ClearanceManagementSystem.Controllers
                 var allOrders = _context.Orders.ToList();
                 var statusSummary = CalculateOrderStatusSummary(allOrders);
                 var ordersChartData = GetOrdersChartData();
+                var incomeExpenseChartData = GetIncomeExpenseChartData();
+                var profitPerOrder = GetProfitPerOrder();
+                var monthlyExpenseSummary = GetMonthlyExpenseSummary();
                 var activities = GetRecentActivitiesFromDatabase();
 
                 return Json(new
@@ -71,14 +82,20 @@ namespace ClearanceManagementSystem.Controllers
                         totalOrders,
                         totalClients,
                         totalShippingLines,
-                        totalRevenue,
+                        totalIncome,
+                        totalExpense,
+                        netProfit,
                         orderTrend,
                         clientTrend,
-                        revenueTrend
+                        incomeTrend,
+                        expenseTrend
                     },
                     recentOrders,
                     statusSummary,
                     ordersChartData,
+                    incomeExpenseChartData,
+                    profitPerOrder,
+                    monthlyExpenseSummary,
                     activity = activities
                 }, JsonRequestBehavior.AllowGet);
             }
@@ -93,18 +110,37 @@ namespace ClearanceManagementSystem.Controllers
             }
         }
 
-        private decimal CalculateTotalRevenueFromDatabase()
+        private decimal CalculateTotalIncome()
         {
             try
             {
-                return _context.Invoices.Any()
-                    ? (_context.Invoices.Sum(i => (decimal?)i.TotalAmount) ?? 0)
-                    : 0;
+                return _context.AccountingTransactions
+                    .Where(t => t.TransactionType == "Income")
+                    .Sum(t => (decimal?)t.Amount) ?? 0;
             }
             catch
             {
                 return 0;
             }
+        }
+
+        private decimal CalculateTotalExpense()
+        {
+            try
+            {
+                return _context.AccountingTransactions
+                    .Where(t => t.TransactionType == "Expense")
+                    .Sum(t => (decimal?)t.Amount) ?? 0;
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        private decimal CalculateNetProfit()
+        {
+            return CalculateTotalIncome() - CalculateTotalExpense();
         }
 
         private int CalculateOrderTrend()
@@ -159,25 +195,59 @@ namespace ClearanceManagementSystem.Controllers
             }
         }
 
-        private int CalculateRevenueTrend()
+        private int CalculateIncomeTrend()
         {
             try
             {
                 var now = DateTime.Now;
                 var lastMonth = now.AddMonths(-1);
 
-                var currentMonthRevenue = _context.Invoices
-                    .Where(i => i.InvoiceDate.Month == now.Month && i.InvoiceDate.Year == now.Year)
-                    .Sum(i => (decimal?)i.TotalAmount) ?? 0;
+                var currentMonthIncome = _context.AccountingTransactions
+                    .Where(t => t.TransactionType == "Income"
+                             && t.TransactionDate.Month == now.Month
+                             && t.TransactionDate.Year == now.Year)
+                    .Sum(t => (decimal?)t.Amount) ?? 0;
 
-                var lastMonthRevenue = _context.Invoices
-                    .Where(i => i.InvoiceDate.Month == lastMonth.Month && i.InvoiceDate.Year == lastMonth.Year)
-                    .Sum(i => (decimal?)i.TotalAmount) ?? 0;
+                var lastMonthIncome = _context.AccountingTransactions
+                    .Where(t => t.TransactionType == "Income"
+                             && t.TransactionDate.Month == lastMonth.Month
+                             && t.TransactionDate.Year == lastMonth.Year)
+                    .Sum(t => (decimal?)t.Amount) ?? 0;
 
-                if (lastMonthRevenue == 0)
-                    return currentMonthRevenue > 0 ? 100 : 0;
+                if (lastMonthIncome == 0)
+                    return currentMonthIncome > 0 ? 100 : 0;
 
-                return (int)(((currentMonthRevenue - lastMonthRevenue) / lastMonthRevenue) * 100);
+                return (int)(((currentMonthIncome - lastMonthIncome) / lastMonthIncome) * 100);
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        private int CalculateExpenseTrend()
+        {
+            try
+            {
+                var now = DateTime.Now;
+                var lastMonth = now.AddMonths(-1);
+
+                var currentMonthExpense = _context.AccountingTransactions
+                    .Where(t => t.TransactionType == "Expense"
+                             && t.TransactionDate.Month == now.Month
+                             && t.TransactionDate.Year == now.Year)
+                    .Sum(t => (decimal?)t.Amount) ?? 0;
+
+                var lastMonthExpense = _context.AccountingTransactions
+                    .Where(t => t.TransactionType == "Expense"
+                             && t.TransactionDate.Month == lastMonth.Month
+                             && t.TransactionDate.Year == lastMonth.Year)
+                    .Sum(t => (decimal?)t.Amount) ?? 0;
+
+                if (lastMonthExpense == 0)
+                    return currentMonthExpense > 0 ? 100 : 0;
+
+                return (int)(((currentMonthExpense - lastMonthExpense) / lastMonthExpense) * 100);
             }
             catch
             {
@@ -255,16 +325,11 @@ namespace ClearanceManagementSystem.Controllers
                     .ToList();
 
                 var orders = _context.Orders
-                    .Where(o => o.OrderDate >= startDate)
+                    .Where(o => DbFunctions.TruncateTime(o.OrderDate) >= DbFunctions.TruncateTime(startDate))
                     .ToList();
 
-                var labels = last7Days
-                    .Select(d => d.ToString("ddd"))
-                    .ToArray();
-
-                var data = last7Days
-                    .Select(d => orders.Count(o => o.OrderDate.Date == d.Date))
-                    .ToArray();
+                var labels = last7Days.Select(d => d.ToString("ddd")).ToArray();
+                var data = last7Days.Select(d => orders.Count(o => o.OrderDate.Date == d.Date)).ToArray();
 
                 return new
                 {
@@ -282,61 +347,210 @@ namespace ClearanceManagementSystem.Controllers
             }
         }
 
+        private object GetIncomeExpenseChartData()
+        {
+            try
+            {
+                var last6Months = Enumerable.Range(0, 6)
+                    .Select(i => DateTime.Now.AddMonths(-5 + i))
+                    .ToList();
+
+                var labels = last6Months
+                    .Select(d => d.ToString("MMM"))
+                    .ToArray();
+
+                var incomeData = last6Months
+                    .Select(m => _context.AccountingTransactions
+                        .Where(t => t.TransactionType == "Income"
+                                 && t.TransactionDate.Month == m.Month
+                                 && t.TransactionDate.Year == m.Year)
+                        .Sum(t => (decimal?)t.Amount) ?? 0)
+                    .ToArray();
+
+                var expenseData = last6Months
+                    .Select(m => _context.AccountingTransactions
+                        .Where(t => t.TransactionType == "Expense"
+                                 && t.TransactionDate.Month == m.Month
+                                 && t.TransactionDate.Year == m.Year)
+                        .Sum(t => (decimal?)t.Amount) ?? 0)
+                    .ToArray();
+
+                return new
+                {
+                    labels,
+                    incomeData,
+                    expenseData
+                };
+            }
+            catch
+            {
+                return new
+                {
+                    labels = new[] { "Jan", "Feb", "Mar", "Apr", "May", "Jun" },
+                    incomeData = new decimal[] { 0, 0, 0, 0, 0, 0 },
+                    expenseData = new decimal[] { 0, 0, 0, 0, 0, 0 }
+                };
+            }
+        }
+
+        private object GetProfitPerOrder()
+        {
+            try
+            {
+                var orders = _context.Orders
+                    .Include(o => o.Client)
+                    .ToList();
+
+                var result = orders.Select(o =>
+                {
+                    var expense = _context.OrderExpenses
+                        .Where(e => e.OrderId == o.OrderId)
+                        .Sum(e => (decimal?)e.Amount) ?? 0;
+
+                    var income = _context.AccountingTransactions
+                        .Where(t => t.TransactionType == "Income" && t.OrderId == o.OrderId)
+                        .Sum(t => (decimal?)t.Amount) ?? 0;
+
+                    return new
+                    {
+                        orderId = o.OrderId,
+                        clientName = o.Client != null ? o.Client.ClientName : "Unknown",
+                        income,
+                        expense,
+                        profit = income - expense
+                    };
+                })
+                .OrderByDescending(x => x.profit)
+                .Take(10)
+                .ToList();
+
+                return result;
+            }
+            catch
+            {
+                return new List<object>();
+            }
+        }
+
+        private object GetMonthlyExpenseSummary()
+        {
+            try
+            {
+                var data = _context.OrderExpenses
+                    .GroupBy(e => new { e.ExpenseDate.Year, e.ExpenseDate.Month })
+                    .Select(g => new
+                    {
+                        year = g.Key.Year,
+                        month = g.Key.Month,
+                        total = g.Sum(x => x.Amount)
+                    })
+                    .OrderByDescending(x => x.year)
+                    .ThenByDescending(x => x.month)
+                    .Take(6)
+                    .ToList();
+
+                return data;
+            }
+            catch
+            {
+                return new List<object>();
+            }
+        }
+
         private List<object> GetRecentActivitiesFromDatabase()
         {
-            var activities = new List<object>();
+            var activities = new List<ActivityItem>();
 
             try
             {
                 var recentOrders = _context.Orders
-                    .Include("Client")
+                    .Include(o => o.Client)
                     .OrderByDescending(o => o.OrderDate)
                     .Take(5)
                     .ToList();
 
                 foreach (var order in recentOrders)
                 {
-                    activities.Add(new
+                    activities.Add(new ActivityItem
                     {
-                        icon = "file-invoice",
-                        color = "success",
-                        description = $"Order #{order.OrderId} created for {order.Client?.ClientName ?? "Client"}",
-                        timeAgo = GetTimeAgo(order.OrderDate)
+                        Icon = "file-invoice",
+                        Color = "success",
+                        Description = $"Order #{order.OrderId} created for {order.Client?.ClientName ?? "Client"}",
+                        TimeAgo = GetTimeAgo(order.OrderDate),
+                        SortDate = order.OrderDate
                     });
                 }
 
                 var recentInvoices = _context.Invoices
-                    .Include("Client")
+                    .Include(i => i.Client)
                     .OrderByDescending(i => i.CreatedAt)
                     .Take(5)
                     .ToList();
 
                 foreach (var invoice in recentInvoices)
                 {
-                    activities.Add(new
+                    activities.Add(new ActivityItem
                     {
-                        icon = "file-invoice-dollar",
-                        color = "primary",
-                        description = $"Invoice {invoice.InvoiceNo} created for {invoice.Client?.ClientName ?? "Client"}",
-                        timeAgo = GetTimeAgo(invoice.CreatedAt)
+                        Icon = "file-invoice-dollar",
+                        Color = "primary",
+                        Description = $"Invoice {invoice.InvoiceNo} created for {invoice.Client?.ClientName ?? "Client"}",
+                        TimeAgo = GetTimeAgo(invoice.CreatedAt),
+                        SortDate = invoice.CreatedAt
+                    });
+                }
+
+                var recentReceipts = _context.Receipts
+                    .Include(r => r.Invoice)
+                    .OrderByDescending(r => r.CreatedAt)
+                    .Take(5)
+                    .ToList();
+
+                foreach (var receipt in recentReceipts)
+                {
+                    activities.Add(new ActivityItem
+                    {
+                        Icon = "money-bill-wave",
+                        Color = "info",
+                        Description = $"Receipt #{receipt.ReceiptID} received payment of ${receipt.AmountPaid:N2}",
+                        TimeAgo = GetTimeAgo(receipt.CreatedAt),
+                        SortDate = receipt.CreatedAt
+                    });
+                }
+
+                var recentExpenses = _context.OrderExpenses
+                    .OrderByDescending(e => e.CreatedAt)
+                    .Take(5)
+                    .ToList();
+
+                foreach (var expense in recentExpenses)
+                {
+                    activities.Add(new ActivityItem
+                    {
+                        Icon = "wallet",
+                        Color = "danger",
+                        Description = $"Expense '{expense.Title}' added: ${expense.Amount:N2}",
+                        TimeAgo = GetTimeAgo(expense.CreatedAt),
+                        SortDate = expense.CreatedAt
                     });
                 }
 
                 return activities
-                    .OrderBy(a => ExtractMinutesAgo(a))
-                    .Take(8)
+                    .OrderByDescending(a => a.SortDate)
+                    .Take(10)
+                    .Select(a => new
+                    {
+                        icon = a.Icon,
+                        color = a.Color,
+                        description = a.Description,
+                        timeAgo = a.TimeAgo
+                    })
                     .Cast<object>()
                     .ToList();
             }
             catch
             {
-                return activities;
+                return new List<object>();
             }
-        }
-
-        private int ExtractMinutesAgo(object activity)
-        {
-            return 0;
         }
 
         private string GetTimeAgo(DateTime date)
@@ -361,6 +575,15 @@ namespace ClearanceManagementSystem.Controllers
                 _context.Dispose();
 
             base.Dispose(disposing);
+        }
+
+        private class ActivityItem
+        {
+            public string Icon { get; set; }
+            public string Color { get; set; }
+            public string Description { get; set; }
+            public string TimeAgo { get; set; }
+            public DateTime SortDate { get; set; }
         }
     }
 }

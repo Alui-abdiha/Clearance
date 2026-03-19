@@ -241,6 +241,8 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AccountingController.cs" />
+    <Compile Include="Controllers\CapitalEntryController.cs" />
     <Compile Include="Controllers\ClientsController.cs" />
     <Compile Include="Controllers\CustomValuationController.cs" />
     <Compile Include="Controllers\DashboardController.cs" />
@@ -268,10 +270,12 @@
       <DependentUpon>202603141630415_AddCustomValuationReferences.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\AccountingTransaction.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
     <Compile Include="Models\AiValuationResult.cs" />
     <Compile Include="Models\AppDbContext.cs" />
     <Compile Include="Models\BillOfLading.cs" />
+    <Compile Include="Models\CapitalEntry.cs" />
     <Compile Include="Models\Client.cs" />
     <Compile Include="Models\Container.cs" />
     <Compile Include="Models\CreateOrderViewModel.cs" />
@@ -280,6 +284,7 @@
     <Compile Include="Models\DashboardViewMModel.cs" />
     <Compile Include="Models\Employee.cs" />
     <Compile Include="Models\EmployeeViewModel.cs" />
+    <Compile Include="Models\ExpenseAttachment.cs" />
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\Invoice.cs" />
     <Compile Include="Models\InvoiceItems.cs" />
@@ -287,10 +292,12 @@
     <Compile Include="Models\ManageViewModels.cs" />
     <Compile Include="Models\Order.cs" />
     <Compile Include="Models\OrderExpense.cs" />
+    <Compile Include="Models\OrderProfitViewModel.cs" />
     <Compile Include="Models\PackingListExtractedRow.cs" />
     <Compile Include="Models\PackingListItem.cs" />
     <Compile Include="Models\PackingListResultViewModel.cs" />
     <Compile Include="Models\PackingListUpload.cs" />
+    <Compile Include="Models\PaymentAccount.cs" />
     <Compile Include="Models\Quotation.cs" />
     <Compile Include="Models\QuotationItem.cs" />
     <Compile Include="Models\QuotationViewModel.cs" />
@@ -455,6 +462,11 @@
     <Content Include="Views\OrderExpenses\Create.cshtml" />
     <Content Include="Views\OrderExpenses\Edit.cshtml" />
     <Content Include="Views\OrderExpenses\Delete.cshtml" />
+    <Content Include="Views\Accounting\Index.cshtml" />
+    <Content Include="Views\OrderExpenses\MonthlyReport.cshtml" />
+    <Content Include="Views\CapitalEntry\Create.cshtml" />
+    <Content Include="Views\CapitalEntries\Create.cshtml" />
+    <Content Include="Views\CapitalEntries\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

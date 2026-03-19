@@ -22,6 +22,7 @@ namespace ClearanceManagementSystem.Controllers
             var receipts = _context.Receipts
                 .Include(r => r.Invoice)
                 .Include(r => r.Invoice.Client)
+                .Include(r => r.PaymentAccount)
                 .OrderByDescending(r => r.ReceiptDate)
                 .ToList();
 
@@ -31,24 +32,12 @@ namespace ClearanceManagementSystem.Controllers
         // GET: Receipt/Create
         public ActionResult Create(int? invoiceId)
         {
-            // Get unpaid or partially paid invoices
-            var unpaidInvoices = _context.Invoices
-                .Include(i => i.Client)
-                .Where(i => i.Status == "Pending" || i.Status == "Partial")
-                .ToList();
-
-            // Create SelectList with proper display
-            ViewBag.Invoices = new SelectList(unpaidInvoices.Select(i => new  // Fixed: Changed from 1 => new
-            {
-                InvoiceID = i.InvoiceID,
-                DisplayText = $"{i.InvoiceNo} - {(i.Client != null ? i.Client.ClientName : "No Client")} - ${i.TotalAmount:F2} ({i.Status})"  // Added null check
-            }), "InvoiceID", "DisplayText");
-
+            LoadInvoiceDropdown();
+            LoadPaymentAccountDropdown();
 
             var model = new ReceiptViewModel
             {
-                ReceiptDate = DateTime.Now,
-                PaymentMode = "Zaad"
+                ReceiptDate = DateTime.Now
             };
 
             if (invoiceId.HasValue)
@@ -64,18 +53,9 @@ namespace ClearanceManagementSystem.Controllers
                     model.InvoiceTotal = invoice.TotalAmount;
                     model.PreviousPayments = invoice.Receipts?.Sum(r => r.AmountPaid) ?? 0;
                     model.RemainingBalance = model.InvoiceTotal - model.PreviousPayments;
-                    model.AmountPaid = model.RemainingBalance; // Default to full payment
+                    model.AmountPaid = model.RemainingBalance;
                 }
             }
-
-            ViewBag.PaymentModes = new SelectList(new[]
-            {
-        "Zaad",
-        "E-Dahab",
-        "Cash",
-        "Bank Transfer",
-        "Credit Card"
-    });
 
             return View(model);
         }
@@ -91,12 +71,25 @@ namespace ClearanceManagementSystem.Controllers
                 {
                     try
                     {
+                        var selectedAccount = model.PaymentAccountID.HasValue
+                            ? _context.PaymentAccounts.FirstOrDefault(x => x.PaymentAccountID == model.PaymentAccountID.Value)
+                            : null;
+
+                        if (model.PaymentAccountID.HasValue && selectedAccount == null)
+                        {
+                            ModelState.AddModelError("PaymentAccountID", "Selected payment account was not found.");
+                            LoadInvoiceDropdown(model.InvoiceID);
+                            LoadPaymentAccountDropdown(model.PaymentAccountID);
+                            return View(model);
+                        }
+
                         var receipt = new Receipt
                         {
                             ReceiptDate = model.ReceiptDate,
                             InvoiceID = model.InvoiceID,
                             AmountPaid = model.AmountPaid,
-                            PaymentMode = model.PaymentMode,
+                            PaymentMode = selectedAccount != null ? selectedAccount.AccountType : model.PaymentMode,
+                            PaymentAccountID = model.PaymentAccountID,
                             TransactionReference = model.TransactionReference,
                             Notes = model.Notes,
                             Status = "Completed",
@@ -104,15 +97,36 @@ namespace ClearanceManagementSystem.Controllers
                         };
 
                         _context.Receipts.Add(receipt);
+                        _context.SaveChanges();
 
-                        // Update invoice status if fully paid
+                        // Increase selected account balance
+                        if (selectedAccount != null)
+                        {
+                            selectedAccount.CurrentBalance += model.AmountPaid;
+                        }
+
+                        _context.AccountingTransactions.Add(new AccountingTransaction
+                        {
+                            TransactionDate = model.ReceiptDate,
+                            TransactionType = "Income",
+                            SourceType = "Receipt",
+                            SourceId = receipt.ReceiptID,
+                            InvoiceID = model.InvoiceID,
+                            Description = $"Receipt #{receipt.DisplayId}",
+                            Category = "Invoice Payment",
+                            Amount = model.AmountPaid,
+                            PaymentMethod = selectedAccount != null ? selectedAccount.AccountName : model.PaymentMode,
+                            CreatedAt = DateTime.Now
+                        });
+
                         var invoice = _context.Invoices
                             .Include(i => i.Receipts)
                             .FirstOrDefault(i => i.InvoiceID == model.InvoiceID);
 
                         if (invoice != null)
                         {
-                            var totalPaid = (invoice.Receipts?.Where(r => r.ReceiptID != receipt.ReceiptID).Sum(r => r.AmountPaid) ?? 0) + model.AmountPaid;
+                            var totalPaid = invoice.Receipts?.Sum(r => r.AmountPaid) ?? 0;
+
                             if (totalPaid >= invoice.TotalAmount)
                             {
                                 invoice.Status = "Paid";
@@ -120,6 +134,10 @@ namespace ClearanceManagementSystem.Controllers
                             else if (totalPaid > 0)
                             {
                                 invoice.Status = "Partial";
+                            }
+                            else
+                            {
+                                invoice.Status = "Pending";
                             }
                         }
 
@@ -132,12 +150,18 @@ namespace ClearanceManagementSystem.Controllers
                     catch (Exception ex)
                     {
                         transaction.Rollback();
-                        ModelState.AddModelError("", "An error occurred while saving: " + ex.Message);
+
+                        var message = ex.Message;
+                        if (ex.InnerException != null)
+                            message += " | " + ex.InnerException.Message;
+                        if (ex.InnerException?.InnerException != null)
+                            message += " | " + ex.InnerException.InnerException.Message;
+
+                        ModelState.AddModelError("", "An error occurred while saving: " + message);
                     }
                 }
             }
 
-            // Recalculate balances for redisplay
             if (model.InvoiceID > 0)
             {
                 var invoice = _context.Invoices
@@ -148,24 +172,13 @@ namespace ClearanceManagementSystem.Controllers
                 if (invoice != null)
                 {
                     model.InvoiceTotal = invoice.TotalAmount;
-                    model.PreviousPayments = invoice.Receipts?.Where(r => r.ReceiptID != model.ReceiptID).Sum(r => r.AmountPaid) ?? 0;
+                    model.PreviousPayments = invoice.Receipts?.Sum(r => r.AmountPaid) ?? 0;
                     model.RemainingBalance = model.InvoiceTotal - model.PreviousPayments;
                 }
             }
 
-            ViewBag.Invoices = new SelectList(_context.Invoices
-                .Include(i => i.Client)
-                .Where(i => i.Status != "Paid")
-                .ToList(), "InvoiceID", "InvoiceInfo", model.InvoiceID);
-
-            ViewBag.PaymentModes = new SelectList(new[]
-            {
-                "Zaad",
-                "E-Dahab",
-                "Cash",
-                "Bank Transfer",
-                "Credit Card"
-            }, model.PaymentMode);
+            LoadInvoiceDropdown(model.InvoiceID);
+            LoadPaymentAccountDropdown(model.PaymentAccountID);
 
             return View(model);
         }
@@ -176,6 +189,7 @@ namespace ClearanceManagementSystem.Controllers
             var receipt = _context.Receipts
                 .Include(r => r.Invoice)
                 .Include(r => r.Invoice.Client)
+                .Include(r => r.PaymentAccount)
                 .FirstOrDefault(r => r.ReceiptID == id);
 
             if (receipt == null)
@@ -193,6 +207,7 @@ namespace ClearanceManagementSystem.Controllers
             var receipt = _context.Receipts
                 .Include(r => r.Invoice)
                 .Include(r => r.Invoice.Client)
+                .Include(r => r.PaymentAccount)
                 .FirstOrDefault(r => r.ReceiptID == id);
 
             if (receipt == null)
@@ -233,6 +248,35 @@ namespace ClearanceManagementSystem.Controllers
                 previousPayments = previousPayments,
                 remainingBalance = remainingBalance
             }, JsonRequestBehavior.AllowGet);
+        }
+
+        private void LoadInvoiceDropdown(int? selectedInvoiceId = null)
+        {
+            var unpaidInvoices = _context.Invoices
+                .Include(i => i.Client)
+                .Where(i => i.Status == "Pending" || i.Status == "Partial")
+                .ToList();
+
+            ViewBag.Invoices = new SelectList(unpaidInvoices.Select(i => new
+            {
+                InvoiceID = i.InvoiceID,
+                DisplayText = $"{i.InvoiceNo} - {(i.Client != null ? i.Client.ClientName : "No Client")} - ${i.TotalAmount:F2} ({i.Status})"
+            }), "InvoiceID", "DisplayText", selectedInvoiceId);
+        }
+
+        private void LoadPaymentAccountDropdown(int? selectedPaymentAccountId = null)
+        {
+            var accounts = _context.PaymentAccounts
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.AccountType)
+                .ThenBy(x => x.AccountName)
+                .ToList();
+
+            ViewBag.PaymentAccounts = new SelectList(accounts.Select(x => new
+            {
+                PaymentAccountID = x.PaymentAccountID,
+                DisplayText = x.AccountName + " (" + x.AccountType + ") - Balance: $" + x.CurrentBalance
+            }), "PaymentAccountID", "DisplayText", selectedPaymentAccountId);
         }
 
         protected override void Dispose(bool disposing)

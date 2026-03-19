@@ -30,14 +30,23 @@
                         @Html.ValidationMessageFor(model => model.InvoiceID, "", new { @class = "text-danger" })
                     </div>
                 </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PaymentAccountID, "Receive Into Account", htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.DropDownListFor(model => model.PaymentAccountID, (SelectList)ViewBag.PaymentAccounts, "-- Select Account --", new { @class = "form-control", @onchange = "updatePaymentMode()" })
+                        @Html.ValidationMessageFor(model => model.PaymentAccountID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
             </div>
 
             <div class="col-md-6">
                 <div class="form-group">
                     @Html.LabelFor(model => model.PaymentMode, htmlAttributes: new { @class = "control-label col-md-4" })
                     <div class="col-md-8">
-                        @Html.DropDownListFor(model => model.PaymentMode, (SelectList)ViewBag.PaymentModes, new { @class = "form-control" })
+                        @Html.TextBoxFor(model => model.PaymentMode, new { @class = "form-control", @readonly = "readonly", id = "PaymentMode" })
                         @Html.ValidationMessageFor(model => model.PaymentMode, "", new { @class = "text-danger" })
+                        <small class="text-muted">This is filled automatically from the selected account.</small>
                     </div>
                 </div>
 
@@ -59,7 +68,6 @@
             </div>
         </div>
 
-        <!-- Invoice Details -->
         <div id="invoice-details" class="panel panel-info" style="display: none;">
             <div class="panel-heading">
                 <h4 class="panel-title">Invoice Details</h4>
@@ -128,7 +136,6 @@
             var remainingBalance = parseFloat($('#remaining-balance').text().replace('$', '')) || 0;
             var amountPaid = parseFloat($('#AmountPaid').val()) || 0;
             var newBalance = remainingBalance - amountPaid;
-            $('#new-balance').text('$' + newBalance.toFixed(2));
 
             if (newBalance <= 0) {
                 $('#new-balance').css('color', '#28a745').text('Paid in Full');
@@ -137,12 +144,38 @@
             }
         }
 
+        function updatePaymentMode() {
+            var selectedText = $('#PaymentAccountID option:selected').text();
+
+            if (!selectedText || selectedText === '-- Select Account --') {
+                $('#PaymentMode').val('');
+                return;
+            }
+
+            var mode = '';
+
+            if (selectedText.indexOf('(Zaad)') !== -1) {
+                mode = 'Zaad';
+            } else if (selectedText.indexOf('(E-Dahab)') !== -1) {
+                mode = 'E-Dahab';
+            } else if (selectedText.indexOf('(Bank)') !== -1) {
+                mode = 'Bank';
+            } else if (selectedText.indexOf('(Cash)') !== -1) {
+                mode = 'Cash';
+            }
+
+            $('#PaymentMode').val(mode);
+        }
+
         $(document).ready(function () {
             $('#AmountPaid').on('input', updateNewBalance);
 
-            // Initialize if invoice is preselected
             if ($('#InvoiceID').val()) {
                 updateInvoiceDetails();
+            }
+
+            if ($('#PaymentAccountID').val()) {
+                updatePaymentMode();
             }
         });
     </script>

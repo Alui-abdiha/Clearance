@@ -21,9 +21,11 @@ namespace ClearanceManagementSystem.Models
         [Display(Name = "Amount Paid")]
         public decimal AmountPaid { get; set; }
 
-        [Required(ErrorMessage = "Payment mode is required")]
         [Display(Name = "Payment Mode")]
         public string PaymentMode { get; set; } = "Zaad";
+
+        [Display(Name = "Receive Into Account")]
+        public int? PaymentAccountID { get; set; }
 
         [Display(Name = "Transaction Reference")]
         public string TransactionReference { get; set; }
@@ -31,7 +33,6 @@ namespace ClearanceManagementSystem.Models
         [Display(Name = "Notes")]
         public string Notes { get; set; }
 
-        // Display only properties
         [Display(Name = "Invoice Total")]
         public decimal InvoiceTotal { get; set; }
 
@@ -44,7 +45,6 @@ namespace ClearanceManagementSystem.Models
         [Display(Name = "New Balance")]
         public decimal NewBalance => RemainingBalance - AmountPaid;
 
-        // Display property for receipt identification
         [Display(Name = "Receipt ID")]
         public string DisplayId => ReceiptID > 0 ? $"RCP-{ReceiptID:D4}" : "New Receipt";
     }

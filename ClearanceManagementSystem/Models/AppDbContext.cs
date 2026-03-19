@@ -27,7 +27,12 @@ namespace ClearanceManagementSystem.Models
         public DbSet<CustomValuationReference> CustomValuationReferences { get; set; }
         public DbSet<PackingListUpload> PackingListUploads { get; set; }
         public DbSet<PackingListItem> PackingListItems { get; set; }
+
         public DbSet<OrderExpense> OrderExpenses { get; set; }
+        public DbSet<ExpenseAttachment> ExpenseAttachments { get; set; }
+        public DbSet<AccountingTransaction> AccountingTransactions { get; set; }
+        public DbSet<CapitalEntry> CapitalEntries { get; set; }
+        public DbSet<PaymentAccount> PaymentAccounts { get; set; }
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
