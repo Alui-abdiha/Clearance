@@ -1,0 +1,66 @@
+﻿@model IEnumerable<ClearanceManagementSystem.Models.OrderExpense>
+
+@{
+    ViewBag.Title = "Order Expenses";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Order Expenses</h2>
+        @Html.ActionLink("Add Expense", "Create", new { orderId = ViewBag.OrderId }, new { @class = "btn btn-success" })
+    </div>
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <h5 class="mb-0">Total Expense: <strong>$@String.Format("{0:N2}", ViewBag.TotalExpense)</strong></h5>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Order ID</th>
+                        <th>Category</th>
+                        <th>Title</th>
+                        <th>Paid To</th>
+                        <th>Payment Method</th>
+                        <th>Reference No</th>
+                        <th>Amount</th>
+                        <th width="180">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.ExpenseDate.ToString("yyyy-MM-dd")</td>
+                                <td>@item.OrderId</td>
+                                <td>@item.ExpenseCategory</td>
+                                <td>@item.Title</td>
+                                <td>@item.PaidTo</td>
+                                <td>@item.PaymentMethod</td>
+                                <td>@item.ReferenceNo</td>
+                                <td>$@item.Amount.ToString("N2")</td>
+                                <td>
+                                    @Html.ActionLink("Edit", "Edit", new { id = item.OrderExpenseID }, new { @class = "btn btn-warning btn-sm mr-1" })
+                                    @Html.ActionLink("Delete", "Delete", new { id = item.OrderExpenseID }, new { @class = "btn btn-danger btn-sm" })
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center text-muted">No expenses found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

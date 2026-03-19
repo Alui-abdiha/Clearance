@@ -47,6 +47,10 @@
                                 @Html.ActionLink("Details", "Details", new { id = item.OrderId }, new { @class = "btn btn-sm btn-info text-white" })
                                 @Html.ActionLink("Delete", "Delete", new { id = item.OrderId }, new { @class = "btn btn-sm btn-danger" })
                             </td>
+                            <td>
+                                @Html.ActionLink("Expenses", "Index", "OrderExpenses", new { orderId = item.OrderId }, new { @class = "btn btn-sm btn-info" })
+                                @Html.ActionLink("Add Expense", "Create", "OrderExpenses", new { orderId = item.OrderId }, new { @class = "btn btn-sm btn-success" })
+                            </td>
                         </tr>
                     }
                 }

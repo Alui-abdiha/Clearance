@@ -249,6 +249,7 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\InvoiceController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\OrderExpensesController.cs" />
     <Compile Include="Controllers\OrdersController.cs" />
     <Compile Include="Controllers\PackingListController.cs" />
     <Compile Include="Controllers\QuotationsController.cs" />
@@ -285,6 +286,7 @@
     <Compile Include="Models\InvoiceViewModel.cs" />
     <Compile Include="Models\ManageViewModels.cs" />
     <Compile Include="Models\Order.cs" />
+    <Compile Include="Models\OrderExpense.cs" />
     <Compile Include="Models\PackingListExtractedRow.cs" />
     <Compile Include="Models\PackingListItem.cs" />
     <Compile Include="Models\PackingListResultViewModel.cs" />
@@ -449,6 +451,10 @@
     <Content Include="Views\CustomValuation\Import.cshtml" />
     <Content Include="Views\CustomValuation\Index.cshtml" />
     <Content Include="Views\PackingList\Review.cshtml" />
+    <Content Include="Views\OrderExpenses\Index.cshtml" />
+    <Content Include="Views\OrderExpenses\Create.cshtml" />
+    <Content Include="Views\OrderExpenses\Edit.cshtml" />
+    <Content Include="Views\OrderExpenses\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
