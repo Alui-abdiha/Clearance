@@ -80,9 +80,7 @@ namespace ClearanceManagementSystem.Models
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
         public string ConfirmPassword { get; set; }
 
-        // Add Role property
-        [Required(ErrorMessage = "Please select a role")]
-        [Display(Name = "Role")]
+      
         public string Role { get; set; }
     }
 

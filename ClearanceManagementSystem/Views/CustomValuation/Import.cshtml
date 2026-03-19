@@ -7,6 +7,13 @@
 <div class="container mt-4">
     <h2 class="mb-4">Import Valuation Book</h2>
 
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
     @if (!ViewData.ModelState.IsValid)
     {
         <div class="alert alert-danger">
@@ -36,7 +43,8 @@
 
         <div class="form-group mb-3">
             <label>
-                <input type="checkbox" name="replaceExisting" value="true" @(Model.ReplaceExisting ? "checked" : "") />
+                <input type="checkbox" name="replaceExisting" value="true"
+                       @(Model != null && Model.ReplaceExisting ? "checked" : "") />
                 Replace existing valuation records
             </label>
         </div>

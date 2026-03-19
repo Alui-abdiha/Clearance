@@ -37,10 +37,9 @@
             border-radius: var(--border-radius);
             box-shadow: var(--shadow);
             overflow: hidden;
-            max-width: 1000px;
+            max-width: 500px;
             width: 100%;
             margin: 0 auto;
-           
         }
 
         .login-header {
@@ -49,22 +48,21 @@
             padding: 25px 30px;
         }
 
-        .login-header h2 {
-            margin: 0;
-            font-weight: 600;
-            font-size: 1.8rem;
-        }
+            .login-header h2 {
+                margin: 0;
+                font-weight: 600;
+                font-size: 1.8rem;
+            }
 
-        .login-header h4 {
-            margin: 10px 0 0 0;
-            font-weight: 400;
-            opacity: 0.9;
-            font-size: 1rem;
-        }
+            .login-header h4 {
+                margin: 10px 0 0 0;
+                font-weight: 400;
+                opacity: 0.9;
+                font-size: 1rem;
+            }
 
         .login-body {
             padding: 40px;
-            margin-left:30%;
         }
 
         .form-control {
@@ -74,10 +72,10 @@
             transition: all 0.3s;
         }
 
-        .form-control:focus {
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
-        }
+            .form-control:focus {
+                border-color: var(--secondary-color);
+                box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            }
 
         .form-label {
             font-weight: 600;
@@ -97,96 +95,10 @@
             margin-top: 10px;
         }
 
-        .btn-login:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
-        }
-
-        .social-login {
-            background: var(--light-bg);
-            border-radius: var(--border-radius);
-            padding: 25px;
-            height: 100%;
-        }
-
-        .social-login h5 {
-            color: var(--primary-color);
-            font-weight: 600;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            background: white;
-            color: var(--primary-color);
-            font-weight: 600;
-            transition: all 0.3s;
-            margin-bottom: 10px;
-            width: 100%;
-        }
-
-        .social-btn:hover {
-            border-color: var(--secondary-color);
-            transform: translateY(-2px);
-            text-decoration: none;
-        }
-
-        .social-btn i {
-            margin-right: 10px;
-            font-size: 1.2rem;
-        }
-
-        .checkbox label {
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            color: #666;
-        }
-
-        .checkbox input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            margin-right: 8px;
-            cursor: pointer;
-        }
-
-        .register-link {
-            text-align: center;
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
-
-        .register-link a {
-            color: var(--secondary-color);
-            font-weight: 600;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .register-link a:hover {
-            color: var(--primary-color);
-            text-decoration: underline;
-        }
-
-        .validation-summary-errors {
-            background: #fee;
-            border-left: 4px solid #dc3545;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-        }
-
-        .field-validation-error {
-            font-size: 0.875rem;
-            margin-top: 5px;
-        }
+            .btn-login:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+            }
 
         .form-group {
             margin-bottom: 1.5rem;
@@ -196,27 +108,41 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 50px;
-            height: 50px;
+            width: 55px;
+            height: 55px;
             background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
             color: white;
             border-radius: 50%;
-            margin-bottom: 20px;
+            margin: 0 auto 20px;
             font-size: 1.5rem;
-            margin-left:20%;
         }
 
-        media (max-width: 768px) {
-            .login-container {
-                margin: 20px;
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+            .register-link a {
+                color: var(--secondary-color);
+                font-weight: 600;
+                text-decoration: none;
             }
 
+                .register-link a:hover {
+                    color: var(--primary-color);
+                    text-decoration: underline;
+                }
+
+        .field-validation-error {
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+
+        @@media (max-width: 768px) {
             .login-body {
                 padding: 25px;
-            }
-
-            .social-login {
-                margin-top: 30px;
             }
         }
     </style>
@@ -229,88 +155,59 @@
         </div>
 
         <div class="login-body">
-            <div class="row">
-                <div class="col-lg-8">
-                    <section id="loginForm">
-                        <div class="login-icon">
-                            <i class="fas fa-sign-in-alt"></i>
-                        </div>
-
-                        @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form", @class = "needs-validation", novalidate = "novalidate" }))
-                        {
-                            @Html.AntiForgeryToken()
-
-                            <h5 class="mb-4">Use your account credentials</h5>
-                            <hr class="mb-4" />
-
-                            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
-
-                            <div class="form-group">
-                                @Html.LabelFor(m => m.Email, new { @class = "form-label" })
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
-                                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Enter your email address" })
-                                </div>
-                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
-                            </div>
-
-                            <div class="form-group">
-                                @Html.LabelFor(m => m.Password, new { @class = "form-label" })
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
-                                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Enter your password" })
-                                </div>
-                                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small" })
-                            </div>
-
-                            <div class="form-group">
-                                <div class="checkbox">
-                                    @Html.CheckBoxFor(m => m.RememberMe, new { @class = "form-check-input" })
-                                    @Html.LabelFor(m => m.RememberMe, new { @class = "form-check-label ms-2" })
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-login">
-                                    <i class="fas fa-sign-in-alt me-2"></i>Log in
-                                </button>
-                            </div>
-
-                            
-                        }
-                    </section>
+            <section id="loginForm">
+                <div class="login-icon">
+                    <i class="fas fa-sign-in-alt"></i>
                 </div>
 
-                <!--<div class="col-lg-4">
-                    <section id="socialLoginForm" class="social-login">
-                        <h5><i class="fas fa-users me-2"></i>Or sign in with</h5>-->
+                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form", @class = "needs-validation", novalidate = "novalidate" }))
+                {
+                    @Html.AntiForgeryToken()
 
-                    
+                    <h5 class="mb-4 text-center">Use your account credentials</h5>
+                    <hr class="mb-4" />
 
-                        <!-- Fallback social buttons if partial view doesn't render -->
-                        <!--<div class="social-buttons">
-                            <a href="#" class="social-btn">
-                                <i class="fab fa-google text-danger"></i> Google
-                            </a>
-                            <a href="#" class="social-btn">
-                                <i class="fab fa-microsoft text-primary"></i> Microsoft
-                            </a>
-                            <a href="#" class="social-btn">
-                                <i class="fab fa-facebook text-primary"></i> Facebook
-                            </a>
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Enter your email address" })
                         </div>
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                    </div>
 
-                        <div class="mt-4 pt-3 border-top">
-                            <p class="text-muted small mb-2">Secure login with:</p>
-                            <div class="d-flex justify-content-around">
-                                <span><i class="fas fa-shield-alt text-success"></i> SSL Secure</span>
-                                <span><i class="fas fa-lock text-success"></i> Encrypted</span>
-                                <span><i class="fas fa-user-check text-success"></i> Verified</span>
-                            </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Enter your password", id = "loginPassword" })
+                            <button type="button" class="btn btn-outline-secondary" id="toggleLoginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
                         </div>
-                    </section>
-                </div>-->
-            </div>
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-check">
+                            @Html.CheckBoxFor(m => m.RememberMe, new { @class = "form-check-input" })
+                            @Html.LabelFor(m => m.RememberMe, new { @class = "form-check-label ms-2" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-login">
+                            <i class="fas fa-sign-in-alt me-2"></i>Log in
+                        </button>
+                    </div>
+
+                    <div class="register-link">
+                        <p>Need an account? @Html.ActionLink("Register here", "Register", null, new { @class = "fw-bold" })</p>
+                    </div>
+                }
+            </section>
         </div>
     </div>
 
@@ -318,12 +215,10 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script>
-        // Form validation styling
-        document.addEventListener('DOMContentLoaded', function() {
-            // Add Bootstrap validation classes
+        document.addEventListener('DOMContentLoaded', function () {
             var forms = document.querySelectorAll('.needs-validation');
-            Array.prototype.slice.call(forms).forEach(function(form) {
-                form.addEventListener('submit', function(event) {
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
                     if (!form.checkValidity()) {
                         event.preventDefault();
                         event.stopPropagation();
@@ -332,24 +227,17 @@
                 }, false);
             });
 
-            // Enhance password field with show/hide toggle
-            const passwordField = document.querySelector('input[type="password"]');
-            if (passwordField) {
-                const inputGroup = passwordField.closest('.input-group');
-                if (inputGroup) {
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.className = 'btn btn-outline-secondary';
-                    toggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+            const passwordField = document.getElementById('loginPassword');
+            const toggleBtn = document.getElementById('toggleLoginPassword');
 
-                    toggleBtn.addEventListener('click', function() {
-                        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
-                        passwordField.setAttribute('type', type);
-                        this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
-                    });
-
-                    inputGroup.appendChild(toggleBtn);
-                }
+            if (passwordField && toggleBtn) {
+                toggleBtn.addEventListener('click', function () {
+                    const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordField.setAttribute('type', type);
+                    this.innerHTML = type === 'password'
+                        ? '<i class="fas fa-eye"></i>'
+                        : '<i class="fas fa-eye-slash"></i>';
+                });
             }
         });
     </script>

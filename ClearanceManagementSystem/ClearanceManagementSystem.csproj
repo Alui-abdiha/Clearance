@@ -274,6 +274,8 @@
     <Compile Include="Models\AccountViewModels.cs" />
     <Compile Include="Models\AiValuationResult.cs" />
     <Compile Include="Models\AppDbContext.cs" />
+    <Compile Include="Models\AppRoles.cs" />
+    <Compile Include="Models\App_start\IdentityRoleSeeder.cs" />
     <Compile Include="Models\BillOfLading.cs" />
     <Compile Include="Models\CapitalEntry.cs" />
     <Compile Include="Models\Client.cs" />
@@ -464,9 +466,9 @@
     <Content Include="Views\OrderExpenses\Delete.cshtml" />
     <Content Include="Views\Accounting\Index.cshtml" />
     <Content Include="Views\OrderExpenses\MonthlyReport.cshtml" />
-    <Content Include="Views\CapitalEntry\Create.cshtml" />
     <Content Include="Views\CapitalEntries\Create.cshtml" />
     <Content Include="Views\CapitalEntries\Index.cshtml" />
+    <Content Include="Views\CustomValuation\List.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
