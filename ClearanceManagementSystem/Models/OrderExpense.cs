@@ -48,6 +48,8 @@ namespace ClearanceManagementSystem.Models
         public string Status { get; set; } = "Paid";
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public string ReceiptFilePath { get; set; }
+        public string ReceiptFileName { get; set; }
 
         public virtual ICollection<ExpenseAttachment> Attachments { get; set; }
     }

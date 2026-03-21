@@ -107,6 +107,9 @@ C:\Users\alius\Desktop\project\gradution proj\ClearanceManagementSystem\obj\Debu
 C:\Users\alius\Desktop\project\gradution proj\ClearanceManagementSystem\obj\Debug\Clearanc.BBACDC37.Up2Date
 C:\Users\alius\Desktop\project\gradution proj\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.dll
 C:\Users\alius\Desktop\project\gradution proj\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.pdb
+C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.csproj.AssemblyReference.cache
+C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.csproj.GenerateResource.cache
+C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.csproj.CoreCompileInputs.cache
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\bin\ClearanceManagementSystem.dll.config
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\bin\ClearanceManagementSystem.dll
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\bin\ClearanceManagementSystem.pdb
@@ -265,10 +268,8 @@ C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\bin\Microsoft.Owin.Security.OAuth.xml
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
-C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.csproj.AssemblyReference.cache
-C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.Migrations.AddCustomValuationReferences.resources
-C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.csproj.GenerateResource.cache
-C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.csproj.CoreCompileInputs.cache
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\Clearanc.BBACDC37.Up2Date
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.dll
 C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.pdb
+C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.Migrations.202603141630415_AddCustomValuationReferences.resources
+C:\Users\alius\Desktop\project\gradution proj\4th copy\ClearanceManagementSystem\obj\Debug\ClearanceManagementSystem.Migrations.AddActivityLog.resources

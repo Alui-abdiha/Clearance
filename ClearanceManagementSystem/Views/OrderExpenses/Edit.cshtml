@@ -10,10 +10,12 @@
             <h3 class="mb-0">Edit Expense</h3>
         </div>
         <div class="card-body">
-            @using (Html.BeginForm())
+            @using (Html.BeginForm("Edit", "OrderExpenses", FormMethod.Post, new { enctype = "multipart/form-data" }))
             {
                 @Html.AntiForgeryToken()
                 @Html.HiddenFor(model => model.OrderExpenseID)
+                @Html.HiddenFor(model => model.ReceiptFilePath)
+                @Html.HiddenFor(model => model.ReceiptFileName)
 
                 <div class="form-horizontal">
                     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
@@ -84,6 +86,27 @@
                         <div class="col-md-6">
                             @Html.TextBoxFor(model => model.ExpenseDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
                             @Html.ValidationMessageFor(model => model.ExpenseDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-md-2 col-form-label">Receipt File</label>
+                        <div class="col-md-6">
+                            <input type="file" name="receiptFile" class="form-control" accept=".jpg,.jpeg,.png,.pdf" />
+
+                            @if (!string.IsNullOrEmpty(Model.ReceiptFilePath))
+                            {
+                                <div class="mt-2">
+                                    <a href="@Url.Content(Model.ReceiptFilePath)" target="_blank" class="btn btn-info btn-sm">
+                                        View Current Receipt
+                                    </a>
+                                    <span class="ml-2 text-muted">@Model.ReceiptFileName</span>
+                                </div>
+                            }
+                            else
+                            {
+                                <small class="text-muted">No receipt uploaded.</small>
+                            }
                         </div>
                     </div>
 

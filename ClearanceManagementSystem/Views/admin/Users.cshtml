@@ -1,55 +1,98 @@
-﻿@model List<ClearanceManagementSystem.Models.UserRoles>
+﻿@model IEnumerable<ClearanceManagementSystem.Models.UserRoles>
 
-<h2>User Management</h2>
-
-@if (TempData["Message"] != null)
-{
-    <div class="alert alert-success">@TempData["Message"]</div>
+@{
+    ViewBag.Title = "Users & Roles";
+    var availableRoles = ViewBag.AvailableRoles as string[];
 }
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Email</th>
-            <th>Current Roles</th>
-            <th>Assign Admin</th>
-            <th>Assign Manager</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var user in Model)
-        {
-            <tr>
-                <td>@user.Email</td>
-                <td>
-                    @foreach (var r in user.Roles)
-                    {
-                        <span class="label label-info">@r</span>
-                    }
-                </td>
+<div class="container mt-4">
+    <h2 class="mb-4">Users & Roles Management</h2>
 
-                <!-- Button to make user Admin -->
-                <td>
-                    @if (!user.Roles.Contains("Admin"))
-                    {
-                        <a href="@Url.Action("AssignRole", "Admin", new { userId = user.UserId, roleName = "Admin" })"
-                           class="btn btn-sm btn-primary">
-                            Make Admin
-                        </a>
-                    }
-                </td>
+    @if (TempData["Message"] != null)
+    {
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+    }
 
-                <!-- Button to make user Manager -->
-                <td>
-                    @if (!user.Roles.Contains("Manager"))
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">System Users</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Email</th>
+                        <th>Current Roles</th>
+                        <th style="width: 280px;">Assign Role</th>
+                        <th style="width: 220px;">Remove Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
                     {
-                        <a href="@Url.Action("AssignRole", "Admin", new { userId = user.UserId, roleName = "Manager" })"
-                           class="btn btn-sm btn-warning">
-                            Make Manager
-                        </a>
+                    <tr>
+                        <td>@user.Email</td>
+                        <td>
+                            @if (user.Roles != null && user.Roles.Any())
+                                {
+                                    foreach (var role in user.Roles)
+                                    {
+                            <span class="badge badge-primary mr-1">@role</span>
+                                    }
+                                }
+                                else
+                                {
+                            <span class="text-muted">No role assigned</span>
+                                }
+                        </td>
+                        <td>
+                            @using (Html.BeginForm("AssignRole", "Admin", FormMethod.Post))
+                                {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("userId", user.UserId)
+
+                            <div class="input-group">
+                                <select name="roleName" class="form-control" required>
+                                    <option value="">Select role</option>
+                                    @foreach (var role in availableRoles)
+                                            {
+                                    <option value="@role">@role</option>
+                                            }
+                                </select>
+                                <div class="input-group-append">
+                                    <button type="submit" class="btn btn-success">Assign</button>
+                                </div>
+                            </div>
+                                }
+                        </td>
+                        <td>
+                            @if (user.Roles != null && user.Roles.Any())
+                                {
+                                    foreach (var role in user.Roles)
+                                    {
+                                        using (Html.BeginForm("RemoveRole", "Admin", FormMethod.Post, new { @class = "d-inline-block mr-1 mb-1" }))
+                                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("userId", user.UserId)
+                            @Html.Hidden("roleName", role)
+
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                Remove @role
+                            </button>
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                            <span class="text-muted">Nothing to remove</span>
+                                }
+                        </td>
+                    </tr>
                     }
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

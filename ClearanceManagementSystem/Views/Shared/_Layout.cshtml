@@ -1,4 +1,63 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNet.Identity
+@{
+    var currentController = ViewContext.RouteData.Values["Controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["Action"]?.ToString() ?? "";
+
+    var currentUserName = User.Identity.IsAuthenticated ? User.Identity.GetUserName() : "Guest User";
+
+    var currentRole = "No Role";
+    if (User.Identity.IsAuthenticated)
+    {
+        if (User.IsInRole("Admin")) { currentRole = "Admin"; }
+        else if (User.IsInRole("Manager")) { currentRole = "Manager"; }
+        else if (User.IsInRole("Accountant")) { currentRole = "Accountant"; }
+        else if (User.IsInRole("Operations")) { currentRole = "Operations"; }
+        else if (User.IsInRole("Viewer")) { currentRole = "Viewer"; }
+    }
+
+    bool CanViewDashboard = User.Identity.IsAuthenticated;
+    bool CanViewOrders = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Operations") || User.IsInRole("Viewer");
+    bool CanViewClients = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Operations") || User.IsInRole("Viewer");
+    bool CanViewQuotations = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Operations") || User.IsInRole("Accountant") || User.IsInRole("Viewer");
+    bool CanViewInvoices = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Accountant") || User.IsInRole("Viewer");
+    bool CanViewReceipts = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Accountant") || User.IsInRole("Viewer");
+    bool CanViewEmployees = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Accountant");
+    bool CanViewSalaryPayments = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Accountant");
+    bool CanViewTax = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Operations") || User.IsInRole("Accountant") || User.IsInRole("Viewer");
+    bool CanViewCustomValuation = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Operations") || User.IsInRole("Accountant");
+    bool CanViewServices = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Operations");
+    bool CanViewServicePrices = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Operations");
+    bool CanViewShippingLines = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Operations");
+    bool CanViewAccounting = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Accountant");
+    bool CanViewAdmin = User.IsInRole("Admin");
+
+    bool IsOperationsMenuActive =
+        currentController == "Orders" ||
+        currentController == "Clients" ||
+        currentController == "Quotation" ||
+        currentController == "Quotations" ||
+        currentController == "ShippingLine" ||
+        currentController == "ShippingLines" ||
+        currentController == "Services" ||
+        currentController == "ServicePrice";
+
+    bool IsFinanceMenuActive =
+        currentController == "Invoice" ||
+        currentController == "Receipt" ||
+        currentController == "SalaryPayment" ||
+        currentController == "Accounting";
+
+    bool IsCustomsMenuActive =
+        currentController == "Tax" ||
+        currentController == "TaxCalculatorModels" ||
+        currentController == "CustomValuation";
+
+    bool IsSettingsMenuActive =
+        currentController == "Admin" ||
+        currentController == "Manage" ||
+        currentController == "Account";
+}
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
@@ -11,6 +70,22 @@
     @RenderSection("Styles", required: false)
 
     <style>
+        :root {
+            --topbar-height: 72px;
+            --sidebar-width: 270px;
+            --bg-dark: #0b1220;
+            --bg-dark-2: #111b2f;
+            --bg-card: #182742;
+            --bg-card-2: #1d2f50;
+            --primary: #2f6fbd;
+            --primary-2: #4f8df7;
+            --text-main: #edf4ff;
+            --text-soft: #c2d0ea;
+            --text-muted: #9aaccd;
+            --border-soft: rgba(255,255,255,0.08);
+            --shadow-soft: 0 14px 30px rgba(0,0,0,0.26);
+        }
+
         html, body {
             height: 100%;
         }
@@ -18,31 +93,12 @@
         body {
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(180deg, #09111f 0%, #0d1730 100%);
-            color: #e8eefc;
+            background: linear-gradient(180deg, #08101d 0%, #0d1730 55%, #101b36 100%);
+            color: var(--text-main);
             overflow-x: hidden;
             transition: background 0.25s ease, color 0.25s ease;
         }
 
-        :root {
-            --topbar-height: 72px;
-            --sidebar-width: 250px;
-            --bg-main: #0b1220;
-            --bg-panel: #111a2e;
-            --bg-panel-2: #16223d;
-            --bg-soft: #1b2a4a;
-            --primary-dark: #163a70;
-            --primary: #1d4f91;
-            --primary-light: #2f6fbd;
-            --accent: #4f8df7;
-            --text-main: #e8eefc;
-            --text-soft: #a9b7d4;
-            --text-muted: #7f90b2;
-            --border-soft: rgba(255,255,255,0.08);
-            --shadow-soft: 0 12px 30px rgba(0,0,0,0.28);
-        }
-
-        /* TOP NAVBAR */
         .top-navbar {
             position: fixed;
             top: 0;
@@ -60,14 +116,12 @@
             transition: all 0.25s ease;
         }
 
-            .top-navbar.scrolled {
-                background: rgba(14, 24, 44, 0.78);
-                color: var(--text-main);
-                backdrop-filter: blur(14px);
-                -webkit-backdrop-filter: blur(14px);
-                border-bottom: 1px solid var(--border-soft);
-                box-shadow: 0 10px 28px rgba(0,0,0,0.30);
-            }
+        .top-navbar.scrolled {
+            background: rgba(14, 24, 44, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-soft);
+        }
 
         .brand-area {
             display: flex;
@@ -84,21 +138,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.15rem;
-            flex-shrink: 0;
+            font-size: 1.1rem;
             color: #fff;
-            overflow: hidden;
-        }
-
-            .brand-logo img {
-                width: 26px;
-                height: 26px;
-                object-fit: contain;
-            }
-
-        .top-navbar.scrolled .brand-logo {
-            background: rgba(79, 141, 247, 0.14);
-            color: #9fc0ff;
+            flex-shrink: 0;
         }
 
         .brand-text {
@@ -110,22 +152,14 @@
         .brand-title {
             font-size: 1.35rem;
             font-weight: 700;
-            color: #f8fbff;
             margin: 0;
+            color: #fff;
         }
 
         .brand-subtitle {
-            font-size: 0.8rem;
-            color: #adc2eb;
+            font-size: 0.82rem;
+            color: #d0def6;
             margin-top: 2px;
-        }
-
-        .top-navbar.scrolled .brand-title {
-            color: #eef4ff;
-        }
-
-        .top-navbar.scrolled .brand-subtitle {
-            color: var(--text-soft);
         }
 
         .top-user-area {
@@ -146,18 +180,11 @@
             justify-content: center;
             cursor: pointer;
             transition: all 0.25s ease;
-            outline: none;
         }
 
-            .theme-btn:hover {
-                background: rgba(255,255,255,0.16);
-                transform: translateY(-1px);
-            }
-
-        .top-navbar.scrolled .theme-btn {
-            background: rgba(255,255,255,0.05);
-            color: #dbe7ff;
-            border-color: rgba(255,255,255,0.08);
+        .theme-btn:hover {
+            background: rgba(255,255,255,0.16);
+            transform: translateY(-1px);
         }
 
         .user-chip {
@@ -170,10 +197,6 @@
             border: 1px solid rgba(255,255,255,0.06);
         }
 
-        .top-navbar.scrolled .user-chip {
-            background: rgba(255,255,255,0.05);
-        }
-
         .user-avatar {
             width: 40px;
             height: 40px;
@@ -182,13 +205,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: #fff;
-        }
-
-        .top-navbar.scrolled .user-avatar {
-            background: rgba(79, 141, 247, 0.16);
-            color: #b9d1ff;
         }
 
         .user-meta {
@@ -205,15 +223,7 @@
 
         .user-role {
             font-size: 0.78rem;
-            color: #b3c5e6;
-        }
-
-        .top-navbar.scrolled .user-name {
-            color: #eef4ff;
-        }
-
-        .top-navbar.scrolled .user-role {
-            color: var(--text-soft);
+            color: #d1def5;
         }
 
         .logout-btn {
@@ -224,19 +234,22 @@
             border-radius: 10px;
             padding: 10px 14px;
             font-weight: 600;
-            background-color: red;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
             color: #fff;
-            text-decoration: none !important;
             transition: all 0.2s ease;
+            cursor: pointer;
         }
 
-            .logout-btn:hover {
-                background: linear-gradient(135deg, #3273cb 0%, #245da8 100%);
-                color: #fff;
-                transform: translateY(-1px);
-            }
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #e14b5a 0%, #cf2f40 100%);
+            transform: translateY(-1px);
+        }
 
-        /* LAYOUT */
+        .logout-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(220,53,69,0.2);
+        }
+
         .app-layout {
             padding-top: var(--topbar-height);
             min-height: 100vh;
@@ -253,17 +266,16 @@
             box-shadow: 8px 0 24px rgba(0, 0, 0, 0.20);
             overflow-y: auto;
             z-index: 1020;
-            transition: all 0.25s ease;
         }
 
-            .sidebar::-webkit-scrollbar {
-                width: 7px;
-            }
+        .sidebar::-webkit-scrollbar {
+            width: 7px;
+        }
 
-            .sidebar::-webkit-scrollbar-thumb {
-                background: rgba(79, 141, 247, 0.20);
-                border-radius: 10px;
-            }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(79,141,247,0.22);
+            border-radius: 10px;
+        }
 
         .user-info {
             position: relative;
@@ -275,80 +287,91 @@
             z-index: 1;
         }
 
-            .user-info::before {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: url('/Content/image/back.jpg') center center / cover no-repeat;
-                filter: blur(0.5px);
-                transform: scale(1.08);
-                z-index: -2;
-            }
+        .user-info::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('/Content/image/back.jpg') center center / cover no-repeat;
+            filter: blur(1px) brightness(0.85);
+            transform: scale(1.05);
+            z-index: -2;
+        }
 
-            .user-info::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: linear-gradient(180deg, rgba(24,55,100,0.70) 0%, rgba(33,74,134,0.78) 100%);
-                z-index: -1;
-            }
+        .user-info::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15,35,68,0.58) 0%, rgba(20,48,88,0.68) 100%);
+            z-index: -1;
+        }
 
-            .user-info i,
-            .user-info h5,
-            .user-info small,
-            .user-info .badge {
-                position: relative;
-                z-index: 1;
-            }
+        .user-info i,
+        .user-info h5,
+        .user-info small,
+        .user-info .badge {
+            position: relative;
+            z-index: 1;
+        }
 
         .nav-sidebar {
             padding: 14px 10px 18px;
         }
 
-            .nav-sidebar .nav {
-                margin: 0;
-            }
+        .nav-sidebar .nav {
+            margin: 0;
+            padding: 0;
+        }
 
-            .nav-sidebar .nav-item {
-                list-style: none;
-                width: 100%;
-            }
+        .nav-sidebar .nav-item {
+            list-style: none;
+            width: 100%;
+        }
 
-            .nav-sidebar .nav-link {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                padding: 13px 15px;
-                margin-bottom: 6px;
-                color: #c7d5f2;
-                border-radius: 12px;
-                text-decoration: none !important;
-                font-weight: 500;
-                transition: all 0.25s ease;
-                position: relative;
-            }
+        .nav-sidebar .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 15px;
+            margin-bottom: 6px;
+            color: #d5e1f8;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            position: relative;
+        }
 
-                .nav-sidebar .nav-link:hover {
-                    background: rgba(79, 141, 247, 0.12);
-                    color: #ffffff;
-                }
+        .nav-sidebar .nav-link:hover {
+            background: rgba(79, 141, 247, 0.12);
+            color: #ffffff;
+        }
 
-            .nav-sidebar .nav-item.active > .nav-link {
-                background: linear-gradient(90deg, rgba(79,141,247,0.18), rgba(79,141,247,0.08));
-                color: #ffffff;
-                font-weight: 700;
-                border: 1px solid rgba(79,141,247,0.18);
-            }
+        .nav-sidebar .nav-item.active > .nav-link {
+            background: linear-gradient(90deg, rgba(79,141,247,0.18), rgba(79,141,247,0.08));
+            color: #ffffff;
+            font-weight: 700;
+            border: 1px solid rgba(79,141,247,0.18);
+        }
 
-            .nav-sidebar .nav-link i {
-                width: 20px;
-                text-align: center;
-                flex-shrink: 0;
-            }
+        .nav-sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
 
-            .nav-sidebar .nav-link .badge {
-                margin-left: auto;
-            }
+        .nav-sidebar .nav-link .badge {
+            margin-left: auto;
+        }
+
+        .menu-section-title {
+            color: #9fc0ff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 14px 8px;
+            margin-top: 6px;
+        }
 
         .sidebar .dropdown-menu {
             position: static;
@@ -362,31 +385,17 @@
             box-shadow: none;
         }
 
-        .sidebar .dropdown-header {
-            color: #9fc0ff;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .4px;
-            padding: 8px 16px;
-        }
-
         .sidebar .dropdown-item {
             display: block;
-            color: #c7d5f2;
-            text-decoration: none !important;
+            color: #d5e1f8;
+            text-decoration: none;
             padding: 10px 16px 10px 38px;
             transition: all 0.2s ease;
         }
 
-            .sidebar .dropdown-item:hover {
-                background: rgba(79, 141, 247, 0.10);
-                color: #fff;
-            }
-
-        .sidebar .dropdown-divider {
-            border-top: 1px solid var(--border-soft);
-            margin: 6px 0;
+        .sidebar .dropdown-item:hover {
+            background: rgba(79, 141, 247, 0.10);
+            color: #fff;
         }
 
         .main-panel {
@@ -395,14 +404,13 @@
         }
 
         .main-content {
-            background: linear-gradient(180deg, #111a2e 0%, #10182a 100%);
-            border: 1px solid var(--border-soft);
+            background: linear-gradient(180deg, #15233f 0%, #111d34 100%);
+            border: 1px solid rgba(255,255,255,0.08);
             border-radius: 20px;
             min-height: calc(100vh - 112px);
             padding: 22px;
             box-shadow: var(--shadow-soft);
-            color: var(--text-main);
-            transition: all 0.25s ease;
+            color: #eef4ff;
         }
 
         .page-header {
@@ -411,26 +419,26 @@
             margin-bottom: 20px;
         }
 
-            .page-header h2 {
-                margin: 0;
-                font-size: 2rem;
-                font-weight: 700;
-                color: #8fb7ff;
-            }
+        .page-header h2 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #9fc0ff;
+        }
 
-            .page-header p,
-            .text-muted {
-                color: var(--text-soft) !important;
-            }
+        .page-header p,
+        .text-muted,
+        .brand-subtitle,
+        .user-role {
+            color: #c1cee8 !important;
+        }
 
-        /* Cards */
         .card {
-            border: 1px solid var(--border-soft);
+            border: 1px solid rgba(255,255,255,0.08);
             border-radius: 16px;
-            background: #16223d;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            background: #1a2947;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.22);
             margin-bottom: 18px;
-            transition: all 0.25s ease;
         }
 
         .card-header {
@@ -440,15 +448,13 @@
             border-bottom: 1px solid rgba(255,255,255,0.06);
             padding: 14px 18px;
             font-weight: 700;
-            transition: all 0.25s ease;
         }
 
         .card-body {
             padding: 18px;
-            color: var(--text-main);
+            color: #eef4ff;
         }
 
-        /* Buttons */
         .btn-primary {
             background: linear-gradient(135deg, #285ea8 0%, #1d4f91 100%);
             border: none;
@@ -456,34 +462,30 @@
             color: #fff;
             font-weight: 600;
             padding: 10px 18px;
-            transition: all 0.2s ease;
         }
 
-            .btn-primary:hover,
-            .btn-primary:focus {
-                background: linear-gradient(135deg, #3273cb 0%, #245da8 100%);
-                color: #fff;
-                box-shadow: 0 6px 16px rgba(36, 93, 168, 0.30);
-            }
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background: linear-gradient(135deg, #3273cb 0%, #245da8 100%);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(36,93,168,0.30);
+        }
 
         .btn-outline-primary {
             border: 1px solid rgba(79,141,247,0.35);
-            color: #aecdff;
+            color: #cce0ff;
             background: transparent;
             border-radius: 10px;
         }
 
-            .btn-outline-primary:hover {
-                background: rgba(79,141,247,0.12);
-                color: #fff;
-                border-color: rgba(79,141,247,0.45);
-            }
+        .btn-outline-primary:hover {
+            background: rgba(79,141,247,0.12);
+            color: #fff;
+            border-color: rgba(79,141,247,0.45);
+        }
 
-        /* Alerts */
         .alert {
             border-radius: 12px;
-            border: 1px solid transparent;
-            box-shadow: none;
         }
 
         .alert-success {
@@ -498,106 +500,77 @@
             border: 1px solid rgba(239, 68, 68, 0.20);
         }
 
-        .alert .close {
-            color: inherit;
-            opacity: .8;
-        }
-
-        /* Tables */
         .table {
-            background: #16223d;
-            color: #e8eefc;
+            background: #1a2947;
+            color: #f3f7ff;
             border-radius: 14px;
             overflow: hidden;
             margin-bottom: 0;
-            transition: all 0.25s ease;
         }
 
-            .table thead th {
-                background: linear-gradient(90deg, #183764 0%, #214a86 100%);
-                color: #fff;
-                border: none;
-                font-weight: 700;
-                padding: 13px 14px;
-                transition: all 0.25s ease;
-            }
+        .table thead th {
+            background: linear-gradient(90deg, #183764 0%, #214a86 100%);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            padding: 13px 14px;
+        }
 
-            .table tbody td {
-                padding: 12px 14px;
-                vertical-align: middle;
-                border-top: 1px solid rgba(255,255,255,0.06) !important;
-            }
+        .table tbody td {
+            padding: 12px 14px;
+            vertical-align: middle;
+            border-top: 1px solid rgba(255,255,255,0.06) !important;
+            color: #edf3ff;
+        }
 
-            .table tbody tr:hover {
-                background-color: rgba(79, 141, 247, 0.08);
-            }
+        .table tbody tr:hover {
+            background-color: rgba(79,141,247,0.08);
+        }
 
-        /* Forms */
         .form-control,
         .form-select,
         select,
         textarea {
-            background-color: #12203a;
-            border: 1px solid rgba(255,255,255,0.10);
-            color: #e8eefc;
+            background-color: #162744;
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #f2f6ff;
             border-radius: 10px;
             box-shadow: none;
-            transition: all 0.25s ease;
         }
 
-            .form-control:focus,
-            .form-select:focus,
-            select:focus,
-            textarea:focus {
-                border-color: rgba(79,141,247,0.45);
-                box-shadow: 0 0 0 3px rgba(79,141,247,0.10);
-                background-color: #132542;
-                color: #fff;
-            }
+        .form-control::placeholder,
+        textarea::placeholder {
+            color: #aebbd5;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        select:focus,
+        textarea:focus {
+            border-color: rgba(79,141,247,0.45);
+            box-shadow: 0 0 0 3px rgba(79,141,247,0.10);
+            background-color: #132542;
+            color: #fff;
+        }
 
         label,
         .control-label {
-            color: #c8d6f2;
+            color: #d6e3fa;
             font-weight: 600;
         }
 
-        hr {
-            border-color: var(--border-soft);
-        }
-
-        /* Badges */
         .badge {
             border-radius: 999px;
             padding: 5px 10px;
             font-weight: 700;
         }
 
-        .badge-info {
-            background-color: #2f6fbd;
-            color: #fff;
-        }
+        .badge-info { background-color: #2f6fbd; color: #fff; }
+        .badge-primary { background-color: #214a86; color: #fff; }
+        .badge-success { background-color: #1f9d55; color: #fff; }
+        .badge-warning { background-color: #c7921c; color: #fff; }
+        .badge-danger { background-color: #d33a49; color: #fff; }
 
-        .badge-primary {
-            background-color: #214a86;
-            color: #fff;
-        }
-
-        .badge-success {
-            background-color: #1f9d55;
-            color: #fff;
-        }
-
-        .badge-warning {
-            background-color: #c7921c;
-            color: #fff;
-        }
-
-        .badge-danger {
-            background-color: #d33a49;
-            color: #fff;
-        }
-
-        /* Footer */
         .footer {
             margin-left: var(--sidebar-width);
             background: linear-gradient(90deg, #10284b 0%, #163a70 100%);
@@ -605,258 +578,115 @@
             padding: 16px 20px;
             margin-top: 20px;
             border-top: 1px solid rgba(255,255,255,0.06);
-            transition: all 0.25s ease;
         }
 
-            .footer p {
-                margin: 0;
-            }
+        .footer p {
+            margin: 0;
+        }
 
-        /* Links */
         a {
-            color: #9fc0ff;
+            color: #b9d3ff;
         }
 
-            a:hover {
-                color: #c5d9ff;
-            }
+        a:hover {
+            color: #d9e7ff;
+        }
 
-        /* LIGHT THEME */
         body.light-theme {
             background: linear-gradient(180deg, #eef3fb 0%, #e8eef8 100%);
             color: #1f2937;
         }
 
-            body.light-theme .top-navbar {
-                background: linear-gradient(90deg, #2b5da8 0%, #3a74c9 100%);
-                color: #fff;
-                box-shadow: 0 6px 20px rgba(31, 75, 143, 0.14);
-            }
+        body.light-theme .top-navbar {
+            background: linear-gradient(90deg, #2b5da8 0%, #3a74c9 100%);
+        }
 
-                body.light-theme .top-navbar.scrolled {
-                    background: rgba(255,255,255,0.78);
-                    color: #1f2937;
-                    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-                    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-                }
+        body.light-theme .sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            border-right: 1px solid #e5e7eb;
+            box-shadow: 8px 0 24px rgba(15, 23, 42, 0.05);
+        }
 
-                    body.light-theme .top-navbar.scrolled .brand-title {
-                        color: #1f2937;
-                    }
+        body.light-theme .main-content {
+            background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            color: #1f2937;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
 
-                    body.light-theme .top-navbar.scrolled .brand-subtitle {
-                        color: #6b7280;
-                    }
+        body.light-theme .card {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        }
 
-                    body.light-theme .top-navbar.scrolled .user-name {
-                        color: #1f2937;
-                    }
+        body.light-theme .card-header,
+        body.light-theme .table thead th {
+            background: linear-gradient(90deg, #2b5da8 0%, #3a74c9 100%);
+        }
 
-                    body.light-theme .top-navbar.scrolled .user-role {
-                        color: #6b7280;
-                    }
+        body.light-theme .table {
+            background: #ffffff;
+            color: #1f2937;
+        }
 
-                    body.light-theme .top-navbar.scrolled .theme-btn {
-                        background: rgba(31, 75, 143, 0.08);
-                        color: #1f4b8f;
-                        border-color: rgba(31, 75, 143, 0.08);
-                    }
+        body.light-theme .table tbody td {
+            color: #1f2937;
+            border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+        }
 
-                    body.light-theme .top-navbar.scrolled .brand-logo {
-                        background: rgba(31, 75, 143, 0.08);
-                        color: #1f4b8f;
-                    }
+        body.light-theme .table tbody tr:hover {
+            background: rgba(43, 93, 168, 0.05);
+        }
 
-                    body.light-theme .top-navbar.scrolled .user-chip {
-                        background: rgba(31, 75, 143, 0.06);
-                    }
+        body.light-theme .nav-sidebar .nav-link {
+            color: #374151;
+        }
 
-                    body.light-theme .top-navbar.scrolled .user-avatar {
-                        background: rgba(31, 75, 143, 0.10);
-                        color: #1f4b8f;
-                    }
+        body.light-theme .nav-sidebar .nav-link:hover {
+            background: rgba(43, 93, 168, 0.08);
+            color: #1f4b8f;
+        }
 
-            body.light-theme .theme-btn {
-                background: rgba(255,255,255,0.14);
-                border-color: rgba(255,255,255,0.12);
-                color: #fff;
-            }
+        body.light-theme .nav-sidebar .nav-item.active > .nav-link {
+            background: linear-gradient(90deg, rgba(43,93,168,0.12), rgba(43,93,168,0.05));
+            color: #1f4b8f;
+            border: 1px solid rgba(43,93,168,0.12);
+        }
 
-            body.light-theme .sidebar {
-                background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-                border-right: 1px solid #e5e7eb;
-                box-shadow: 8px 0 24px rgba(15, 23, 42, 0.05);
-            }
+        body.light-theme .sidebar .dropdown-menu {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
 
-            body.light-theme .user-info {
-                background: linear-gradient(180deg, #2b5da8 0%, #376fbe 100%);
-                color: white;
-                border-bottom: 1px solid rgba(255,255,255,0.12);
-            }
+        body.light-theme .sidebar .dropdown-item {
+            color: #374151;
+        }
 
-            body.light-theme .nav-sidebar .nav-link {
-                color: #374151;
-            }
+        body.light-theme .sidebar .dropdown-item:hover {
+            background: rgba(43, 93, 168, 0.08);
+            color: #1f4b8f;
+        }
 
-                body.light-theme .nav-sidebar .nav-link:hover {
-                    background: rgba(43, 93, 168, 0.08);
-                    color: #1f4b8f;
-                }
+        body.light-theme .form-control,
+        body.light-theme .form-select,
+        body.light-theme select,
+        body.light-theme textarea {
+            background-color: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            color: #1f2937;
+        }
 
-            body.light-theme .nav-sidebar .nav-item.active > .nav-link {
-                background: linear-gradient(90deg, rgba(43,93,168,0.12), rgba(43,93,168,0.05));
-                color: #1f4b8f;
-                border: 1px solid rgba(43,93,168,0.12);
-            }
+        body.light-theme .page-header h2,
+        body.light-theme a {
+            color: #1f4b8f;
+        }
 
-            body.light-theme .sidebar .dropdown-menu {
-                background: #ffffff;
-                border: 1px solid rgba(15, 23, 42, 0.08);
-            }
+        body.light-theme .footer {
+            background: linear-gradient(90deg, #2b5da8 0%, #3a74c9 100%);
+            color: #eef4ff;
+        }
 
-            body.light-theme .sidebar .dropdown-header {
-                color: #1f4b8f;
-            }
-
-            body.light-theme .sidebar .dropdown-item {
-                color: #374151;
-            }
-
-                body.light-theme .sidebar .dropdown-item:hover {
-                    background: rgba(43, 93, 168, 0.08);
-                    color: #1f4b8f;
-                }
-
-            body.light-theme .main-content {
-                background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
-                border: 1px solid rgba(15, 23, 42, 0.06);
-                color: #1f2937;
-                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-            }
-
-            body.light-theme .page-header {
-                border-bottom: 1px solid #e5e7eb;
-            }
-
-                body.light-theme .page-header h2 {
-                    color: #1f4b8f;
-                }
-
-                body.light-theme .page-header p,
-                body.light-theme .text-muted {
-                    color: #6b7280 !important;
-                }
-
-            body.light-theme .card {
-                background: #ffffff;
-                border: 1px solid rgba(15, 23, 42, 0.06);
-                box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-            }
-
-            body.light-theme .card-header {
-                background: linear-gradient(90deg, #2b5da8 0%, #3a74c9 100%);
-                color: #fff;
-            }
-
-            body.light-theme .card-body {
-                color: #1f2937;
-            }
-
-            body.light-theme .table {
-                background: #ffffff;
-                color: #1f2937;
-            }
-
-                body.light-theme .table thead th {
-                    background: linear-gradient(90deg, #2b5da8 0%, #3a74c9 100%);
-                    color: #fff;
-                }
-
-                body.light-theme .table tbody td {
-                    border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
-                }
-
-                body.light-theme .table tbody tr:hover {
-                    background: rgba(43, 93, 168, 0.05);
-                }
-
-            body.light-theme .form-control,
-            body.light-theme .form-select,
-            body.light-theme select,
-            body.light-theme textarea {
-                background-color: #ffffff;
-                border: 1px solid rgba(15, 23, 42, 0.12);
-                color: #1f2937;
-            }
-
-                body.light-theme .form-control:focus,
-                body.light-theme .form-select:focus,
-                body.light-theme select:focus,
-                body.light-theme textarea:focus {
-                    border-color: rgba(43, 93, 168, 0.35);
-                    box-shadow: 0 0 0 3px rgba(43, 93, 168, 0.10);
-                    background-color: #ffffff;
-                    color: #1f2937;
-                }
-
-            body.light-theme label,
-            body.light-theme .control-label {
-                color: #374151;
-            }
-
-            body.light-theme hr {
-                border-color: rgba(15, 23, 42, 0.08);
-            }
-
-            body.light-theme .alert-success {
-                background: #edfdf3;
-                color: #166534;
-                border: 1px solid #bbf7d0;
-            }
-
-            body.light-theme .alert-danger {
-                background: #fef2f2;
-                color: #b91c1c;
-                border: 1px solid #fecaca;
-            }
-
-            body.light-theme .btn-primary {
-                background: linear-gradient(135deg, #2b5da8 0%, #3a74c9 100%);
-                color: #fff;
-            }
-
-                body.light-theme .btn-primary:hover,
-                body.light-theme .btn-primary:focus {
-                    background: linear-gradient(135deg, #3468b5 0%, #4580d4 100%);
-                    color: #fff;
-                }
-
-            body.light-theme .btn-outline-primary {
-                border: 1px solid rgba(43,93,168,0.24);
-                color: #1f4b8f;
-                background: transparent;
-            }
-
-                body.light-theme .btn-outline-primary:hover {
-                    background: rgba(43,93,168,0.08);
-                    color: #1f4b8f;
-                }
-
-            body.light-theme .footer {
-                background: linear-gradient(90deg, #2b5da8 0%, #3a74c9 100%);
-                color: #eef4ff;
-                border-top: 1px solid rgba(255,255,255,0.08);
-            }
-
-            body.light-theme a {
-                color: #1f4b8f;
-            }
-
-                body.light-theme a:hover {
-                    color: #163a70;
-                }
-
-        /* Responsive */
         @@media (max-width: 991px) {
             :root {
                 --sidebar-width: 220px;
@@ -865,10 +695,6 @@
             .brand-subtitle,
             .user-role {
                 display: none;
-            }
-
-            .main-panel {
-                padding: 16px;
             }
         }
 
@@ -900,25 +726,18 @@
                 padding: 14px 10px;
             }
 
-                .nav-sidebar .nav-link span,
-                .nav-sidebar .nav-link .badge,
-                .user-info h5,
-                .user-info small,
-                .brand-subtitle,
-                .user-meta {
-                    display: none !important;
-                }
+            .nav-sidebar .nav-link span,
+            .nav-sidebar .nav-link .badge,
+            .user-info h5,
+            .user-info small,
+            .brand-subtitle,
+            .user-meta,
+            .menu-section-title {
+                display: none !important;
+            }
 
             .brand-title {
                 font-size: 1rem;
-            }
-
-            .top-user-area {
-                gap: 8px;
-            }
-
-            .user-chip {
-                padding: 6px 8px;
             }
 
             .logout-btn span {
@@ -934,20 +753,13 @@
                 box-shadow: 0 16px 32px rgba(0,0,0,0.28);
                 z-index: 2000;
             }
-
-            body.light-theme .sidebar .dropdown-menu {
-                background: #ffffff;
-            }
         }
     </style>
 </head>
 <body>
-
     <header class="top-navbar" id="mainTopbar">
         <div class="brand-area">
             <div class="brand-logo">
-                @* Replace with image if you have one *@
-                @* <img src="~/Content/images/logo.png" alt="Logo" /> *@
                 <i class="fas fa-ship"></i>
             </div>
             <div class="brand-text">
@@ -966,112 +778,223 @@
                     <i class="fas fa-user"></i>
                 </div>
                 <div class="user-meta">
-                    <div class="user-name">@(Session["Username"] ?? "Guest User")</div>
-                    <div class="user-role">@(Session["Role"] ?? "No Role")</div>
+                    <div class="user-name">@currentUserName</div>
+                    <div class="user-role">@currentRole</div>
                 </div>
             </div>
 
-            <a href="@Url.Action("LogOff", "Account")" class="logout-btn">
-                <i class="fas fa-sign-out-alt"></i>
-                <span>Logout</span>
-            </a>
+            @if (User.Identity.IsAuthenticated)
+            {
+                using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "d-inline" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                }
+            }
         </div>
     </header>
 
     <div class="app-layout">
         <aside class="sidebar">
             <div class="user-info">
-                <i class="fas fa-user-circle"></i>
-                <h5>@(Session["Username"] ?? "Guest User")</h5>
+                <i class="fas fa-user-circle" style="font-size: 2rem; margin-bottom: 8px;"></i>
+                <h5>@currentUserName</h5>
                 <small>
-                    @if (Session["Role"] != null)
+                    @if (User.Identity.IsAuthenticated)
                     {
-                        <span class="badge badge-info">@Session["Role"]</span>
+                        <span class="badge badge-info">@currentRole</span>
                     }
                 </small>
             </div>
 
             <nav class="nav-sidebar">
                 <ul class="nav">
-                    <li class="nav-item @(ViewContext.RouteData.Values["Controller"].ToString() == "Dashboard" ? "active" : "")">
-                        <a class="nav-link" href="@Url.Action("Index", "Dashboard")">
-                            <i class="fas fa-tachometer-alt"></i>
-                            <span>Dashboard</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item @(ViewContext.RouteData.Values["Controller"].ToString() == "Orders" ? "active" : "")">
-                        <a class="nav-link" href="@Url.Action("Index", "Orders")">
-                            <i class="fas fa-file-invoice"></i>
-                            <span>Orders</span>
-                            <span class="badge badge-primary" id="orderCount">0</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item @(ViewContext.RouteData.Values["Controller"].ToString() == "Clients" ? "active" : "")">
-                        <a class="nav-link" href="@Url.Action("Index", "Clients")">
-                            <i class="fas fa-users"></i>
-                            <span>Clients</span>
-                            <span class="badge badge-success" id="clientCount">0</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item @(ViewContext.RouteData.Values["Controller"].ToString() == "Tax" ? "active" : "")">
-                        <a class="nav-link" href="@Url.Action("Calculate", "Tax")">
-                            <i class="fas fa-receipt"></i>
-                            <span>Tax</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item @(ViewContext.RouteData.Values["Controller"].ToString() == "Quotation" ? "active" : "")">
-                        <a class="nav-link" href="@Url.Action("Index", "Quotation")">
-                            <i class="fas fa-file-alt"></i>
-                            <span>Quotations</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item @(ViewContext.RouteData.Values["Controller"].ToString() == "Invoice" ? "active" : "")">
-                        <a class="nav-link" href="@Url.Action("Index", "Invoice")">
-                            <i class="fas fa-file-invoice-dollar"></i>
-                            <span>Invoices</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item @(ViewContext.RouteData.Values["Controller"].ToString() == "Receipt" ? "active" : "")">
-                        <a class="nav-link" href="@Url.Action("Index", "Receipt")">
-                            <i class="fas fa-money-check-alt"></i>
-                            <span>Receipts</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item @(ViewContext.RouteData.Values["Controller"].ToString() == "Employees" ? "active" : "")">
-                        <a class="nav-link" href="@Url.Action("Index", "Employees")">
-                            <i class="fas fa-user-tie"></i>
-                            <span>Employees</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item dropdown @(ViewContext.RouteData.Values["Controller"].ToString() == "ShippingLine" ||
-                                                   ViewContext.RouteData.Values["Controller"].ToString() == "Services" ||
-                                                   ViewContext.RouteData.Values["Controller"].ToString() == "ServicePrice" ||
-                                                   ViewContext.RouteData.Values["Controller"].ToString() == "Admin" ? "active" : "")">
-                        <a class="nav-link dropdown-toggle" href="#" id="sidebarSettingsDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-cogs"></i>
-                            <span>Settings</span>
-                        </a>
-
-                        <div class="dropdown-menu">
-                            <div class="dropdown-header">Logistics</div>
-                            <a class="dropdown-item" href="@Url.Action("Index", "ShippingLine")">
-                                <i class="fas fa-ship"></i> Shipping Lines
+                    @if (CanViewDashboard)
+                    {
+                        <li class="nav-item @(currentController == "Dashboard" || currentController == "Home" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "Dashboard")">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Dashboard</span>
                             </a>
-                            <a class="dropdown-item" href="@Url.Action("Index", "Services")">
-                                <i class="fas fa-concierge-bell"></i> Services
+                        </li>
+                    }
+
+                    @if (CanViewOrders || CanViewClients || CanViewQuotations)
+                    {
+                        <li class="menu-section-title">Operations</li>
+                    }
+
+                    @if (CanViewOrders)
+                    {
+                        <li class="nav-item @(currentController == "Orders" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "Orders")">
+                                <i class="fas fa-file-invoice"></i>
+                                <span>Orders</span>
+                                <span class="badge badge-primary" id="orderCount">0</span>
                             </a>
-                            <a class="dropdown-item" href="@Url.Action("Users", "Admin")">
-                                <i class="fas fa-user-shield"></i> User Roles
+                        </li>
+                    }
+
+                    @if (CanViewClients)
+                    {
+                        <li class="nav-item @(currentController == "Clients" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "Clients")">
+                                <i class="fas fa-users"></i>
+                                <span>Clients</span>
+                                <span class="badge badge-success" id="clientCount">0</span>
                             </a>
-                        </div>
+                        </li>
+                    }
+
+                    @if (CanViewQuotations)
+                    {
+                        <li class="nav-item @(currentController == "Quotation" || currentController == "Quotations" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Create", "Quotation")">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Quotations</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewInvoices || CanViewReceipts || CanViewSalaryPayments || CanViewAccounting)
+                    {
+                        <li class="menu-section-title">Accounting & Finance</li>
+                    }
+
+                    @if (CanViewInvoices)
+                    {
+                        <li class="nav-item @(currentController == "Invoice" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "Invoice")">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <span>Invoices</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewReceipts)
+                    {
+                        <li class="nav-item @(currentController == "Receipt" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "Receipt")">
+                                <i class="fas fa-money-check-alt"></i>
+                                <span>Receipts</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewSalaryPayments)
+                    {
+                        <li class="nav-item @(currentController == "SalaryPayment" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "SalaryPayment")">
+                                <i class="fas fa-wallet"></i>
+                                <span>Salary Payments</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewAccounting)
+                    {
+                        <li class="nav-item @(currentController == "Accounting" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "Accounting")">
+                                <i class="fas fa-calculator"></i>
+                                <span>Accounting</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewTax || CanViewCustomValuation)
+                    {
+                        <li class="menu-section-title">Customs & Valuation</li>
+                    }
+
+                    @if (CanViewTax)
+                    {
+                        <li class="nav-item @(currentController == "Tax" || currentController == "TaxCalculatorModels" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Calculate", "Tax")">
+                                <i class="fas fa-receipt"></i>
+                                <span>Tax</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewCustomValuation)
+                    {
+                        <li class="nav-item @(currentController == "CustomValuation" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("List", "CustomValuation")">
+                                <i class="fas fa-book"></i>
+                                <span>Custom Valuation</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewEmployees)
+                    {
+                        <li class="menu-section-title">Human Resources</li>
+
+                        <li class="nav-item @(currentController == "Employees" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "Employees")">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Employees</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewShippingLines || CanViewServices || CanViewServicePrices)
+                    {
+                        <li class="menu-section-title">Setup & Logistics</li>
+                    }
+
+                    @if (CanViewShippingLines)
+                    {
+                        <li class="nav-item @(currentController == "ShippingLine" || currentController == "ShippingLines" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "ShippingLine")">
+                                <i class="fas fa-ship"></i>
+                                <span>Shipping Lines</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewServices)
+                    {
+                        <li class="nav-item @(currentController == "Services" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "Services")">
+                                <i class="fas fa-concierge-bell"></i>
+                                <span>Services</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewServicePrices)
+                    {
+                        <li class="nav-item @(currentController == "ServicePrice" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Index", "ServicePrice")">
+                                <i class="fas fa-tags"></i>
+                                <span>Service Prices</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (CanViewAdmin)
+                    {
+                        <li class="menu-section-title">Administration</li>
+
+                        <li class="nav-item @(currentController == "Admin" ? "active" : "")">
+                            <a class="nav-link" href="@Url.Action("Users", "Admin")">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Users & Roles</span>
+                            </a>
+                        </li>
+                    }
+
+                    <li class="menu-section-title">Account</li>
+
+                    <li class="nav-item @(currentController == "Manage" ? "active" : "")">
+                        <a class="nav-link" href="@Url.Action("Index", "Manage")">
+                            <i class="fas fa-user-cog"></i>
+                            <span>My Account</span>
+                        </a>
                     </li>
                 </ul>
             </nav>
@@ -1081,7 +1004,7 @@
             <div class="main-content">
                 @if (TempData["SuccessMessage"] != null)
                 {
-                    <div class="alert alert-success alert-dismissible fade in" role="alert">
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
                         @TempData["SuccessMessage"]
                         <button type="button" class="close" data-dismiss="alert">
                             <span>&times;</span>
@@ -1091,7 +1014,7 @@
 
                 @if (TempData["ErrorMessage"] != null)
                 {
-                    <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
                         @TempData["ErrorMessage"]
                         <button type="button" class="close" data-dismiss="alert">
                             <span>&times;</span>
@@ -1156,15 +1079,6 @@
             toggleTopbarBlur();
             $(window).on('scroll', toggleTopbarBlur);
 
-            var currentUrl = window.location.pathname.toLowerCase();
-
-            $('.nav-sidebar .nav-link, .nav-sidebar .dropdown-item').each(function () {
-                var linkUrl = ($(this).attr('href') || '').toLowerCase();
-                if (linkUrl && linkUrl !== '/' && currentUrl.indexOf(linkUrl) > -1) {
-                    $(this).closest('.nav-item').addClass('active');
-                }
-            });
-
             $('#themeToggle').on('click', function () {
                 $('body').toggleClass('light-theme');
 
@@ -1191,6 +1105,8 @@
         }
 
         function updateSidebarCounts() {
+            if ($('#orderCount').length === 0 && $('#clientCount').length === 0) return;
+
             $.ajax({
                 url: '@Url.Action("GetDashboardData", "Dashboard")',
                 type: 'GET',
@@ -1201,7 +1117,7 @@
                     }
                 },
                 error: function () {
-                    console.log('Error loading dashboard counts');
+                    console.log('Counts not loaded.');
                 }
             });
         }

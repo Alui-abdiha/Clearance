@@ -3,6 +3,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using ClearanceManagementSystem.Helpers;
 using ClearanceManagementSystem.Models;
 
 namespace ClearanceManagementSystem.Controllers
@@ -68,6 +69,15 @@ namespace ClearanceManagementSystem.Controllers
             {
                 db.Orders.Add(order);
                 db.SaveChanges();
+                ActivityLogger.Log(
+                        db,
+                        HttpContext,
+                        "Create",
+                        "Orders",
+                        order.OrderId.ToString(),
+                        $"Created order #{order.OrderId} for client ID {order.ClientID}"
+                    );
+
                 TempData["SuccessMessage"] = "Order created successfully.";
                 return RedirectToAction("Index");
             }
@@ -105,6 +115,15 @@ namespace ClearanceManagementSystem.Controllers
             {
                 db.Entry(order).State = EntityState.Modified;
                 db.SaveChanges();
+                ActivityLogger.Log(
+                    db,
+                    HttpContext,
+                    "Edit",
+                    "Orders",
+                    order.OrderId.ToString(),
+                    $"Updated order #{order.OrderId}"
+                );
+
                 TempData["SuccessMessage"] = "Order updated successfully.";
                 return RedirectToAction("Index");
             }
@@ -144,8 +163,17 @@ namespace ClearanceManagementSystem.Controllers
 
             db.Orders.Remove(order);
             db.SaveChanges();
+            ActivityLogger.Log(
+                    db,
+                    HttpContext,
+                    "Delete",
+                    "Orders",
+                    id.ToString(),
+                    $"Deleted order #{id}"
+                );
+        
 
-            TempData["SuccessMessage"] = "Order deleted successfully.";
+        TempData["SuccessMessage"] = "Order deleted successfully.";
             return RedirectToAction("Index");
         }
 

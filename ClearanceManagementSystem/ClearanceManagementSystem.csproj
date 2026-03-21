@@ -238,10 +238,12 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\IdentityRoleSeeder.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AccountingController.cs" />
+    <Compile Include="Controllers\ActivityLogController.cs" />
     <Compile Include="Controllers\CapitalEntryController.cs" />
     <Compile Include="Controllers\ClientsController.cs" />
     <Compile Include="Controllers\CustomValuationController.cs" />
@@ -269,13 +271,17 @@
     <Compile Include="Migrations\202603141630415_AddCustomValuationReferences.Designer.cs">
       <DependentUpon>202603141630415_AddCustomValuationReferences.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202603211615096_AddActivityLog.cs" />
+    <Compile Include="Migrations\202603211615096_AddActivityLog.Designer.cs">
+      <DependentUpon>202603211615096_AddActivityLog.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\AccountingTransaction.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\ActivityLog.cs" />
     <Compile Include="Models\AiValuationResult.cs" />
     <Compile Include="Models\AppDbContext.cs" />
     <Compile Include="Models\AppRoles.cs" />
-    <Compile Include="Models\App_start\IdentityRoleSeeder.cs" />
     <Compile Include="Models\BillOfLading.cs" />
     <Compile Include="Models\CapitalEntry.cs" />
     <Compile Include="Models\Client.cs" />
@@ -287,6 +293,7 @@
     <Compile Include="Models\Employee.cs" />
     <Compile Include="Models\EmployeeViewModel.cs" />
     <Compile Include="Models\ExpenseAttachment.cs" />
+    <Compile Include="Models\Helpers\ActivityLogger.cs" />
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\Invoice.cs" />
     <Compile Include="Models\InvoiceItems.cs" />
@@ -469,6 +476,7 @@
     <Content Include="Views\CapitalEntries\Create.cshtml" />
     <Content Include="Views\CapitalEntries\Index.cshtml" />
     <Content Include="Views\CustomValuation\List.cshtml" />
+    <Content Include="Views\ActivityLog\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -503,6 +511,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202603141630415_AddCustomValuationReferences.resx">
       <DependentUpon>202603141630415_AddCustomValuationReferences.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202603211615096_AddActivityLog.resx">
+      <DependentUpon>202603211615096_AddActivityLog.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

@@ -17,7 +17,6 @@ namespace ClearanceManagementSystem.Controllers
         {
             var query = db.OrderExpenses
                 .Include(x => x.Order)
-                .Include(x => x.Attachments)
                 .AsQueryable();
 
             if (orderId.HasValue)
@@ -38,23 +37,51 @@ namespace ClearanceManagementSystem.Controllers
         public ActionResult Create(int? orderId)
         {
             ViewBag.OrderId = new SelectList(db.Orders.ToList(), "OrderId", "OrderId", orderId);
-            return View(new OrderExpense { ExpenseDate = DateTime.Now });
+
+            return View(new OrderExpense
+            {
+                OrderId = orderId ?? 0,
+                ExpenseDate = DateTime.Now
+            });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(OrderExpense model, HttpPostedFileBase uploadFile)
+        public ActionResult Create(OrderExpense model, HttpPostedFileBase receiptFile)
         {
+            if (receiptFile != null && receiptFile.ContentLength > 0)
+            {
+                string originalFileName = Path.GetFileName(receiptFile.FileName);
+                string extension = Path.GetExtension(receiptFile.FileName)?.ToLower();
+
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".pdf" };
+                if (!allowedExtensions.Contains(extension))
+                {
+                    ModelState.AddModelError("", "Only JPG, JPEG, PNG, and PDF files are allowed.");
+                }
+                else
+                {
+                    string folder = Server.MapPath("~/Uploads/Receipts/");
+                    if (!Directory.Exists(folder))
+                    {
+                        Directory.CreateDirectory(folder);
+                    }
+
+                    string uniqueFileName = Guid.NewGuid().ToString() + extension;
+                    string fullPath = Path.Combine(folder, uniqueFileName);
+                    receiptFile.SaveAs(fullPath);
+
+                    model.ReceiptFileName = originalFileName;
+                    model.ReceiptFilePath = "/Uploads/Receipts/" + uniqueFileName;
+                }
+            }
+
             if (ModelState.IsValid)
             {
                 model.CreatedAt = DateTime.Now;
+
                 db.OrderExpenses.Add(model);
                 db.SaveChanges();
-
-                if (uploadFile != null && uploadFile.ContentLength > 0)
-                {
-                    SaveAttachment(model.OrderExpenseID, uploadFile);
-                }
 
                 SaveExpenseTransaction(model);
 
@@ -68,13 +95,13 @@ namespace ClearanceManagementSystem.Controllers
 
         public ActionResult Edit(int? id)
         {
-            if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            if (id == null)
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
 
-            var expense = db.OrderExpenses
-                .Include(x => x.Attachments)
-                .FirstOrDefault(x => x.OrderExpenseID == id);
+            var expense = db.OrderExpenses.FirstOrDefault(x => x.OrderExpenseID == id);
 
-            if (expense == null) return HttpNotFound();
+            if (expense == null)
+                return HttpNotFound();
 
             ViewBag.OrderId = new SelectList(db.Orders.ToList(), "OrderId", "OrderId", expense.OrderId);
             return View(expense);
@@ -82,22 +109,67 @@ namespace ClearanceManagementSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(OrderExpense model, HttpPostedFileBase uploadFile)
+        public ActionResult Edit(OrderExpense model, HttpPostedFileBase receiptFile)
         {
+            var existingExpense = db.OrderExpenses.FirstOrDefault(x => x.OrderExpenseID == model.OrderExpenseID);
+
+            if (existingExpense == null)
+                return HttpNotFound();
+
+            if (receiptFile != null && receiptFile.ContentLength > 0)
+            {
+                string originalFileName = Path.GetFileName(receiptFile.FileName);
+                string extension = Path.GetExtension(receiptFile.FileName)?.ToLower();
+
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".pdf" };
+                if (!allowedExtensions.Contains(extension))
+                {
+                    ModelState.AddModelError("", "Only JPG, JPEG, PNG, and PDF files are allowed.");
+                }
+                else
+                {
+                    string folder = Server.MapPath("~/Uploads/Receipts/");
+                    if (!Directory.Exists(folder))
+                    {
+                        Directory.CreateDirectory(folder);
+                    }
+
+                    if (!string.IsNullOrEmpty(existingExpense.ReceiptFilePath))
+                    {
+                        string oldFullPath = Server.MapPath(existingExpense.ReceiptFilePath);
+                        if (System.IO.File.Exists(oldFullPath))
+                        {
+                            System.IO.File.Delete(oldFullPath);
+                        }
+                    }
+
+                    string uniqueFileName = Guid.NewGuid().ToString() + extension;
+                    string fullPath = Path.Combine(folder, uniqueFileName);
+                    receiptFile.SaveAs(fullPath);
+
+                    existingExpense.ReceiptFileName = originalFileName;
+                    existingExpense.ReceiptFilePath = "/Uploads/Receipts/" + uniqueFileName;
+                }
+            }
+
             if (ModelState.IsValid)
             {
-                db.Entry(model).State = EntityState.Modified;
+                existingExpense.OrderId = model.OrderId;
+                existingExpense.ExpenseCategory = model.ExpenseCategory;
+                existingExpense.Title = model.Title;
+                existingExpense.Description = model.Description;
+                existingExpense.Amount = model.Amount;
+                existingExpense.PaymentMethod = model.PaymentMethod;
+                existingExpense.ReferenceNo = model.ReferenceNo;
+                existingExpense.PaidTo = model.PaidTo;
+                existingExpense.ExpenseDate = model.ExpenseDate;
+
                 db.SaveChanges();
 
-                if (uploadFile != null && uploadFile.ContentLength > 0)
-                {
-                    SaveAttachment(model.OrderExpenseID, uploadFile);
-                }
-
-                UpdateExpenseTransaction(model);
+                UpdateExpenseTransaction(existingExpense);
 
                 TempData["SuccessMessage"] = "Expense updated successfully.";
-                return RedirectToAction("Index", new { orderId = model.OrderId });
+                return RedirectToAction("Index", new { orderId = existingExpense.OrderId });
             }
 
             ViewBag.OrderId = new SelectList(db.Orders.ToList(), "OrderId", "OrderId", model.OrderId);
@@ -106,13 +178,15 @@ namespace ClearanceManagementSystem.Controllers
 
         public ActionResult Delete(int? id)
         {
-            if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            if (id == null)
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
 
             var expense = db.OrderExpenses
-                .Include(x => x.Attachments)
+                .Include(x => x.Order)
                 .FirstOrDefault(x => x.OrderExpenseID == id);
 
-            if (expense == null) return HttpNotFound();
+            if (expense == null)
+                return HttpNotFound();
 
             return View(expense);
         }
@@ -121,23 +195,24 @@ namespace ClearanceManagementSystem.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
-            var expense = db.OrderExpenses.Include(x => x.Attachments)
-                .FirstOrDefault(x => x.OrderExpenseID == id);
+            var expense = db.OrderExpenses.FirstOrDefault(x => x.OrderExpenseID == id);
 
-            if (expense == null) return HttpNotFound();
+            if (expense == null)
+                return HttpNotFound();
 
             int orderId = expense.OrderId;
 
-            foreach (var file in expense.Attachments.ToList())
+            if (!string.IsNullOrEmpty(expense.ReceiptFilePath))
             {
-                var fullPath = Server.MapPath(file.FilePath);
+                string fullPath = Server.MapPath(expense.ReceiptFilePath);
                 if (System.IO.File.Exists(fullPath))
+                {
                     System.IO.File.Delete(fullPath);
-
-                db.ExpenseAttachments.Remove(file);
+                }
             }
 
             RemoveExpenseTransaction(expense.OrderExpenseID);
+
             db.OrderExpenses.Remove(expense);
             db.SaveChanges();
 
@@ -173,38 +248,6 @@ namespace ClearanceManagementSystem.Controllers
             ViewBag.CategoryTotals = categoryTotals;
 
             return View(data);
-        }
-
-        private void SaveAttachment(int orderExpenseId, HttpPostedFileBase file)
-        {
-            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".pdf" };
-            string ext = Path.GetExtension(file.FileName)?.ToLower();
-
-            if (!allowedExtensions.Contains(ext))
-                return;
-
-            string folder = "~/Uploads/Expenses/";
-            string physicalFolder = Server.MapPath(folder);
-
-            if (!Directory.Exists(physicalFolder))
-                Directory.CreateDirectory(physicalFolder);
-
-            string newFileName = $"{Guid.NewGuid()}{ext}";
-            string physicalPath = Path.Combine(physicalFolder, newFileName);
-            file.SaveAs(physicalPath);
-
-            var attachment = new ExpenseAttachment
-            {
-                OrderExpenseID = orderExpenseId,
-                FileName = Path.GetFileName(file.FileName),
-                FilePath = folder + newFileName,
-                FileType = file.ContentType,
-                FileSize = file.ContentLength,
-                UploadedAt = DateTime.Now
-            };
-
-            db.ExpenseAttachments.Add(attachment);
-            db.SaveChanges();
         }
 
         private void SaveExpenseTransaction(OrderExpense expense)
@@ -243,6 +286,7 @@ namespace ClearanceManagementSystem.Controllers
                 tx.Category = expense.ExpenseCategory;
                 tx.Amount = expense.Amount;
                 tx.PaymentMethod = expense.PaymentMethod;
+
                 db.SaveChanges();
             }
         }
@@ -263,7 +307,9 @@ namespace ClearanceManagementSystem.Controllers
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) db.Dispose();
+            if (disposing)
+                db.Dispose();
+
             base.Dispose(disposing);
         }
     }

@@ -33,6 +33,7 @@ namespace ClearanceManagementSystem.Models
         public DbSet<AccountingTransaction> AccountingTransactions { get; set; }
         public DbSet<CapitalEntry> CapitalEntries { get; set; }
         public DbSet<PaymentAccount> PaymentAccounts { get; set; }
+        public DbSet<ActivityLog> ActivityLogs { get; set; }
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\App_Start",
+    "\\Controllers",
+    "\\Models",
+    "\\Views",
+    "\\Views\\admin"
+  ],
+  "SelectedNode": "\\Views\\admin\\Users.cshtml",
+  "PreviewInSolutionExplorer": false
+}

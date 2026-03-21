@@ -1,33 +1,133 @@
 ﻿@model IEnumerable<ClearanceManagementSystem.Models.Order>
 
-@{
-    ViewBag.Title = "Orders";
-}
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Orders List</h2>
-        @Html.ActionLink("Create New Order", "Create", null, new { @class = "btn btn-primary" })
-    </div>
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["SuccessMessage"]
-        </div>
+<style>
+    .orders-card {
+        background: var(--card-bg, #ffffff);
+        color: var(--text-color, #212529);
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        padding: 16px;
+        transition: all 0.3s ease;
     }
 
-    <div class="table-responsive">
-        <table class="table table-bordered table-striped table-hover">
-            <thead class="thead-dark">
+    .orders-title {
+        margin: 0;
+        font-weight: 600;
+        font-size: 24px;
+    }
+
+    .theme-table {
+        width: 100%;
+        margin-bottom: 0;
+        color: inherit;
+        border-collapse: collapse;
+        table-layout: auto;
+        font-size: 12px;
+    }
+
+        .theme-table thead th {
+            background: var(--table-head-bg, #0d6efd);
+            color: var(--table-head-color, #fff);
+            border: 1px solid var(--table-border, #dee2e6);
+            vertical-align: middle;
+            padding: 8px 6px;
+            font-size: 12px;
+            white-space: normal;
+        }
+
+        .theme-table td {
+            border: 1px solid var(--table-border, #dee2e6);
+            vertical-align: middle;
+            padding: 7px 6px;
+            white-space: normal;
+            word-break: break-word;
+            font-size: 12px;
+        }
+
+        .theme-table tbody tr:nth-of-type(odd) {
+            background: var(--table-striped-bg, rgba(0, 0, 0, 0.03));
+        }
+
+        .theme-table tbody tr:hover {
+            background: var(--table-hover-bg, rgba(13, 110, 253, 0.08));
+        }
+
+    .btn-group-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+        .btn-group-wrap .btn {
+            font-size: 11px;
+            padding: 3px 7px;
+            line-height: 1.2;
+        }
+
+    .compact-col {
+        max-width: 120px;
+    }
+
+    .date-col {
+        width: 90px;
+        white-space: nowrap;
+    }
+
+    body.dark-theme .orders-card,
+    body.theme-dark .orders-card,
+    [data-theme="dark"] .orders-card {
+        --card-bg: #16213a;
+        --text-color: #f1f5f9;
+        --table-head-bg: #1e3a5f;
+        --table-head-color: #ffffff;
+        --table-border: #2f4a68;
+        --table-striped-bg: rgba(255, 255, 255, 0.04);
+        --table-hover-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    body.light-theme .orders-card,
+    body.theme-light .orders-card,
+    [data-theme="light"] .orders-card {
+        --card-bg: #ffffff;
+        --text-color: #212529;
+        --table-head-bg: #0d6efd;
+        --table-head-color: #ffffff;
+        --table-border: #dee2e6;
+        --table-striped-bg: rgba(0, 0, 0, 0.03);
+        --table-hover-bg: rgba(13, 110, 253, 0.08);
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="orders-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <h2 class="orders-title">
+                @{
+                    ViewBag.Title = "Orders";
+                        }
+                    </h2>
+            @Html.ActionLink("Create New Order", "Create", null, new { @class = "btn btn-primary btn-sm" })
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <table class="table theme-table">
+            <thead>
                 <tr>
-                    <th>Order ID</th>
-                    <th>Client</th>
-                    <th>Bill of Lading</th>
-                    <th>Container</th>
-                    <th>Shipping Line</th>
-                    <th>Order Date</th>
-                    <th style="width: 220px;">Actions</th>
+                    <th>ID</th>
+                    <th class="compact-col">Client</th>
+                    <th class="compact-col">B/L</th>
+                    <th class="compact-col">Container</th>
+                    <th class="compact-col">Shipping</th>
+                    <th class="date-col">Date</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -41,15 +141,15 @@
                             <td>@(item.BillOfLading != null ? item.BillOfLading.BLNumber : "N/A")</td>
                             <td>@(item.Container != null ? item.Container.ContainerNumber : "N/A")</td>
                             <td>@(item.ShippingLine != null ? item.ShippingLine.LineName : "N/A")</td>
-                            <td>@item.OrderDate.ToString("yyyy-MM-dd")</td>
+                            <td class="date-col">@item.OrderDate.ToString("yyyy-MM-dd")</td>
                             <td>
-                                @Html.ActionLink("Edit", "Edit", new { id = item.OrderId }, new { @class = "btn btn-sm btn-warning" })
-                                @Html.ActionLink("Details", "Details", new { id = item.OrderId }, new { @class = "btn btn-sm btn-info text-white" })
-                                @Html.ActionLink("Delete", "Delete", new { id = item.OrderId }, new { @class = "btn btn-sm btn-danger" })
-                            </td>
-                            <td>
-                                @Html.ActionLink("Expenses", "Index", "OrderExpenses", new { orderId = item.OrderId }, new { @class = "btn btn-sm btn-info" })
-                                @Html.ActionLink("Add Expense", "Create", "OrderExpenses", new { orderId = item.OrderId }, new { @class = "btn btn-sm btn-success" })
+                                <div class="btn-group-wrap">
+                                    @Html.ActionLink("Edit", "Edit", new { id = item.OrderId }, new { @class = "btn btn-warning btn-sm" })
+                                    @Html.ActionLink("Details", "Details", new { id = item.OrderId }, new { @class = "btn btn-info btn-sm text-white" })
+                                    @Html.ActionLink("Delete", "Delete", new { id = item.OrderId }, new { @class = "btn btn-danger btn-sm" })
+                                    @Html.ActionLink("Expenses", "Index", "OrderExpenses", new { orderId = item.OrderId }, new { @class = "btn btn-secondary btn-sm" })
+                                    @Html.ActionLink("Add Expense", "Create", "OrderExpenses", new { orderId = item.OrderId }, new { @class = "btn btn-success btn-sm" })
+                                </div>
                             </td>
                         </tr>
                     }
