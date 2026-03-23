@@ -1,10 +1,11 @@
-﻿using System;
+﻿using ClearanceManagementSystem.Helpers;
+using ClearanceManagementSystem.Models;
+using ClearanceManagementSystem.Services;
+using System;
 using System.Data.Entity;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
-using ClearanceManagementSystem.Helpers;
-using ClearanceManagementSystem.Models;
 
 namespace ClearanceManagementSystem.Controllers
 {
@@ -79,6 +80,8 @@ namespace ClearanceManagementSystem.Controllers
                     );
 
                 TempData["SuccessMessage"] = "Order created successfully.";
+                //var notifier = new NotificationService();
+                //notifier.SendOrderCreated(order.OrderId);
                 return RedirectToAction("Index");
             }
 

@@ -1,4 +1,5 @@
 ﻿using ClearanceManagementSystem.Models;
+using ClearanceManagementSystem.Services;
 using Rotativa;
 using System;
 using System.Collections.Generic;
@@ -132,7 +133,8 @@ namespace ClearanceManagementSystem.Controllers
                         _context.SaveChanges(); // One save only
 
                         transaction.Commit();
-
+                        //var notifier = new NotificationService();
+                        //notifier.SendInvoiceCreated(invoice.InvoiceID);
                         TempData["SuccessMessage"] = "Invoice created successfully!";
                         return RedirectToAction("Print", new { id = invoice.InvoiceID, autoPrint = true });
                     }

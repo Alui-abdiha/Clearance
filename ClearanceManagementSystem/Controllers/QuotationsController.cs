@@ -1,4 +1,5 @@
 ﻿using ClearanceManagementSystem.Models;
+using ClearanceManagementSystem.Services;
 using Rotativa;
 using System;
 using System.Collections.Generic;
@@ -135,6 +136,8 @@ namespace ClearanceManagementSystem.Controllers
                     _context.SaveChanges();
 
                     transaction.Commit();
+                    //var notifier = new NotificationService();
+                    //notifier.SendQuotationCreated(quotation.QuotationID);
 
                     TempData["SuccessMessage"] = "Quotation created successfully from calculation!";
                     return RedirectToAction("Print", new { id = quotation.QuotationID, autoPrint = true });

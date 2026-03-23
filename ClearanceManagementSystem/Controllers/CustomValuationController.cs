@@ -10,7 +10,8 @@ namespace ClearanceManagementSystem.Controllers
     {
         private readonly CustomValuationImportService _importService
             = new CustomValuationImportService();
-        public ActionResult List()
+
+        public ActionResult Index()
         {
             using (var db = new AppDbContext())
             {
@@ -18,6 +19,7 @@ namespace ClearanceManagementSystem.Controllers
                 return View(data);
             }
         }
+
         [HttpGet]
         public ActionResult Import()
         {
@@ -46,7 +48,6 @@ namespace ClearanceManagementSystem.Controllers
 
             try
             {
-                // call your service here
                 // _importService.ImportFromExcel(file.InputStream, replaceExisting);
 
                 TempData["Success"] = "Valuation book imported successfully.";
@@ -57,11 +58,6 @@ namespace ClearanceManagementSystem.Controllers
                 ModelState.AddModelError("", ex.Message);
                 return View(model);
             }
-        }
-
-        public ActionResult Index()
-        {
-            return View();
         }
     }
 }

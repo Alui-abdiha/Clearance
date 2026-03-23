@@ -299,6 +299,9 @@
     <Compile Include="Models\InvoiceItems.cs" />
     <Compile Include="Models\InvoiceViewModel.cs" />
     <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\MessageTemplate.cs" />
+    <Compile Include="Models\NotificationLog.cs" />
+    <Compile Include="Models\NotificationSetting.cs" />
     <Compile Include="Models\Order.cs" />
     <Compile Include="Models\OrderExpense.cs" />
     <Compile Include="Models\OrderProfitViewModel.cs" />
@@ -315,10 +318,11 @@
     <Compile Include="Models\Report.cs" />
     <Compile Include="Models\Service.cs" />
     <Compile Include="Models\ServiceFee.cs" />
-    <Compile Include="Models\Services\AiPackingListService.cs" />
-    <Compile Include="Models\Services\CustomValuationImportService.cs" />
-    <Compile Include="Models\Services\PackingListExtractionService.cs" />
-    <Compile Include="Models\Services\ValuationMatchingService.cs" />
+    <Compile Include="Services\AiPackingListService.cs" />
+    <Compile Include="Services\CustomValuationImportService.cs" />
+    <Compile Include="Services\NotificationService.cs" />
+    <Compile Include="Services\PackingListExtractionService.cs" />
+    <Compile Include="Services\ValuationMatchingService.cs" />
     <Compile Include="Models\ShippingLine.cs" />
     <Compile Include="Models\TaxCalculatorModel.cs" />
     <Compile Include="Models\UserRoles.cs" />

@@ -20,7 +20,7 @@
         @Html.ActionLink("Add Expense", "Create", new { orderId = ViewBag.OrderId }, new { @class = "btn btn-success" })
     </div>
 
-    <div class="card shadow-sm mb-3">
+    <div class="card shadow-sm mb-3 total-expense-card">
         <div class="card-body">
             <h5 class="mb-0">
                 Total Expense:
@@ -28,11 +28,10 @@
             </h5>
         </div>
     </div>
-
     <div class="card shadow-sm">
         <div class="card-body table-responsive">
-            <table class="table table-bordered table-hover">
-                <thead class="thead-dark">
+            <table class="table table-bordered  table-hover theme-table">
+                <thead class="theme-table-head">
                     <tr>
                         <th>Date</th>
                         <th>Order ID</th>
@@ -66,13 +65,13 @@
                                         <a href="@Url.Content(item.ReceiptFilePath)" target="_blank" class="btn btn-info btn-sm">
                                             View Receipt
                                         </a>
-                                        <div class="small text-muted mt-1">
+                                        <div class="small receipt-file-name mt-1">
                                             @item.ReceiptFileName
                                         </div>
                                     }
                                     else
                                     {
-                                        <span class="text-muted">No file</span>
+                                        <span class="no-file-text">No file</span>
                                     }
                                 </td>
                                 <td>
@@ -85,7 +84,7 @@
                     else
                     {
                         <tr>
-                            <td colspan="10" class="text-center text-muted">No expenses found.</td>
+                            <td colspan="10" class="text-center no-file-text">No expenses found.</td>
                         </tr>
                     }
                 </tbody>

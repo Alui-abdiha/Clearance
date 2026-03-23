@@ -1,4 +1,5 @@
 ﻿using ClearanceManagementSystem.Models;
+using ClearanceManagementSystem.Services;
 using Rotativa;
 using System;
 using System.Data.Entity;
@@ -160,6 +161,9 @@ namespace ClearanceManagementSystem.Controllers
                         transaction.Commit();
 
                         TempData["SuccessMessage"] = "Salary payment recorded successfully!";
+
+                        //var notifier = new NotificationService();
+                        //notifier.SendSalaryPaymentCreated(salaryPayment.SalaryPaymentID);
                         return RedirectToAction("Print", new { id = salaryPayment.SalaryPaymentID });
                     }
                     catch (Exception ex)
