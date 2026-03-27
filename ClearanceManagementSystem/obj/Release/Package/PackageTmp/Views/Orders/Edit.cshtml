@@ -1,0 +1,143 @@
+﻿@model ClearanceManagementSystem.Models.Order
+
+@{
+    ViewBag.Title = "Edit Order";
+}
+
+<div class="container py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h5 class="mb-0">
+                        <i class="fas fa-edit text-primary mr-2"></i>
+                        Edit Order
+                    </h5>
+                    <span class="badge badge-light border px-3 py-2">
+                        Order #@Model.OrderId
+                    </span>
+                </div>
+
+                <div class="card-body py-3">
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.OrderId)
+
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger py-2 mb-3" })
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.ClientID, new { @class = "form-label font-weight-semibold" })
+                                @Html.DropDownList("ClientID", null, "-- Select Client --", new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.ClientID, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.BLID, new { @class = "form-label font-weight-semibold" })
+                                @Html.DropDownList("BLID", null, "-- Select Bill of Lading --", new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.BLID, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.ContainerID, new { @class = "form-label font-weight-semibold" })
+                                @Html.DropDownList("ContainerID", null, "-- Select Container --", new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.ContainerID, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(model => model.ShippingLineID, new { @class = "form-label font-weight-semibold" })
+                                @Html.DropDownList("ShippingLineID", null, "-- Select Shipping Line --", new { @class = "form-control custom-input" })
+                                @Html.ValidationMessageFor(model => model.ShippingLineID, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+
+                            <div class="col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OrderDate, new { @class = "form-label font-weight-semibold" })
+                                @Html.TextBoxFor(model => model.OrderDate, "{0:yyyy-MM-dd}", new
+                                {
+                                    @class = "form-control custom-input",
+                                    type = "date"
+                                })
+                                @Html.ValidationMessageFor(model => model.OrderDate, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+                        </div>
+
+                        <hr class="my-3" />
+
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-primary btn-sm px-4">
+                                <i class="fas fa-save mr-1"></i> Update Order
+                            </button>
+
+                            @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-outline-secondary btn-sm px-4 ml-2" })
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .custom-input {
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid #d6dbe1;
+            font-size: 0.95rem;
+            transition: all 0.2s ease-in-out;
+            box-shadow: none;
+        }
+
+            .custom-input:focus {
+                border-color: #80bdff;
+                box-shadow: 0 0 0 0.15rem rgba(0, 123, 255, 0.12);
+            }
+
+        .form-label {
+            margin-bottom: 0.45rem;
+            color: #343a40;
+            font-size: 0.92rem;
+        }
+
+        .card {
+            border-radius: 14px;
+        }
+
+        .card-header h5 {
+            font-weight: 600;
+        }
+
+        .badge {
+            font-size: 0.82rem;
+            border-radius: 8px;
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        @@media (max-width: 768px) {
+            .text-right {
+                text-align: left !important;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+                .btn.ml-2 {
+                    margin-left: 0 !important;
+                }
+        }
+    </style>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,115 @@
+﻿@model ClearanceManagementSystem.ViewModels.ClientStatementViewModel
+
+@{
+    ViewBag.Title = "Client Statement Report";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Client Statement Report</h2>
+        <a href="@Url.Action("FinancialReports", "Reports")" class="btn btn-outline-secondary">Back</a>
+    </div>
+
+    @using (Html.BeginForm("ClientStatementReport", "Reports", FormMethod.Get))
+    {
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label>Select Client</label>
+                @Html.DropDownList("clientId", (SelectList)ViewBag.Clients, "Choose Client", new { @class = "form-control" })
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-dark btn-block">Load</button>
+            </div>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ClientName))
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="mb-3">@Model.ClientName</h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Total Invoiced:</strong> @Model.TotalInvoiced.ToString("N2")
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Total Paid:</strong> @Model.TotalPaid.ToString("N2")
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Balance:</strong> @Model.Balance.ToString("N2")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h5>Invoices</h5>
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Invoice No</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Invoices != null && Model.Invoices.Any())
+                    {
+                        foreach (var item in Model.Invoices)
+                        {
+                            <tr>
+                                <td>@item.InvoiceNo</td>
+                                <td>@item.InvoiceDate.ToString("dd/MM/yyyy")</td>
+                                <td>@item.TotalAmount.ToString("N2")</td>
+                                <td>@item.Status</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">No invoices found for this client.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <h5>Receipts</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Receipt ID</th>
+                        <th>Date</th>
+                        <th>Invoice No</th>
+                        <th>Amount Paid</th>
+                        <th>Payment Mode</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Receipts != null && Model.Receipts.Any())
+                    {
+                        foreach (var item in Model.Receipts)
+                        {
+                            <tr>
+                                <td>@item.DisplayId</td>
+                                <td>@item.ReceiptDate.ToString("dd/MM/yyyy")</td>
+                                <td>@(item.Invoice != null ? item.Invoice.InvoiceNo : "N/A")</td>
+                                <td>@item.AmountPaid.ToString("N2")</td>
+                                <td>@item.PaymentMode</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No receipts found for this client.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

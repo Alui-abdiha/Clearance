@@ -1,0 +1,80 @@
+﻿@model ClearanceManagementSystem.Models.Order
+
+@{
+    ViewBag.Title = "Order Details";
+}
+
+<div class="container py-3">
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+            <h5 class="mb-0">
+                <i class="fas fa-info-circle text-primary mr-2"></i>
+                Order Details
+            </h5>
+
+            <span class="badge badge-primary px-3 py-2">
+                Order #@Model.OrderId
+            </span>
+        </div>
+
+        <div class="card-body py-3">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-2">
+                    <strong>Client</strong>
+                    <div class="text-muted">
+                        @(Model.Client != null ? Model.Client.ClientName : "N/A")
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                    <strong>Bill of Lading</strong>
+                    <div class="text-muted">
+                        @(Model.BillOfLading != null ? Model.BillOfLading.BLNumber : "N/A")
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                    <strong>Container</strong>
+                    <div class="text-muted">
+                        @(Model.Container != null ? Model.Container.ContainerNumber : "N/A")
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                    <strong>Shipping Line</strong>
+                    <div class="text-muted">
+                        @(Model.ShippingLine != null ? Model.ShippingLine.LineName : "N/A")
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                    <strong>Order Date</strong>
+                    <div class="text-muted">
+                        @Model.OrderDate.ToString("yyyy-MM-dd")
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="my-3" />
+
+            <div class="text-right">
+
+                @Html.ActionLink("Edit", "Edit",
+                    new { id = Model.OrderId },
+                    new { @class = "btn btn-warning btn-sm px-3" })
+
+                @Html.ActionLink("Back",
+                    "Index",
+                    null,
+                    new { @class = "btn btn-outline-secondary btn-sm px-3 ml-2" })
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,315 @@
+﻿@model ClearanceManagementSystem.Models.SalaryPaymentViewModel
+
+@{
+    ViewBag.Title = "Create Salary Payment";
+}
+
+<h2>Create Salary Payment</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- Employee Selection -->
+        <div class="form-group">
+            @Html.LabelFor(model => model.EmployeeID, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @if (ViewBag.Employees != null)
+                {
+                    @Html.DropDownListFor(model => model.EmployeeID, (SelectList)ViewBag.Employees, "Select Employee", new { @class = "form-control", @onchange = "updateEmployeeDetails()" })
+                }
+                else
+                {
+                    <select class="form-control" disabled>
+                        <option>No employees available</option>
+                    </select>
+                    <small class="text-warning">No active employees found. @Html.ActionLink("Create employees first", "Create", "Employee")</small>
+                }
+                @Html.ValidationMessageFor(model => model.EmployeeID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Employee Details Panel -->
+        <div id="employee-details" class="panel panel-info" style="display: none;">
+            <div class="panel-heading">
+                <h4 class="panel-title">Employee Details</h4>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Monthly Salary:</strong>
+                        <div id="monthly-salary" style="font-size: 16px; font-weight: bold; color: #28a745;">$0.00</div>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Current Balance:</strong>
+                        <div id="current-balance">$0.00</div>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Payment Period:</strong>
+                        <div id="payment-period">@Model.PaymentPeriod</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <!-- Payment Date -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PaymentDate, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.EditorFor(model => model.PaymentDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                        @Html.ValidationMessageFor(model => model.PaymentDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Payment Period -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ForMonth, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.DropDownListFor(model => model.ForMonth,
+                            new SelectList(new[] {
+                                new { Value = 1, Text = "January" },
+                                new { Value = 2, Text = "February" },
+                                new { Value = 3, Text = "March" },
+                                new { Value = 4, Text = "April" },
+                                new { Value = 5, Text = "May" },
+                                new { Value = 6, Text = "June" },
+                                new { Value = 7, Text = "July" },
+                                new { Value = 8, Text = "August" },
+                                new { Value = 9, Text = "September" },
+                                new { Value = 10, Text = "October" },
+                                new { Value = 11, Text = "November" },
+                                new { Value = 12, Text = "December" }
+                            }, "Value", "Text", Model.ForMonth),
+                            new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.ForMonth, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Payment Year -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ForYear, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.DropDownListFor(model => model.ForYear,
+                            new SelectList(Enumerable.Range(DateTime.Now.Year - 1, 3)),
+                            new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.ForYear, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <!-- Amount Paid -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.AmountPaid, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.EditorFor(model => model.AmountPaid, new { htmlAttributes = new { @class = "form-control", type = "number", step = "0.01", min = "0.01", placeholder = "0.00" } })
+                        @Html.ValidationMessageFor(model => model.AmountPaid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Payment Type -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PaymentType, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @if (ViewBag.PaymentTypes != null)
+                        {
+                            @Html.DropDownListFor(model => model.PaymentType, (SelectList)ViewBag.PaymentTypes, new { @class = "form-control" })
+                        }
+                        else
+                        {
+                            <select class="form-control" disabled>
+                                <option>Regular</option>
+                            </select>
+                        }
+                        @Html.ValidationMessageFor(model => model.PaymentType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PaymentMethod, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @if (ViewBag.PaymentMethods != null)
+                        {
+                            @Html.DropDownListFor(model => model.PaymentMethod, (SelectList)ViewBag.PaymentMethods, new { @class = "form-control" })
+                        }
+                        else
+                        {
+                            <select class="form-control" disabled>
+                                <option>Cash</option>
+                            </select>
+                        }
+                        @Html.ValidationMessageFor(model => model.PaymentMethod, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Reference Number -->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ReferenceNumber, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.EditorFor(model => model.ReferenceNumber, new { htmlAttributes = new { @class = "form-control", placeholder = "e.g., ZAAD123456" } })
+                        @Html.ValidationMessageFor(model => model.ReferenceNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Options -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <div class="checkbox">
+                            <label>
+                                @Html.CheckBoxFor(model => model.IsAdvancePayment)
+                                @Html.DisplayNameFor(model => model.IsAdvancePayment)
+                            </label>
+                        </div>
+                        <small class="text-muted">Check if this is an advance payment for future work</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <div class="alert alert-info">
+                            <strong>Note:</strong> Early payments (before 1st of next month) are automatically detected and tracked.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 3, placeholder = "Enter payment description or notes..." })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create Payment" class="btn btn-primary" />
+                <input type="button" value="Auto Fill Salary" class="btn btn-info" onclick="autoFillSalary()" />
+                @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
+                @Html.ActionLink("Create Employee", "Create", "Employee", null, new { @class = "btn btn-success" })
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function updateEmployeeDetails() {
+            var employeeId = $('#EmployeeID').val();
+            if (employeeId) {
+                $.get('@Url.Action("GetEmployeeDetails", "SalaryPayment")', { id: employeeId }, function (data) {
+                    if (data.success) {
+                        $('#employee-details').show();
+                        $('#monthly-salary').text('$' + data.monthlySalary.toFixed(2));
+
+                        var balance = data.currentBalance;
+                        var balanceElement = $('#current-balance');
+
+                        if (balance > 0) {
+                            balanceElement.html('<span class="text-warning">Owed: $' + balance.toFixed(2) + '</span>');
+                        } else if (balance < 0) {
+                            balanceElement.html('<span class="text-info">Advanced: $' + Math.abs(balance).toFixed(2) + '</span>');
+                        } else {
+                            balanceElement.html('<span class="text-success">Paid Up</span>');
+                        }
+
+                        // Update payment period display
+                        var month = $('#ForMonth').val();
+                        var year = $('#ForYear').val();
+                        var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                        $('#payment-period').text(monthNames[month - 1] + ' ' + year);
+                    }
+                }).fail(function() {
+                    alert('Error loading employee details. Please try again.');
+                });
+            } else {
+                $('#employee-details').hide();
+            }
+        }
+
+        function autoFillSalary() {
+            var employeeId = $('#EmployeeID').val();
+            if (!employeeId) {
+                alert('Please select an employee first.');
+                return;
+            }
+
+            $.get('@Url.Action("GetEmployeeDetails", "SalaryPayment")', { id: employeeId }, function (data) {
+                if (data.success) {
+                    $('#AmountPaid').val(data.monthlySalary.toFixed(2));
+                }
+            });
+        }
+
+        // Update payment period when month/year changes
+        $('#ForMonth, #ForYear').change(function() {
+            updateEmployeeDetails();
+        });
+
+        $(document).ready(function () {
+            // Set default payment date to today
+            var today = new Date().toISOString().split('T')[0];
+            $('#PaymentDate').val(today);
+
+            // Initialize if employee is preselected
+            if ($('#EmployeeID').val()) {
+                updateEmployeeDetails();
+            }
+
+            // Show warning if no employees
+            if ($('#EmployeeID option').length <= 1) {
+                $('#employee-details').hide();
+            }
+        });
+    </script>
+
+    <style>
+        .panel-info {
+            border-color: #bce8f1;
+        }
+
+            .panel-info > .panel-heading {
+                background-color: #d9edf7;
+                border-color: #bce8f1;
+                color: #31708f;
+            }
+
+        .text-warning {
+            color: #8a6d3b;
+            font-weight: bold;
+        }
+
+        .text-info {
+            color: #31708f;
+            font-weight: bold;
+        }
+
+        .text-success {
+            color: #3c763d;
+            font-weight: bold;
+        }
+    </style>
+}

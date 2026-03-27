@@ -1,0 +1,74 @@
+﻿@model IEnumerable<ClearanceManagementSystem.Models.Receipt>
+
+@{
+    ViewBag.Title = "Receipt Report";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Receipt Report</h2>
+        <a href="@Url.Action("FinancialReports", "Reports")" class="btn btn-outline-secondary">Back</a>
+    </div>
+
+    @using (Html.BeginForm("ReceiptReport", "Reports", FormMethod.Get))
+    {
+        <div class="row mb-3">
+            <div class="col-md-3 mb-2">
+                <label>From Date</label>
+                <input type="date" name="fromDate" value="@ViewBag.FromDate" class="form-control" />
+            </div>
+            <div class="col-md-3 mb-2">
+                <label>To Date</label>
+                <input type="date" name="toDate" value="@ViewBag.ToDate" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-2">
+                <label>Payment Mode</label>
+                @Html.DropDownList("paymentMode", (SelectList)ViewBag.PaymentModes, "All Payment Modes", new { @class = "form-control" })
+            </div>
+            <div class="col-md-2 mb-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-success btn-block">Go</button>
+            </div>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Receipt ID</th>
+                    <th>Date</th>
+                    <th>Client</th>
+                    <th>Invoice No</th>
+                    <th>Amount Paid</th>
+                    <th>Payment Mode</th>
+                    <th>Reference</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.DisplayId</td>
+                            <td>@item.ReceiptDate.ToString("dd/MM/yyyy")</td>
+                            <td>@(item.Invoice != null && item.Invoice.Client != null ? item.Invoice.Client.ClientName : "N/A")</td>
+                            <td>@(item.Invoice != null ? item.Invoice.InvoiceNo : "N/A")</td>
+                            <td>@item.AmountPaid.ToString("N2")</td>
+                            <td>@item.PaymentMode</td>
+                            <td>@item.TransactionReference</td>
+                            <td>@item.Status</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">No receipt records found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

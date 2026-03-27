@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ClearanceManagementSystem.Models.CustomValuationReference>
+
+@{
+    ViewBag.Title = "Custom Valuation References";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Custom Valuation References</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <p>
+        <a href="@Url.Action("Import", "CustomValuation")" class="btn btn-primary">Import Valuation Book</a>
+    </p>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th>HS Code</th>
+                <th>Item Name</th>
+                <th>Customs Code</th>
+                <th>Unit</th>
+                <th>Unit Value</th>
+                <th>Import Duty</th>
+                <th>Active</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.HsCode</td>
+                    <td>@item.ItemName</td>
+                    <td>@item.Category</td>
+                    <td>@item.UnitOfMeasure</td>
+                    <td>@item.UnitCustomValue</td>
+                    <td>@(item.ImportDutyRate * 100)%</td>
+                    <td>@item.IsActive</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,264 @@
+﻿@model ClearanceManagementSystem.ViewModels.GeneralFinancialSummaryViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@Model.ReportTitle</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #222;
+            margin: 20px;
+        }
+
+        .header {
+            width: 100%;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .logo {
+            float: left;
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-right: 16px;
+        }
+
+        .company {
+            float: left;
+            width: 45%;
+        }
+
+        .meta {
+            float: right;
+            width: 35%;
+            text-align: right;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        .cards {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .card {
+            width: 23%;
+            border: 1px solid #ccc;
+            padding: 10px;
+            float: left;
+            margin-right: 2%;
+            margin-bottom: 12px;
+            min-height: 70px;
+            box-sizing: border-box;
+        }
+
+            .card:nth-child(4n) {
+                margin-right: 0;
+            }
+
+        .card-value {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .card-label {
+            color: #555;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 18px 0 8px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 6px;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f1f1;
+        }
+
+        .signature-wrap {
+            margin-top: 40px;
+        }
+
+        .signature-box {
+            width: 45%;
+            float: left;
+            text-align: center;
+            margin-right: 5%;
+        }
+
+        .signature-line {
+            border-top: 1px solid #000;
+            margin-top: 50px;
+            padding-top: 6px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body onload="window.print()">
+    <div class="header">
+        <img src="@Server.MapPath("~/Content/img/logo.jpg")" class="logo" alt="Logo" />
+        <div class="company">
+            <h2 style="margin:0;">@Model.CompanyName</h2>
+            <div>@Model.CompanyAddress</div>
+            <div>Phone: @Model.CompanyPhone</div>
+            <div>Email: @Model.CompanyEmail</div>
+        </div>
+        <div class="meta">
+            <h3 style="margin:0;">@Model.ReportTitle</h3>
+            <div><strong>Period:</strong> @Model.FromDateText - @Model.ToDateText</div>
+            <div><strong>Printed:</strong> @Model.PrintedDate.ToString("dd/MM/yyyy hh:mm tt")</div>
+            <div><strong>Prepared By:</strong> @Model.PreparedBy</div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="cards">
+        <div class="card"><div class="card-value">@Model.TotalInvoices</div><div class="card-label">Total Invoices</div></div>
+        <div class="card"><div class="card-value">@Model.TotalInvoicedAmount.ToString("N2")</div><div class="card-label">Total Invoiced</div></div>
+        <div class="card"><div class="card-value">@Model.TotalReceipts</div><div class="card-label">Total Receipts</div></div>
+        <div class="card"><div class="card-value">@Model.TotalCollectedAmount.ToString("N2")</div><div class="card-label">Total Collected</div></div>
+
+        <div class="card"><div class="card-value">@Model.OutstandingBalance.ToString("N2")</div><div class="card-label">Outstanding</div></div>
+        <div class="card"><div class="card-value">@Model.TotalClients</div><div class="card-label">Active Clients</div></div>
+        <div class="card"><div class="card-value">@Model.PaidInvoices</div><div class="card-label">Paid</div></div>
+        <div class="card"><div class="card-value">@Model.PendingInvoices</div><div class="card-label">Pending</div></div>
+        <div class="card"><div class="card-value">@Model.PartialInvoices</div><div class="card-label">Partial</div></div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="section-title">Payment Method Summary</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Payment Mode</th>
+                <th>Transactions</th>
+                <th>Total Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.PaymentMethods != null && Model.PaymentMethods.Any())
+            {
+                foreach (var item in Model.PaymentMethods)
+                {
+                    <tr>
+                        <td>@item.PaymentMode</td>
+                        <td>@item.Transactions</td>
+                        <td>@item.TotalAmount.ToString("N2")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">No records found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="section-title">Recent Invoices</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentInvoices != null && Model.RecentInvoices.Any())
+            {
+                foreach (var item in Model.RecentInvoices)
+                {
+                    <tr>
+                        <td>@item.InvoiceNo</td>
+                        <td>@item.InvoiceDate.ToString("dd/MM/yyyy")</td>
+                        <td>@(item.Client != null ? item.Client.ClientName : "N/A")</td>
+                        <td>@item.TotalAmount.ToString("N2")</td>
+                        <td>@item.Status</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">No invoice records found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="section-title">Recent Receipts</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Receipt ID</th>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Invoice No</th>
+                <th>Amount Paid</th>
+                <th>Payment Mode</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentReceipts != null && Model.RecentReceipts.Any())
+            {
+                foreach (var item in Model.RecentReceipts)
+                {
+                    <tr>
+                        <td>@item.DisplayId</td>
+                        <td>@item.ReceiptDate.ToString("dd/MM/yyyy")</td>
+                        <td>@(item.Invoice != null && item.Invoice.Client != null ? item.Invoice.Client.ClientName : "N/A")</td>
+                        <td>@(item.Invoice != null ? item.Invoice.InvoiceNo : "N/A")</td>
+                        <td>@item.AmountPaid.ToString("N2")</td>
+                        <td>@item.PaymentMode</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6">No receipt records found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="signature-wrap">
+        <div class="signature-box">
+            <div class="signature-line">Prepared By</div>
+        </div>
+        <div class="signature-box">
+            <div class="signature-line">Approved By</div>
+        </div>
+        <div style="clear:both;"></div>
+    </div>
+</body>
+</html>

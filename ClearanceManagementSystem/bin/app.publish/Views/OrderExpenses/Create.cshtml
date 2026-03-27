@@ -1,0 +1,107 @@
+﻿@model ClearanceManagementSystem.Models.OrderExpense
+
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                @{
+                    ViewBag.Title = "Add Order Expense";
+                        }
+                    </h4>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm("Create", "OrderExpenses", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.OrderId, "Order", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.DropDownList("OrderId", null, "-- Select Order --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.OrderId, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.ExpenseCategory, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.ExpenseCategory, new { @class = "form-control", placeholder = "Transport / Port / Customs / Fuel" })
+                            @Html.ValidationMessageFor(m => m.ExpenseCategory, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.Title, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.Amount, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.Amount, new { @class = "form-control", type = "number", step = "0.01" })
+                            @Html.ValidationMessageFor(m => m.Amount, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.PaymentMethod, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.PaymentMethod, new { @class = "form-control", placeholder = "Cash / Zaad / Bank" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.ReferenceNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.ReferenceNo, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.PaidTo, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.PaidTo, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.ExpenseDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.ExpenseDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        @Html.LabelFor(m => m.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 4 })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="control-label col-md-2">Receipt / Attachment</label>
+                        <div class="col-md-6">
+                            <input type="file" name="uploadFile" class="form-control" accept=".jpg,.jpeg,.png,.pdf" />
+                            <small class="form-text text-muted">Allowed: JPG, JPEG, PNG, PDF</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-md-offset-2 col-md-6">
+                            <input type="submit" value="Save Expense" class="btn btn-primary" />
+                            @Html.ActionLink("Back to List", "Index", new { orderId = Model.OrderId }, new { @class = "btn btn-secondary ml-2" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -253,11 +253,13 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\InvoiceController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\OrderExpenseRequestsController.cs" />
     <Compile Include="Controllers\OrderExpensesController.cs" />
     <Compile Include="Controllers\OrdersController.cs" />
     <Compile Include="Controllers\PackingListController.cs" />
     <Compile Include="Controllers\QuotationsController.cs" />
     <Compile Include="Controllers\ReceiptController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\SalaryPaymentController.cs" />
     <Compile Include="Controllers\ServicePriceController.cs" />
     <Compile Include="Controllers\ServicesController.cs" />
@@ -304,6 +306,7 @@
     <Compile Include="Models\NotificationSetting.cs" />
     <Compile Include="Models\Order.cs" />
     <Compile Include="Models\OrderExpense.cs" />
+    <Compile Include="Models\OrderExpenseRequest.cs" />
     <Compile Include="Models\OrderProfitViewModel.cs" />
     <Compile Include="Models\PackingListExtractedRow.cs" />
     <Compile Include="Models\PackingListItem.cs" />
@@ -318,6 +321,11 @@
     <Compile Include="Models\Report.cs" />
     <Compile Include="Models\Service.cs" />
     <Compile Include="Models\ServiceFee.cs" />
+    <Compile Include="Models\ViewModels\ClientStateViewModel.cs" />
+    <Compile Include="Models\ViewModels\GeneralFinancialSummaryViewModel.cs" />
+    <Compile Include="Models\ViewModels\MonthlyRevenueViewModel.cs" />
+    <Compile Include="Models\ViewModels\OutstandingBalanceViewModel.cs" />
+    <Compile Include="Models\ViewModels\PaymentMethodReportViewModel.cs" />
     <Compile Include="Services\AiPackingListService.cs" />
     <Compile Include="Services\CustomValuationImportService.cs" />
     <Compile Include="Services\NotificationService.cs" />
@@ -481,9 +489,19 @@
     <Content Include="Views\CapitalEntries\Index.cshtml" />
     <Content Include="Views\CustomValuation\List.cshtml" />
     <Content Include="Views\ActivityLog\Index.cshtml" />
+    <Content Include="Views\Reports\FinancialReports.cshtml" />
+    <Content Include="Views\Reports\InvoiceReport.cshtml" />
+    <Content Include="Views\Reports\ReceiptReport.cshtml" />
+    <Content Include="Views\Reports\OutstandingBalanceReport.cshtml" />
+    <Content Include="Views\Reports\MonthlyRevenueReport.cshtml" />
+    <Content Include="Views\Reports\ClientStatementReport.cshtml" />
+    <Content Include="Views\Reports\PaymentMethodReport.cshtml" />
+    <Content Include="Views\Reports\GeneralFinancialSummary.cshtml" />
+    <Content Include="Views\Reports\GeneralFinancialSummaryPrint.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\OrderExpenseRequests\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />

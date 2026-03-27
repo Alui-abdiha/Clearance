@@ -1,0 +1,37 @@
+﻿@model IEnumerable<ClearanceManagementSystem.ViewModels.OutstandingBalanceViewModel>
+
+@{
+    ViewBag.Title = "Outstanding Balance Report";
+}
+
+<div class="container mt-4">
+    <h2>Outstanding Balance Report</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Invoice No</th>
+                <th>Client</th>
+                <th>Invoice Date</th>
+                <th>Total</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.InvoiceNo</td>
+                    <td>@item.ClientName</td>
+                    <td>@item.InvoiceDate.ToShortDateString()</td>
+                    <td>@item.TotalAmount.ToString("N2")</td>
+                    <td>@item.PaidAmount.ToString("N2")</td>
+                    <td>@item.Balance.ToString("N2")</td>
+                    <td>@item.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

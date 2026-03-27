@@ -1,0 +1,170 @@
+﻿@model ClearanceManagementSystem.Models.SalaryPayment
+@{
+    Layout = null;
+    ViewBag.Title = "Salary Payment - " + Model.SalaryPaymentID;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Payment @Model.SalaryPaymentID</title>
+    <style>
+        /* Similar styling to your receipt print view */
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 20px;
+        }
+
+        .payment-box {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+        }
+
+        .company-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 15px;
+        }
+
+        .company-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .payment-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+            color: #28a745;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .amount-section {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .no-print {
+            display: none;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn-default {
+            background-color: #6c757d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-box">
+        <div class="company-header">
+            <div class="company-name">SOMALI CLEARANCE SERVICES</div>
+            <div>Mogadishu, Somalia | Phone: +252-61-1234567</div>
+        </div>
+
+        <div class="payment-title">SALARY PAYMENT RECEIPT</div>
+
+        <div class="detail-row">
+            <span class="detail-label">Payment ID:</span>
+            <span>@Model.SalaryPaymentID</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Payment Date:</span>
+            <span>@Model.PaymentDate.ToString("dd MMMM yyyy")</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Employee:</span>
+            <span>@Model.Employee.FullName</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Period:</span>
+            <span>@Model.PaymentPeriod</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Payment Type:</span>
+            <span>@Model.PaymentType</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Payment Method:</span>
+            <span>@Model.PaymentMethod</span>
+        </div>
+
+        <div class="amount-section">
+            <div class="detail-row" style="font-size: 18px; font-weight: bold;">
+                <span>Amount Paid:</span>
+                <span style="color: #28a745;">$@Model.AmountPaid.ToString("N2")</span>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <div style="margin: 15px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                <strong>Description:</strong> @Model.Description
+            </div>
+        }
+
+        <div class="footer">
+            <p>This is a computer generated salary payment receipt.</p>
+            <p>Printed on: @DateTime.Now.ToString("dd MMMM yyyy 'at' hh:mm tt")</p>
+        </div>
+
+        <div class="no-print" style="text-align: center; margin-top: 25px;">
+            <button onclick="window.print()" class="btn btn-primary">Print Receipt</button>
+            <a href="@Url.Action("DownloadPdf", "SalaryPayment", new { id = Model.SalaryPaymentID })" class="btn btn-success">Download PDF</a>
+            <a href="@Url.Action("Index", "SalaryPayment")" class="btn btn-default">Back to List</a>
+        </div>
+    </div>
+
+    <script>
+        @if (ViewBag.AutoPrint == true)
+        {
+            <text>setTimeout(function() { window.print(); }, 500);</text>
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+﻿@model ClearanceManagementSystem.Models.CustomValuationImportViewModel
+
+@{
+    ViewBag.Title = "Import Valuation Book";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Import Valuation Book</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary()
+        </div>
+    }
+
+    <div class="alert alert-info">
+        <strong>Expected valuation book layout:</strong><br />
+        Column 1: HS Code<br />
+        Column 2: Item Description<br />
+        Column 3: Customs Code<br />
+        Column 4: Unit<br />
+        Column 5: Reference Value<br />
+        Column 6: Tax Rate<br /><br />
+        Chapter rows and title rows will be skipped automatically.
+    </div>
+
+    @using (Html.BeginForm("Import", "CustomValuation", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-group mb-3">
+            <label for="file" class="form-label"><strong>Valuation Excel File</strong></label>
+            <input type="file" id="file" name="file" class="form-control" accept=".xlsx,.xls" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label>
+                <input type="checkbox" name="replaceExisting" value="true"
+                       @(Model != null && Model.ReplaceExisting ? "checked" : "") />
+                Replace existing valuation records
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Import Excel</button>
+        <a href="@Url.Action("List", "CustomValuation")" class="btn btn-secondary">Back</a>
+    }
+</div>

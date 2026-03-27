@@ -2,41 +2,37 @@
 @{
     ViewBag.Title = "Create Quotation";
 }
-
 <style>
-    body {
-        background: #f4f6fb;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
     .quotation-page {
         max-width: 1200px;
         margin: 30px auto;
+        color: var(--text-main);
     }
 
     .page-title {
         font-size: 30px;
         font-weight: 700;
-        color: #1f2a44;
+        color: var(--text-main);
         margin-bottom: 8px;
     }
 
     .page-subtitle {
-        color: #6c757d;
+        color: var(--text-muted);
         margin-bottom: 25px;
     }
 
     .form-card {
-        background: #fff;
+        background: var(--card-bg);
         border-radius: 16px;
-        box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        box-shadow: var(--shadow-soft);
         overflow: hidden;
-        border: 1px solid #e8ecf4;
+        border: 1px solid var(--border-soft);
+        color: var(--text-main);
     }
 
     .form-card-header {
-        background: linear-gradient(135deg, #1d3557, #274c77);
-        color: white;
+        background: var(--card-header-bg);
+        color: var(--text-inverse);
         padding: 20px 25px;
     }
 
@@ -44,37 +40,42 @@
             margin: 0;
             font-size: 22px;
             font-weight: 700;
+            color: inherit;
         }
 
         .form-card-header p {
             margin: 5px 0 0;
             opacity: .85;
+            color: inherit;
         }
 
     .form-card-body {
         padding: 25px;
+        color: var(--text-main);
     }
 
     .section-title {
         font-size: 18px;
         font-weight: 700;
-        color: #1d3557;
+        color: var(--text-main);
         margin: 20px 0 15px;
         padding-bottom: 8px;
-        border-bottom: 2px solid #edf2f7;
+        border-bottom: 2px solid var(--border-soft);
     }
 
     .form-group label {
         font-weight: 600;
-        color: #344054;
+        color: var(--text-main);
         margin-bottom: 6px;
     }
 
     .form-control {
         border-radius: 10px;
-        border: 1px solid #d0d7e2;
+        border: 1px solid var(--border-soft);
         box-shadow: none;
         height: 42px;
+        background: var(--input-bg);
+        color: var(--text-main);
     }
 
     textarea.form-control {
@@ -84,33 +85,42 @@
     }
 
     .form-control:focus {
-        border-color: #4c6fff;
-        box-shadow: 0 0 0 3px rgba(76,111,255,.12);
+        border-color: rgba(79,141,247,.45);
+        box-shadow: 0 0 0 3px rgba(79,141,247,.12);
+        background: var(--input-focus-bg);
+        color: var(--text-main);
+    }
+
+    .form-control::placeholder,
+    textarea::placeholder {
+        color: var(--text-muted);
     }
 
     .info-box {
-        background: #f8fbff;
-        border: 1px solid #dbe8ff;
+        background: rgba(79, 141, 247, 0.08);
+        border: 1px solid var(--border-soft);
         border-radius: 12px;
         padding: 18px;
         margin-bottom: 20px;
+        color: var(--text-main);
     }
 
     .item-row {
-        background: #fbfcfe;
-        border: 1px solid #e2e8f0;
+        background: var(--table-bg);
+        border: 1px solid var(--border-soft);
         border-radius: 14px;
         padding: 18px;
         margin-bottom: 18px;
         position: relative;
+        color: var(--text-main);
     }
 
     .item-number {
         position: absolute;
         top: -12px;
         left: 18px;
-        background: #1d3557;
-        color: white;
+        background: var(--primary);
+        color: #fff;
         font-size: 12px;
         font-weight: 700;
         padding: 4px 10px;
@@ -118,8 +128,8 @@
     }
 
     .item-total-box {
-        background: #eef4ff;
-        border: 1px solid #cfe0ff;
+        background: rgba(79, 141, 247, 0.08);
+        border: 1px solid var(--border-soft);
         border-radius: 10px;
         padding: 10px 12px;
         text-align: center;
@@ -129,22 +139,23 @@
         .item-total-box .label {
             display: block;
             font-size: 12px;
-            color: #6b7280;
+            color: var(--text-muted);
             margin-bottom: 4px;
         }
 
         .item-total-box .value {
             font-size: 18px;
             font-weight: 700;
-            color: #1d3557;
+            color: var(--text-main);
         }
 
     .summary-box {
-        background: linear-gradient(135deg, #f8fbff, #eef4ff);
-        border: 1px solid #d6e4ff;
+        background: linear-gradient(135deg, rgba(79,141,247,0.08), rgba(79,141,247,0.04));
+        border: 1px solid var(--border-soft);
         border-radius: 16px;
         padding: 25px;
         margin-top: 20px;
+        color: var(--text-main);
     }
 
     .summary-row {
@@ -153,15 +164,16 @@
         align-items: center;
         font-size: 17px;
         margin-bottom: 10px;
+        color: var(--text-main);
     }
 
         .summary-row.total {
-            border-top: 2px solid #cfe0ff;
+            border-top: 2px solid var(--border-soft);
             margin-top: 12px;
             padding-top: 14px;
             font-size: 24px;
             font-weight: 800;
-            color: #1d3557;
+            color: var(--text-main);
         }
 
     .btn-custom-primary {
@@ -197,9 +209,9 @@
     }
 
     .btn-custom-default {
-        background: #eef2f7;
-        color: #344054;
-        border: 1px solid #d0d7e2;
+        background: var(--card-bg);
+        color: var(--text-main);
+        border: 1px solid var(--border-soft);
         border-radius: 10px;
         padding: 12px 20px;
         font-weight: 600;
@@ -208,8 +220,8 @@
 
         .btn-custom-default:hover {
             text-decoration: none;
-            color: #1f2937;
-            background: #e5ebf3;
+            color: var(--text-main);
+            background: rgba(79,141,247,0.08);
         }
 
     .text-danger {

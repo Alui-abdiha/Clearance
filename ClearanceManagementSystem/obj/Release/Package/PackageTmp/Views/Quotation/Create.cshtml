@@ -1,0 +1,526 @@
+﻿@model ClearanceManagementSystem.Models.QuotationViewModel
+@{
+    ViewBag.Title = "Create Quotation";
+}
+<style>
+    .quotation-page {
+        max-width: 1200px;
+        margin: 30px auto;
+        color: var(--text-main);
+    }
+
+    .page-title {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        margin-bottom: 25px;
+    }
+
+    .form-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        border: 1px solid var(--border-soft);
+        color: var(--text-main);
+    }
+
+    .form-card-header {
+        background: var(--card-header-bg);
+        color: var(--text-inverse);
+        padding: 20px 25px;
+    }
+
+        .form-card-header h3 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: inherit;
+        }
+
+        .form-card-header p {
+            margin: 5px 0 0;
+            opacity: .85;
+            color: inherit;
+        }
+
+    .form-card-body {
+        padding: 25px;
+        color: var(--text-main);
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin: 20px 0 15px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--border-soft);
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid var(--border-soft);
+        box-shadow: none;
+        height: 42px;
+        background: var(--input-bg);
+        color: var(--text-main);
+    }
+
+    textarea.form-control {
+        height: auto;
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .form-control:focus {
+        border-color: rgba(79,141,247,.45);
+        box-shadow: 0 0 0 3px rgba(79,141,247,.12);
+        background: var(--input-focus-bg);
+        color: var(--text-main);
+    }
+
+    .form-control::placeholder,
+    textarea::placeholder {
+        color: var(--text-muted);
+    }
+
+    .info-box {
+        background: rgba(79, 141, 247, 0.08);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 20px;
+        color: var(--text-main);
+    }
+
+    .item-row {
+        background: var(--table-bg);
+        border: 1px solid var(--border-soft);
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 18px;
+        position: relative;
+        color: var(--text-main);
+    }
+
+    .item-number {
+        position: absolute;
+        top: -12px;
+        left: 18px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+    }
+
+    .item-total-box {
+        background: rgba(79, 141, 247, 0.08);
+        border: 1px solid var(--border-soft);
+        border-radius: 10px;
+        padding: 10px 12px;
+        text-align: center;
+        margin-top: 24px;
+    }
+
+        .item-total-box .label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .item-total-box .value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+    .summary-box {
+        background: linear-gradient(135deg, rgba(79,141,247,0.08), rgba(79,141,247,0.04));
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 25px;
+        margin-top: 20px;
+        color: var(--text-main);
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 17px;
+        margin-bottom: 10px;
+        color: var(--text-main);
+    }
+
+        .summary-row.total {
+            border-top: 2px solid var(--border-soft);
+            margin-top: 12px;
+            padding-top: 14px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+    .btn-custom-primary {
+        background: linear-gradient(135deg, #1d3557, #274c77);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-weight: 600;
+    }
+
+        .btn-custom-primary:hover {
+            color: white;
+            opacity: .95;
+        }
+
+    .btn-custom-success {
+        background: #1f9d55;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+    }
+
+    .btn-custom-danger {
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 8px 14px;
+        font-weight: 600;
+    }
+
+    .btn-custom-default {
+        background: var(--card-bg);
+        color: var(--text-main);
+        border: 1px solid var(--border-soft);
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-custom-default:hover {
+            text-decoration: none;
+            color: var(--text-main);
+            background: rgba(79,141,247,0.08);
+        }
+
+    .text-danger {
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    @@media (max-width: 767px) {
+        .summary-row,
+        .summary-row.total {
+            font-size: 16px;
+        }
+
+        .page-title {
+            font-size: 24px;
+        }
+    }
+</style>
+
+<div class="quotation-page">
+    <div class="page-title">Create Quotation</div>
+    <div class="page-subtitle">Prepare a professional quotation for your customer with detailed service charges.</div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-card">
+            <div class="form-card-header">
+                <h3>Quotation Information</h3>
+                <p>Fill in the quotation details and add all related charge items below.</p>
+            </div>
+
+            <div class="form-card-body">
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <div class="section-title">Basic Information</div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ReferenceNo)
+                            @Html.TextBoxFor(model => model.ReferenceNo, new { @class = "form-control", @readonly = "readonly" })
+                            @Html.ValidationMessageFor(model => model.ReferenceNo, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.QuotationDate)
+                            @Html.TextBoxFor(model => model.QuotationDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(model => model.QuotationDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ValidUntil)
+                            @Html.TextBoxFor(model => model.ValidUntil, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(model => model.ValidUntil, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ClientID, "Client")
+                            @Html.DropDownListFor(model => model.ClientID, (SelectList)ViewBag.Clients, "Select Client", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.ClientID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ContainerID, "Container")
+                            @Html.DropDownListFor(model => model.ContainerID, (SelectList)ViewBag.Containers, "-- Optional --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.ContainerID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Description)
+                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 4, placeholder = "Enter quotation notes, scope of service, or additional remarks..." })
+                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="section-title">Charge Items</div>
+
+                <div class="info-box">
+                    Add all quotation charges below. Each line can represent storage, transport, documentation, facilitation, clearance, or any service charge.
+                </div>
+
+                <div id="quotation-items">
+                    @for (int i = 0; i < Model.Items.Count; i++)
+                    {
+                        <div class="item-row">
+                            <div class="item-number">Item @(i + 1)</div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Items[i].Description, "Description")
+                                        @Html.TextBoxFor(model => model.Items[i].Description, new { @class = "form-control item-description", placeholder = "Description of charge" })
+                                        @Html.ValidationMessageFor(model => model.Items[i].Description, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Items[i].Characteristics, "Details")
+                                        @Html.TextBoxFor(model => model.Items[i].Characteristics, new { @class = "form-control", placeholder = "Characteristics / details" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-1">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Items[i].Quantity, "Qty")
+                                        @Html.TextBoxFor(model => model.Items[i].Quantity, new { @class = "form-control item-qty", type = "number", min = "1", value = Model.Items[i].Quantity == 0 ? "1" : Model.Items[i].Quantity.ToString() })
+                                        @Html.ValidationMessageFor(model => model.Items[i].Quantity, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Items[i].Unit, "Unit")
+                                        @Html.TextBoxFor(model => model.Items[i].Unit, new { @class = "form-control", placeholder = "Each / Days / Lot" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Items[i].UnitPrice, "Unit Price")
+                                        @Html.TextBoxFor(model => model.Items[i].UnitPrice, new { @class = "form-control item-price", type = "number", step = "0.01", min = "0.01" })
+                                        @Html.ValidationMessageFor(model => model.Items[i].UnitPrice, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4 col-md-offset-8">
+                                    <div class="item-total-box">
+                                        <span class="label">Line Total</span>
+                                        <span class="value line-total">$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-custom-danger btn-sm remove-item" style="margin-top:15px;">Remove Item</button>
+                        </div>
+                    }
+                </div>
+
+                <button type="button" id="add-item" class="btn btn-custom-success">
+                    + Add Charge Item
+                </button>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Items Count</span>
+                        <strong id="items-count">0</strong>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Grand Total</span>
+                        <span id="grand-total">$0.00</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <input type="submit" value="Create Quotation" class="btn btn-custom-primary" />
+                    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-custom-default" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+
+            function updateTotals() {
+                let grandTotal = 0;
+                let count = $('#quotation-items .item-row').length;
+
+                $('#quotation-items .item-row').each(function (index) {
+                    let qty = parseFloat($(this).find('.item-qty').val()) || 0;
+                    let price = parseFloat($(this).find('.item-price').val()) || 0;
+                    let total = qty * price;
+
+                    $(this).find('.line-total').text('$' + total.toFixed(2));
+                    $(this).find('.item-number').text('Item ' + (index + 1));
+
+                    grandTotal += total;
+                });
+
+                $('#items-count').text(count);
+                $('#grand-total').text('$' + grandTotal.toFixed(2));
+            }
+
+            function reindexItems() {
+                $('#quotation-items .item-row').each(function (index) {
+                    $(this).find('input, select, textarea').each(function () {
+                        var name = $(this).attr('name');
+                        if (name) {
+                            name = name.replace(/\[\d+\]/, '[' + index + ']');
+                            $(this).attr('name', name);
+                        }
+
+                        var id = $(this).attr('id');
+                        if (id) {
+                            id = id.replace(/_\d+__/, '_' + index + '__');
+                            $(this).attr('id', id);
+                        }
+                    });
+
+                    $(this).find('.item-number').text('Item ' + (index + 1));
+                });
+
+                updateTotals();
+            }
+
+            $('#add-item').click(function () {
+                let index = $('#quotation-items .item-row').length;
+
+                let newItem = `
+                        <div class="item-row">
+                            <div class="item-number">Item ${index + 1}</div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Description</label>
+                                        <input class="form-control item-description" name="Items[${index}].Description" placeholder="Description of charge" required />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>Details</label>
+                                        <input class="form-control" name="Items[${index}].Characteristics" placeholder="Characteristics / details" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-1">
+                                    <div class="form-group">
+                                        <label>Qty</label>
+                                        <input class="form-control item-qty" name="Items[${index}].Quantity" type="number" min="1" value="1" required />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Unit</label>
+                                        <input class="form-control" name="Items[${index}].Unit" placeholder="Each / Days / Lot" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Unit Price</label>
+                                        <input class="form-control item-price" name="Items[${index}].UnitPrice" type="number" step="0.01" min="0.01" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4 col-md-offset-8">
+                                    <div class="item-total-box">
+                                        <span class="label">Line Total</span>
+                                        <span class="value line-total">$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-custom-danger btn-sm remove-item" style="margin-top:15px;">Remove Item</button>
+                        </div>`;
+
+                $('#quotation-items').append(newItem);
+                updateTotals();
+            });
+
+            $(document).on('click', '.remove-item', function () {
+                if ($('#quotation-items .item-row').length > 1) {
+                    $(this).closest('.item-row').remove();
+                    reindexItems();
+                } else {
+                    alert('At least one charge item is required.');
+                }
+            });
+
+            $(document).on('input', '.item-qty, .item-price', function () {
+                updateTotals();
+            });
+
+            updateTotals();
+        });
+    </script>
+}

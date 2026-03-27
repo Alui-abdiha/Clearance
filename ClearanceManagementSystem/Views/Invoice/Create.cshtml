@@ -23,8 +23,8 @@
     {
         @Html.AntiForgeryToken()
 
-        <div class="card shadow-sm border-0 mb-3">
-            <div class="card-header bg-white py-2">
+        <div class="card shadow-sm border-0 mb-3 invoice-theme-card">
+            <div class="card-header py-2">
                 <h5 class="mb-0">
                     <i class="fas fa-info-circle text-primary mr-2"></i>
                     Invoice Information
@@ -86,8 +86,8 @@
             </div>
         </div>
 
-        <div class="card shadow-sm border-0 mb-3">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+        <div class="card shadow-sm border-0 mb-3 invoice-theme-card">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
                 <h5 class="mb-0">
                     <i class="fas fa-list-ul text-primary mr-2"></i>
                     Invoice Items
@@ -149,7 +149,7 @@
             </div>
         </div>
 
-        <div class="card shadow-sm border-0">
+        <div class="card shadow-sm border-0 invoice-theme-card">
             <div class="card-body py-3">
                 <div class="row align-items-end">
                     <div class="col-md-4 ml-md-auto mb-3">
@@ -174,58 +174,92 @@
 
 @section Styles {
     <style>
-        .card {
+        .invoice-theme-card {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-soft);
             border-radius: 14px;
             overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .invoice-theme-card .card-header {
+                background: var(--card-header-bg);
+                color: var(--text-inverse);
+                border-bottom: 1px solid var(--border-soft);
+            }
+
+            .invoice-theme-card .card-body,
+            .invoice-theme-card h1,
+            .invoice-theme-card h2,
+            .invoice-theme-card h3,
+            .invoice-theme-card h4,
+            .invoice-theme-card h5,
+            .invoice-theme-card h6,
+            .invoice-theme-card p,
+            .invoice-theme-card span,
+            .invoice-theme-card strong,
+            .invoice-theme-card small,
+            .invoice-theme-card label {
+                color: inherit;
+            }
+
+        .custom-input,
+        .custom-textarea {
+            border-radius: 8px;
+            border: 1px solid var(--border-soft);
+            font-size: 0.95rem;
+            box-shadow: none;
+            transition: all 0.2s ease-in-out;
+            background: var(--input-bg);
+            color: var(--text-main);
         }
 
         .custom-input {
             height: 42px;
-            border-radius: 8px;
-            border: 1px solid #d6dbe1;
-            font-size: 0.95rem;
-            box-shadow: none;
-            transition: all 0.2s ease-in-out;
         }
 
             .custom-input:focus,
             .custom-textarea:focus {
-                border-color: #80bdff;
-                box-shadow: 0 0 0 0.15rem rgba(0, 123, 255, 0.12);
+                border-color: rgba(79, 141, 247, 0.45);
+                box-shadow: 0 0 0 0.15rem rgba(79, 141, 247, 0.12);
+                background: var(--input-focus-bg);
+                color: var(--text-main);
+            }
+
+            .custom-input::placeholder,
+            .custom-textarea::placeholder {
+                color: var(--text-muted);
             }
 
         .custom-textarea {
-            border-radius: 8px;
-            border: 1px solid #d6dbe1;
-            font-size: 0.95rem;
             resize: vertical;
-            box-shadow: none;
-            transition: all 0.2s ease-in-out;
         }
 
         .form-label {
             margin-bottom: 0.45rem;
-            color: #343a40;
+            color: var(--text-main);
             font-size: 0.92rem;
         }
 
         .item-card {
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--border-soft);
             border-radius: 12px;
             padding: 1rem;
-            background: #fbfcfe;
+            background: var(--table-bg);
+            color: var(--text-main);
         }
 
         .item-total-box {
             height: 42px;
             border-radius: 8px;
-            border: 1px solid #d6dbe1;
-            background: #f8f9fa;
+            border: 1px solid var(--border-soft);
+            background: rgba(79, 141, 247, 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 600;
-            color: #495057;
+            color: var(--text-main);
         }
 
         .btn {
@@ -254,38 +288,38 @@
             $('#add-item').click(function () {
                 var index = $('#invoice-items .item-row').length;
                 var newItem = `
-                        <div class="item-row item-card mb-3">
-                            <div class="row align-items-end">
-                                <div class="col-lg-4 col-md-6 mb-3">
-                                    <label class="form-label font-weight-semibold">Description</label>
-                                    <input class="form-control custom-input" name="Items[${index}].Description" placeholder="Item description" required />
-                                </div>
-                                <div class="col-lg-3 col-md-6 mb-3">
-                                    <label class="form-label font-weight-semibold">Details</label>
-                                    <input class="form-control custom-input" name="Items[${index}].Details" placeholder="Item details" />
-                                </div>
-                                <div class="col-lg-1 col-md-4 mb-3">
-                                    <label class="form-label font-weight-semibold">Qty</label>
-                                    <input class="form-control custom-input" name="Items[${index}].Quantity" type="number" min="1" value="1" required />
-                                </div>
-                                <div class="col-lg-2 col-md-4 mb-3">
-                                    <label class="form-label font-weight-semibold">Unit Price</label>
-                                    <input class="form-control custom-input" name="Items[${index}].UnitPrice" type="number" step="0.01" min="0.01" required />
-                                </div>
-                                <div class="col-lg-2 col-md-4 mb-3">
-                                    <label class="form-label font-weight-semibold">Total</label>
-                                    <div class="item-total-box">
-                                        $<span class="item-total">0.00</span>
+                            <div class="item-row item-card mb-3">
+                                <div class="row align-items-end">
+                                    <div class="col-lg-4 col-md-6 mb-3">
+                                        <label class="form-label font-weight-semibold">Description</label>
+                                        <input class="form-control custom-input" name="Items[${index}].Description" placeholder="Item description" required />
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <label class="form-label font-weight-semibold">Details</label>
+                                        <input class="form-control custom-input" name="Items[${index}].Details" placeholder="Item details" />
+                                    </div>
+                                    <div class="col-lg-1 col-md-4 mb-3">
+                                        <label class="form-label font-weight-semibold">Qty</label>
+                                        <input class="form-control custom-input" name="Items[${index}].Quantity" type="number" min="1" value="1" required />
+                                    </div>
+                                    <div class="col-lg-2 col-md-4 mb-3">
+                                        <label class="form-label font-weight-semibold">Unit Price</label>
+                                        <input class="form-control custom-input" name="Items[${index}].UnitPrice" type="number" step="0.01" min="0.01" required />
+                                    </div>
+                                    <div class="col-lg-2 col-md-4 mb-3">
+                                        <label class="form-label font-weight-semibold">Total</label>
+                                        <div class="item-total-box">
+                                            $<span class="item-total">0.00</span>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div class="text-right mt-1">
-                                <button type="button" class="btn btn-outline-danger btn-sm remove-item">
-                                    <i class="fas fa-trash mr-1"></i> Remove
-                                </button>
-                            </div>
-                        </div>`;
+                                <div class="text-right mt-1">
+                                    <button type="button" class="btn btn-outline-danger btn-sm remove-item">
+                                        <i class="fas fa-trash mr-1"></i> Remove
+                                    </button>
+                                </div>
+                            </div>`;
                 $('#invoice-items').append(newItem);
             });
 

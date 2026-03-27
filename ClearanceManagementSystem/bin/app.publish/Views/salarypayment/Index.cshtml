@@ -1,0 +1,60 @@
+﻿@model IEnumerable<ClearanceManagementSystem.Models.SalaryPayment>
+
+@{
+    ViewBag.Title = "Salary Payments";
+}
+
+<h2>Salary Payments</h2>
+
+<p>
+    @Html.ActionLink("Create New Payment", "Create", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Employees", "Index", "Employee", null, new { @class = "btn btn-info" })
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Employee</th>
+            <th>Period</th>
+            <th>Amount</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PaymentDate.ToString("MMM dd, yyyy")</td>
+                <td>@item.Employee.FullName</td>
+                <td>@item.PaymentPeriod</td>
+                <td>$@item.AmountPaid.ToString("N2")</td>
+                <td>@item.PaymentType</td>
+                <td>
+                    @if (item.IsAdvancePayment)
+                    {
+                        <span class="label label-info">Advance</span>
+                    }
+                    else if (item.IsEarlyPayment)
+                    {
+                        <span class="label label-warning">Early</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success">Regular</span>
+                    }
+                </td>
+                <td>
+                    <a href="@Url.Action("Print", new { id = item.SalaryPaymentID })" class="btn btn-primary btn-sm" target="_blank">
+                        <i class="glyphicon glyphicon-print"></i> Print
+                    </a>
+                    <a href="@Url.Action("DownloadPdf", new { id = item.SalaryPaymentID })" class="btn btn-success btn-sm">
+                        <i class="glyphicon glyphicon-download"></i> PDF
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -37,6 +37,7 @@ namespace ClearanceManagementSystem.Models
         public DbSet<CommunicationLog> CommunicationLogs { get; set; }
         public DbSet<MessageTemplate> MessageTemplates { get; set; }
         public DbSet<NotificationSetting> NotificationSettings { get; set; }
+        public DbSet<OrderExpenseRequest> OrderExpenseRequests { get; set; }
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

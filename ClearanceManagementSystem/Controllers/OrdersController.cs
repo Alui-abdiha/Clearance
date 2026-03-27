@@ -14,19 +14,64 @@ namespace ClearanceManagementSystem.Controllers
         private readonly AppDbContext db = new AppDbContext();
 
         // GET: Orders
-        public ActionResult Index()
+        // GET: Orders
+        public ActionResult Index(string search, int? clientId, int? shippingLineId, DateTime? fromDate, DateTime? toDate)
         {
-            var orders = db.Orders
-                .Include(o => o.Client)
+            var query = db.Orders
                 .Include(o => o.BillOfLading)
+                .Include(o => o.Client)
                 .Include(o => o.Container)
                 .Include(o => o.ShippingLine)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim();
+
+                query = query.Where(o =>
+                    (o.Client != null && o.Client.ClientName.Contains(search)) ||
+                    (o.BillOfLading != null && o.BillOfLading.BLNumber.Contains(search)) ||
+                    (o.Container != null && o.Container.ContainerNumber.Contains(search)) ||
+                    (o.ShippingLine != null && o.ShippingLine.LineName.Contains(search)) ||
+                    o.OrderId.ToString().Contains(search)
+                );
+            }
+
+            if (clientId.HasValue)
+            {
+                query = query.Where(o => o.ClientID == clientId.Value);
+            }
+
+            if (shippingLineId.HasValue)
+            {
+                query = query.Where(o => o.ShippingLineID == shippingLineId.Value);
+            }
+
+            if (fromDate.HasValue)
+            {
+                var startDate = fromDate.Value.Date;
+                query = query.Where(o => o.OrderDate >= startDate);
+            }
+
+            if (toDate.HasValue)
+            {
+                var endDate = toDate.Value.Date.AddDays(1);
+                query = query.Where(o => o.OrderDate < endDate);
+            }
+
+            ViewBag.ClientID = new SelectList(db.Clients.OrderBy(c => c.ClientName).ToList(), "ClientID", "ClientName", clientId);
+            ViewBag.ShippingLineID = new SelectList(db.ShippingLines.OrderBy(s => s.LineName).ToList(), "ShippingLineID", "LineName", shippingLineId);
+
+            ViewBag.Search = search;
+            ViewBag.FromDate = fromDate?.ToString("yyyy-MM-dd");
+            ViewBag.ToDate = toDate?.ToString("yyyy-MM-dd");
+
+            var orders = query
                 .OrderByDescending(o => o.OrderDate)
                 .ToList();
 
             return View(orders);
         }
-
         // GET: Orders/Details/5
         public ActionResult Details(int? id)
         {

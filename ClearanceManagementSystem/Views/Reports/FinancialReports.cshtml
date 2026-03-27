@@ -1,0 +1,55 @@
+﻿@{
+    ViewBag.Title = "Financial Reports";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Financial Reports</h2>
+            <p class="text-muted mb-0">Monitor invoices, receipts, balances, and revenue performance.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("InvoiceReport", "Reports")" class="btn btn-primary btn-block p-3">
+                Invoice Report
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("ReceiptReport", "Reports")" class="btn btn-success btn-block p-3">
+                Receipt Report
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("OutstandingBalanceReport", "Reports")" class="btn btn-warning btn-block p-3">
+                Outstanding Balance Report
+            </a>
+        </div>
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("GeneralFinancialSummary", "Reports")" class="btn btn-danger btn-block p-3">
+                General Financial Summary
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("MonthlyRevenueReport", "Reports")" class="btn btn-info btn-block p-3">
+                Monthly Revenue Report
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("ClientStatementReport", "Reports")" class="btn btn-dark btn-block p-3">
+                Client Statement Report
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="@Url.Action("PaymentMethodReport", "Reports")" class="btn btn-secondary btn-block p-3">
+                Payment Method Report
+            </a>
+        </div>
+    </div>
+</div>

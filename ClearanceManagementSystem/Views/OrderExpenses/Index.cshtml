@@ -1,8 +1,128 @@
 ﻿@model IEnumerable<ClearanceManagementSystem.Models.OrderExpense>
+<style>
+    .orders-card {
+        background: var(--card-bg, #ffffff);
+        color: var(--text-color, #212529);
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        padding: 16px;
+        transition: all 0.3s ease;
+    }
 
-@{
-    ViewBag.Title = "Order Expenses";
-}
+    .orders-title {
+        margin: 0;
+        font-weight: 600;
+        font-size: 24px;
+        color: inherit;
+    }
+
+
+    .theme-table {
+        width: 100%;
+        margin-bottom: 0;
+        color: inherit;
+        border-collapse: collapse;
+        table-layout: auto;
+        font-size: 12px;
+    }
+
+        .theme-table thead th {
+            background: var(--table-head-bg, #0d6efd);
+            color: var(--table-head-color, #fff);
+            border: 1px solid var(--table-border, #dee2e6);
+            vertical-align: middle;
+            padding: 8px 6px;
+            font-size: 12px;
+            white-space: normal;
+        }
+
+        .theme-table td {
+            border: 1px solid var(--table-border, #dee2e6);
+            vertical-align: middle;
+            padding: 7px 6px;
+            white-space: normal;
+            word-break: break-word;
+            font-size: 12px;
+            color: inherit;
+        }
+
+        .theme-table tbody tr {
+            color: inherit;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+            .theme-table tbody tr:nth-of-type(odd) {
+                background: var(--table-striped-bg, rgba(0, 0, 0, 0.03));
+            }
+
+            .theme-table tbody tr:hover {
+                background: var(--table-hover-bg, rgba(13, 110, 253, 0.08));
+                color: var(--text-color, inherit) !important;
+            }
+
+                .theme-table tbody tr:hover td,
+                .theme-table tbody tr:hover span,
+                .theme-table tbody tr:hover strong,
+                .theme-table tbody tr:hover small {
+                    color: var(--text-color, inherit) !important;
+                }
+
+                .theme-table tbody tr:hover a:not(.btn) {
+                    color: var(--text-color, inherit) !important;
+                }
+
+        .theme-table .btn,
+        .theme-table .btn:hover,
+        .theme-table .btn:focus {
+            color: #fff !important;
+        }
+
+    .btn-group-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+        .btn-group-wrap .btn {
+            font-size: 11px;
+            padding: 3px 7px;
+            line-height: 1.2;
+        }
+
+    .compact-col {
+        max-width: 120px;
+    }
+
+    .date-col {
+        width: 90px;
+        white-space: nowrap;
+    }
+
+    body:not(.light-theme) .orders-card,
+    body.dark-theme .orders-card,
+    body.theme-dark .orders-card,
+    [data-theme="dark"] .orders-card {
+        --card-bg: #16213a;
+        --text-color: #f1f5f9;
+        --table-head-bg: #1e3a5f;
+        --table-head-color: #ffffff;
+        --table-border: #2f4a68;
+        --table-striped-bg: rgba(255, 255, 255, 0.04);
+        --table-hover-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    body.light-theme .orders-card,
+    body.theme-light .orders-card,
+    [data-theme="light"] .orders-card {
+        --card-bg: #ffffff;
+        --text-color: #212529;
+        --table-head-bg: #0d6efd;
+        --table-head-color: #ffffff;
+        --table-border: #dee2e6;
+        --table-striped-bg: rgba(0, 0, 0, 0.03);
+        --table-hover-bg: rgba(13, 110, 253, 0.08);
+    }
+</style>
 
 <div class="container mt-4">
     @if (TempData["SuccessMessage"] != null)
@@ -15,8 +135,12 @@
         </div>
     }
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Order Expenses</h2>
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <h2 class="mb-2 mb-md-0">
+            @{
+                ViewBag.Title = "Order Expenses";
+                }
+            </h2>
         @Html.ActionLink("Add Expense", "Create", new { orderId = ViewBag.OrderId }, new { @class = "btn btn-success" })
     </div>
 
@@ -28,9 +152,10 @@
             </h5>
         </div>
     </div>
+
     <div class="card shadow-sm">
         <div class="card-body table-responsive">
-            <table class="table table-bordered  table-hover theme-table">
+            <table class="table table-bordered table-hover theme-table mb-0">
                 <thead class="theme-table-head">
                     <tr>
                         <th>Date</th>
@@ -42,7 +167,7 @@
                         <th>Reference No</th>
                         <th>Amount</th>
                         <th>Receipt</th>
-                        <th width="180">Actions</th>
+                        <th style="width:180px;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>

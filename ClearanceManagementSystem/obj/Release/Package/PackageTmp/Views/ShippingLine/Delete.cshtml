@@ -1,0 +1,85 @@
+﻿@model ClearanceManagementSystem.Models.ShippingLine
+
+@{
+    ViewBag.Title = "Delete Shipping Line";
+    ViewBag.PageTitle = "Delete Shipping Line";
+    ViewBag.PageDescription = "Confirm deletion of shipping line";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5><i class="fas fa-exclamation-triangle"></i> Delete Confirmation</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h5><i class="fas fa-exclamation-circle"></i> Warning!</h5>
+                    <p>You are about to delete the following shipping line. This action cannot be undone.</p>
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-4">Shipping Line ID:</dt>
+                    <dd class="col-sm-8">#@Model.ShippingLineID</dd>
+
+                    <dt class="col-sm-4">Line Name:</dt>
+                    <dd class="col-sm-8">@Model.LineName</dd>
+
+                    <dt class="col-sm-4">Base Rate:</dt>
+                    <dd class="col-sm-8">$@Model.BaseRate.ToString("F2")</dd>
+                </dl>
+
+                @{
+                    var context = new ClearanceManagementSystem.Models.AppDbContext();
+                    var containerCount = context.Containers.Count(c => c.ShippingLineID == Model.ShippingLineID);
+                    var orderCount = context.Orders.Count(o => o.ShippingLineID == Model.ShippingLineID);
+                }
+
+                @if (containerCount > 0 || orderCount > 0)
+                {
+                    <div class="alert alert-danger">
+                        <h6><i class="fas fa-ban"></i> Cannot Delete!</h6>
+                        <p>This shipping line is currently being used and cannot be deleted.</p>
+                        <ul>
+                            @if (containerCount > 0)
+                            {
+                                <li>Used by @containerCount container(s)</li>
+                            }
+                            @if (orderCount > 0)
+                            {
+                                <li>Used by @orderCount order(s)</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+            <div class="card-footer">
+                @if (containerCount == 0 && orderCount == 0)
+                {
+                    using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.ShippingLineID)
+
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Confirm Delete
+                            </button>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center">
+                        <a href="@Url.Action("Index")" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

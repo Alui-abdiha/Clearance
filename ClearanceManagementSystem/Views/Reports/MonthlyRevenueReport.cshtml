@@ -1,0 +1,58 @@
+﻿@model IEnumerable<ClearanceManagementSystem.ViewModels.MonthlyRevenueViewModel>
+
+@{
+    ViewBag.Title = "Monthly Revenue Report";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Monthly Revenue Report</h2>
+        <a href="@Url.Action("FinancialReports", "Reports")" class="btn btn-outline-secondary">Back</a>
+    </div>
+
+    @using (Html.BeginForm("MonthlyRevenueReport", "Reports", FormMethod.Get))
+    {
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label>Year</label>
+                <input type="number" name="year" value="@ViewBag.Year" class="form-control" min="2000" max="2100" />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-info btn-block">Go</button>
+            </div>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Month</th>
+                    <th>Total Invoiced</th>
+                    <th>Total Received</th>
+                    <th>Outstanding</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.MonthName</td>
+                            <td>@item.TotalInvoiced.ToString("N2")</td>
+                            <td>@item.TotalReceived.ToString("N2")</td>
+                            <td>@item.Outstanding.ToString("N2")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No monthly revenue data found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
